@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>별별손금 — 손금·관상 풀이</title>
+  <meta name="description" content="손바닥과 얼굴에 적힌 나만의 별 — 사진 한 장으로 보는 손금·관상 풀이. 사진은 서버에 저장하지 않고 분석 직후 바로 사라져요." />
+  <meta name="theme-color" content="#0B3B36" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="별별손금" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v2.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v2.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="top-row">
+        <button class="brand" id="brandBtn" type="button" aria-label="별별손금 홈">
+          <span class="brand-emblem" id="brandEmblem" aria-hidden="true"></span>
+          <span class="brand-name" id="brandName">별별손금</span>
+        </button>
+        <div class="top-actions">
+          <button class="pill lang-pill" id="langBtn" type="button" aria-label="언어 변경"></button>
+          <button class="pill login-btn" id="loginBtn" type="button"></button>
+        </div>
+      </div>
+      <div class="sib-row" id="sibRow">
+        <span class="sib-label" id="sibLabel"></span>
+        <a class="sib-pill" href="https://bbsaju.com" target="_blank" rel="noopener" id="sib1"></a>
+        <a class="sib-pill" href="https://tarot.bbsaju.com" target="_blank" rel="noopener" id="sib2"></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="view-home" class="view" hidden></section>
+      <section id="view-capture" class="view" hidden></section>
+      <section id="view-result" class="view" hidden></section>
+      <section id="view-archive" class="view" hidden></section>
+      <section id="view-compat" class="view" hidden></section>
+      <section id="view-2027" class="view" hidden></section>
+    </main>
+
+    <footer class="site-footer" id="siteFooter"></footer>
+  </div>
+
+  <!-- analysis transition overlay -->
+  <div id="analyzing" class="analyzing" hidden aria-hidden="true"></div>
+
+  <!-- generic bottom sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet" tabindex="-1">
+      <div class="sheet-head">
+        <h2 id="sheetTitle"></h2>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <canvas id="shareCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
