@@ -62,6 +62,7 @@
       sibLabel: '별별 패밀리',
       sib1: '별별사주',
       sib2: '별별타로',
+      sib3: '별별손금',
       backHome: '홈으로',
       home: '홈으로',
       /* hero */
@@ -422,8 +423,9 @@
       langBtn: 'English',
       login: 'Sign in',
       sibLabel: 'Byeolbyeol Family',
-      sib1: '별별사주',
-      sib2: '별별타로',
+      sib1: 'Saju',
+      sib2: 'Tarot',
+      sib3: 'Palm',
       backHome: 'Home',
       home: 'Home',
       heroEyebrow: 'Byeolbyeol Studio · Palm Reading',
@@ -1256,14 +1258,13 @@
      ========================================================= */
   function renderChrome() {
     var t = T[state.lang];
-    var emblem = $('#brandEmblem');
-    if (emblem && !emblem.dataset.done) { emblem.innerHTML = logoSVG(); emblem.dataset.done = '1'; }
-    $('#brandName').textContent = t.brand;
+    $('#brandName').textContent = t.sib3;
     $('#langBtn').innerHTML = esc(t.langBtn) + ' <span class="lang-globe" aria-hidden="true">🌐</span>';
     $('#loginBtn').textContent = t.login;
-    $('#sibLabel').textContent = t.sibLabel;
-    $('#sib1').innerHTML = esc(t.sib1) + ' <span aria-hidden="true">↗</span>';
-    $('#sib2').innerHTML = esc(t.sib2) + ' <span aria-hidden="true">↗</span>';
+    $('#sib1').textContent = t.sib1;
+    $('#sib2').textContent = t.sib2;
+    var bigIco = $('#topBigIco'); if (bigIco) bigIco.textContent = state.lang === 'en' ? 'A+' : '가+';
+    var bigLbl = $('#topBigLabel'); if (bigLbl) bigLbl.textContent = t.bigTitle;
     document.title = t.docTitle;
     document.documentElement.lang = t.htmlLang;
   }
@@ -1294,12 +1295,6 @@
         '<p class="hero-sub">' + esc(t.heroSub) + '</p>' +
         '<span class="hero-privacy"><span class="lock" aria-hidden="true">🔒</span>' + esc(t.privacyChip) + '</span>' +
       '</section>' +
-      '<button class="bigtext-bar" id="bigTextBtn" type="button" role="switch" aria-checked="' + (state.large ? 'true' : 'false') + '" aria-label="' + esc(t.bigAria) + '">' +
-        '<span class="bt-icon" aria-hidden="true">가+</span>' +
-        '<span class="bt-copy"><strong>' + esc(t.bigTitle) + '</strong><span class="bt-sub">' + esc(t.bigDesc) + '</span></span>' +
-        '<span class="bt-state" id="bigState">' + esc(state.large ? t.bigOn : t.bigOff) + '</span>' +
-        '<span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>' +
-      '</button>' +
       '<div class="sec-head"><h2>' + esc(t.menuHead) + '</h2><span>' + esc(t.menuHeadSub) + '</span></div>' +
       '<div class="menu-grid" id="mainGrid">' +
         '<button class="menu-card card-palm" type="button" data-go="palm">' +
@@ -1341,8 +1336,6 @@
       '</div>' +
       '<button class="home-add-btn" type="button" data-sheet="install">' + esc(t.installBtn) + '</button>';
 
-    var bigBtn = $('#bigTextBtn');
-    if (bigBtn) bigBtn.addEventListener('click', toggleLargeText);
   }
 
   function syncTopBigBtn() {

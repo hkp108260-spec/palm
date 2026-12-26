@@ -20,22 +20,20 @@
 </head>
 <body>
   <div class="wrap">
-    <header class="topbar">
-      <div class="top-row">
-        <button class="brand" id="brandBtn" type="button" aria-label="별별손금 홈">
-          <span class="brand-emblem" id="brandEmblem" aria-hidden="true"></span>
-          <span class="brand-name" id="brandName">별별손금</span>
+    <header class="topbar fam-head">
+      <nav class="fam-tabs app-switch" aria-label="별별 앱 전환">
+        <a class="app-tab app-tab-sister" id="sib1" href="https://bbsaju.com">별별사주</a>
+        <a class="app-tab app-tab-sister" id="sib2" href="https://tarot.bbsaju.com">별별타로</a>
+        <button class="app-tab app-tab-active" id="brandBtn" type="button" aria-current="page"><span id="brandName">별별손금</span></button>
+      </nav>
+      <div class="fam-tools">
+        <button class="pill bigtext-pill" id="topBigBtn" type="button" aria-pressed="false" aria-label="큰 글씨">
+          <span class="lt-ico" id="topBigIco" aria-hidden="true">가+</span>
+          <span class="lt-label" id="topBigLabel">큰 글씨</span>
+          <span class="lt-switch" aria-hidden="true"><span class="lt-knob"></span></span>
         </button>
-        <div class="top-actions">
-          <button class="pill bigtext-pill" id="topBigBtn" type="button" aria-pressed="false" aria-label="큰 글씨">가+</button>
-          <button class="pill lang-pill" id="langBtn" type="button" aria-label="언어 변경"></button>
-          <button class="pill login-btn" id="loginBtn" type="button"></button>
-        </div>
-      </div>
-      <div class="sib-row" id="sibRow">
-        <span class="sib-label" id="sibLabel"></span>
-        <a class="sib-pill" href="https://bbsaju.com" target="_blank" rel="noopener" id="sib1"></a>
-        <a class="sib-pill" href="https://tarot.bbsaju.com" target="_blank" rel="noopener" id="sib2"></a>
+        <button class="pill lang-pill" id="langBtn" type="button" aria-label="언어 변경"></button>
+        <button class="pill login-btn" id="loginBtn" type="button"></button>
       </div>
     </header>
 
