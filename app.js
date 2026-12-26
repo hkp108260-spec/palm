@@ -22,7 +22,11 @@
     view: null,
     mode: 'palm',
     hand: 'left',
-    photo: null,        // { url, name } — memory only, never persisted
+    photo: null,        // { url, name, quality, src, proc } — memory only, never persisted
+    enhance: 'enhance', // 'original' | 'enhance' | 'edge' (canvas preview mode, memory only)
+    issueAck: false,
+    manualOpen: false,
+    manualPicks: { life: null, head: null, heart: null },
     result: null,
     saved: false,
     lastCard: null
@@ -246,7 +250,93 @@
       sheetDeepNote: '정식 오픈 시 ⭐ 별 1개(1,900원)로 열려요. 별별사주·별별타로와 같은 별 지갑을 함께 써요.',
       deepPreviewLabel: '미리 보기',
       deepPreviewText: '두뇌선 끝의 작은 갈라짐은 새로운 선택지가 생기는 때를 알려요. 2027년 가을, 미뤄 둔 공부나 자격증에 다시 손을 대기 좋은 흐름이에요.',
-      sheetOk: '확인'
+      sheetOk: '확인',
+      /* photo quality & clarity (v2) */
+      qHead: '📊 사진 품질 체크',
+      qHeadSub: '내 기기에서만 분석 · 서버 전송 0',
+      qChecking: '사진을 살펴보고 있어요…',
+      qBright: '밝기',
+      qBrightGood: '적당함',
+      qBrightDark: '너무 어두움',
+      qBrightBright: '너무 밝음',
+      qSharp: '선명도',
+      qSharpGood: '선명함',
+      qSharpSoft: '조금 흐릿해요',
+      qSharpBlur: '흔들림 주의',
+      qContrast: '구도·손금 대비',
+      qContrastGood: '손금 대비 좋아요',
+      qContrastFace: '구도·대비',
+      qContrastGoodFace: '대비 좋아요',
+      qContrastLow: '대비가 낮아요',
+      qMetricBright: function (v) { return '평균 밝기 ' + v + '%'; },
+      qMetricSharp: function (v) { return '선명 지수 ' + v; },
+      qMetricContrast: function (v) { return '명암 대비 ' + v + '%'; },
+      qAllGood: '손금이 잘 보여요! 이대로 풀이를 볼 수 있어요 ✨',
+      qAdviceTitle: '이렇게 다시 찍어 보면 더 잘 보여요',
+      qAdviceDarkPalm: '너무 어두워요 · 창가 자연광에서 손바닥을 펴고 다시 찍어 보세요',
+      qAdviceDarkFace: '너무 어두워요 · 창가 자연광에서 얼굴을 정면으로 두고 다시 찍어 보세요',
+      qAdviceBright: '빛이 너무 세요 · 손에 비치는 반사광을 피해 살짝 그늘진 밝은 곳에서 찍어 보세요',
+      qAdviceSoft: '조금 흐릿해요 · 손을 고정하고 1초 멈춰 찍어 보세요',
+      qAdviceBlur: '흔들렸어요 · 팔꿈치를 고정하고 손바닥을 펴서 다시 찍어 보세요',
+      qAdviceContrastPalm: '창가 자연광에서 손바닥을 펴고 다시 찍어 보세요',
+      qAdviceContrastFace: '창가 자연광에서 얼굴을 정면으로 두고 다시 찍어 보세요',
+      qRetry: '📷 다시 고르기',
+      qContinue: '✨ 보정해서 계속 보기',
+      enhLabel: '손금 선명도 보정',
+      enhAria: '손금 선명도 보정 방식 선택',
+      enhOriginal: '원본',
+      enhEnhance: '✨ 선명 보정',
+      enhEdge: '🔍 손금 강조',
+      enhRec: '추천',
+      enhNoteOriginal: '고른 사진 그대로예요',
+      enhNoteEnhance: '명암 대비 + 3×3 샤픈으로 손금 선을 또렷하게',
+      enhNoteEdge: '흑백 고대비 엣지 강조로 생명선·두뇌선·감정선을 한눈에',
+      tipsTitle: '📸 촬영 성공 팁 3가지',
+      palmSuccessTips: [
+        { t: '자연광·그늘 피하기', d: '창가 자연광에서, 그림자가 지지 않게' },
+        { t: '손바닥 펴고 수평 유지', d: '손가락 끝까지 펴서 카메라와 나란히' },
+        { t: '반사광 피하기', d: '손에 비치는 빛·플래시는 살짝 피해요' }
+      ],
+      faceSuccessTips: [
+        { t: '밝은 자연광', d: '그늘·역광을 피해요' },
+        { t: '정면·노필터', d: '머리카락이 이마를 가리지 않게' },
+        { t: '안경은 잠시 벗기', d: '눈매가 잘 보이게' }
+      ],
+      /* manual palm-type backup (no photo needed) */
+      manualTitle: '사진이 잘 안 찍히나요?',
+      manualSub: '손금의 세 가지만 탭해서 고르면 사진 없이도 바로 풀이를 볼 수 있어요',
+      manualOpen: '🤲 손금 유형 직접 고르기',
+      manualClose: '접기',
+      manualCount: function (n) { return n + '/3 선택됨 · 고른 선만 반영해 풀어드려요'; },
+      manualBtn: '✨ 이 유형으로 풀이 보기',
+      manualNeedPick: '손금 선을 하나 이상 골라 주세요',
+      manualResultLabel: '손금 풀이 · 직접 선택',
+      manualResultChip: '직접 선택 풀이',
+      manualPickedTitle: '직접 고른 손금 유형',
+      manualSummary: '사진 대신 직접 고른 손금 유형으로 풀어드려요.',
+      manualResultNote: '✨ 사진 대신 <strong>직접 고른 손금 유형</strong>으로 풀어드렸어요 · 고른 유형은 보관함에 글자로만 남아요',
+      manualGroups: [
+        { key: 'life', emoji: '🌿', name: '생명선', sub: '생기·체력' },
+        { key: 'head', emoji: '🧭', name: '두뇌선', sub: '생각·집중' },
+        { key: 'heart', emoji: '💗', name: '감정선', sub: '마음·관계' }
+      ],
+      manualOptions: {
+        life: [
+          { id: 'life-long', label: '길고 또렷해요', score: 90, text: '생명선이 길고 또렷한 유형이에요. 체력의 바닥이 단단해서 무리한 일정 뒤에도 하루만 쉬면 금세 컨디션이 돌아와요. 무리한 날 다음 날은 꼭 한숨 돌려 주세요.' },
+          { id: 'life-short', label: '짧고 옅어요', score: 76, text: '생명선이 짧고 옅게 보이는 유형이에요. 오래 버티기보다 짧게 자주 쉬어 주는 편이 훨씬 잘 맞아요. 점심 뒤 10분 산책이 보약이 돼요.' },
+          { id: 'life-fork', label: '두 갈래로 갈라져요', score: 85, text: '생명선이 두 갈래로 갈라진 유형이에요. 한 길에만 머물기보다 새 일을 함께 열 때 기운이 살아나요. 옮겨 보던 일이 생기면 작게라도 시작해 보세요.' }
+        ],
+        head: [
+          { id: 'head-straight', label: '곧게 뻗어요', score: 87, text: '두뇌선이 곧게 뻗은 유형이에요. 논리와 현실 감각이 또렷해서 결정이 빠르고, 맡은 일을 밀고 나가는 힘이 좋아요.' },
+          { id: 'head-up', label: '위로 굽어요', score: 88, text: '두뇌선 끝이 위로 굽은 유형이에요. 상상력과 감각이 좋아서 새로운 아이디어에서 답을 찾아요. 떠오른 생각이 있으면 바로 메모해 두세요.' },
+          { id: 'head-down', label: '아래로 굽어요', score: 81, text: '두뇌선 끝이 아래로 굽은 유형이에요. 현실을 꼼꼼히 따지는 신중한 타입이라 큰 실수를 줄여요. 다만 고민이 길어지면 세 가지만 적어 보세요.' }
+        ],
+        heart: [
+          { id: 'heart-long', label: '길고 부드러워요', score: 90, text: '감정선이 길고 부드러운 유형이에요. 상대의 마음을 먼저 읽는 다정한 사람이라 곁에 사람이 오래 남아요. 괜찮지 않을 때는 괜찮다고 말하지 말고 먼저 꺼내 보세요.' },
+          { id: 'heart-short', label: '짧고 힘있어요', score: 83, text: '감정선이 짧고 힘 있는 유형이에요. 감정을 오래 담아 두지 않고 솔직하게 표현하는 편이라 속이 시원해요. 말이 빨라질 때 한 박자만 쉬어 주세요.' },
+          { id: 'heart-chain', label: '사슬처럼 이어져요', score: 86, text: '감정선이 사슬처럼 이어진 유형이에요. 감정의 기복이 조금 있어도 그만큼 공감의 폭이 넓어요. 기분이 흔들리는 날은 가까운 사람과 짧게라도 이야기해 보세요.' }
+        ]
+      }
     },
 
     en: {
@@ -435,7 +525,93 @@
       sheetDeepNote: 'Opens at launch with ⭐ 1 Star (1,900 KRW). The same Star wallet works across 별별사주 and 별별타로.',
       deepPreviewLabel: 'Preview',
       deepPreviewText: 'A small fork at the end of your head line marks a moment when new options appear. In autumn 2027, it is a good current to pick up a postponed study or certificate again.',
-      sheetOk: 'OK'
+      sheetOk: 'OK',
+      /* photo quality & clarity (v2) */
+      qHead: '📊 Photo quality check',
+      qHeadSub: 'Checked on this device only · 0 sent to a server',
+      qChecking: 'Looking at your photo…',
+      qBright: 'Brightness',
+      qBrightGood: 'Good',
+      qBrightDark: 'Too dark',
+      qBrightBright: 'Too bright',
+      qSharp: 'Sharpness',
+      qSharpGood: 'Sharp',
+      qSharpSoft: 'A little blurry',
+      qSharpBlur: 'Shaky — retake',
+      qContrast: 'Framing & contrast',
+      qContrastGood: 'Lines stand out',
+      qContrastFace: 'Framing & contrast',
+      qContrastGoodFace: 'Contrast is good',
+      qContrastLow: 'Low contrast',
+      qMetricBright: function (v) { return 'Brightness ' + v + '%'; },
+      qMetricSharp: function (v) { return 'Sharp index ' + v; },
+      qMetricContrast: function (v) { return 'Contrast ' + v + '%'; },
+      qAllGood: 'Your palm lines show well! Go ahead with this photo ✨',
+      qAdviceTitle: 'Try this for a clearer photo',
+      qAdviceDarkPalm: 'Too dark · In daylight by a window, open your palm and take it again',
+      qAdviceDarkFace: 'Too dark · In daylight by a window, face the camera straight and take it again',
+      qAdviceBright: 'Too bright · Avoid glare on your hand and shoot in slightly shaded daylight',
+      qAdviceSoft: 'A little blurry · Hold still for a second and take it again',
+      qAdviceBlur: 'Shaky · Rest your elbow, open your palm and take it again',
+      qAdviceContrastPalm: 'In daylight by a window, open your palm and take it again',
+      qAdviceContrastFace: 'In daylight by a window, face the camera straight and take it again',
+      qRetry: '📷 Choose again',
+      qContinue: '✨ Enhance & continue',
+      enhLabel: 'Palm clarity enhance',
+      enhAria: 'Choose palm clarity enhance mode',
+      enhOriginal: 'Original',
+      enhEnhance: '✨ Clear enhance',
+      enhEdge: '🔍 Line emphasis',
+      enhRec: 'Recommended',
+      enhNoteOriginal: 'The photo exactly as you chose it',
+      enhNoteEnhance: 'Contrast + 3×3 sharpen to bring out the palm lines',
+      enhNoteEdge: 'Black-and-white high-contrast edges: life, head and heart lines at a glance',
+      tipsTitle: '📸 3 tips for a great shot',
+      palmSuccessTips: [
+        { t: 'Natural light, no shade', d: 'By a window, with no shadows across the palm' },
+        { t: 'Open palm, level with camera', d: 'Stretch your fingertips and keep parallel' },
+        { t: 'Avoid glare', d: 'Skip bright reflections and flash on your hand' }
+      ],
+      faceSuccessTips: [
+        { t: 'Bright natural light', d: 'Avoid shade and backlight' },
+        { t: 'Front-facing, no filter', d: 'Keep hair off your forehead' },
+        { t: 'Glasses off for a moment', d: 'So your eyes show clearly' }
+      ],
+      /* manual palm-type backup (no photo needed) */
+      manualTitle: 'Photo not working out?',
+      manualSub: 'Tap just three palm lines to get a reading without a photo',
+      manualOpen: '🤲 Pick palm-line types directly',
+      manualClose: 'Close',
+      manualCount: function (n) { return n + '/3 selected · only the lines you pick change the reading'; },
+      manualBtn: '✨ Read with these types',
+      manualNeedPick: 'Pick at least one palm line',
+      manualResultLabel: 'Palm Reading · Direct pick',
+      manualResultChip: 'Direct pick reading',
+      manualPickedTitle: 'Your picked palm types',
+      manualSummary: 'Read from the palm types you picked instead of a photo.',
+      manualResultNote: '✨ Read from the <strong>palm types you picked</strong> instead of a photo · only text is saved in Archive',
+      manualGroups: [
+        { key: 'life', emoji: '🌿', name: 'Life Line', sub: 'Vitality · Energy' },
+        { key: 'head', emoji: '🧭', name: 'Head Line', sub: 'Thought · Focus' },
+        { key: 'heart', emoji: '💗', name: 'Heart Line', sub: 'Feelings · Bonds' }
+      ],
+      manualOptions: {
+        life: [
+          { id: 'life-long', label: 'Long and clear', score: 90, text: 'Your life line is long and clear. Your base energy is solid, so even after a busy stretch one day of rest brings you right back. Make sure to take that breather the day after a big push.' },
+          { id: 'life-short', label: 'Short and faint', score: 76, text: 'Your life line looks short and faint. Short, frequent breaks suit you far better than long stretches. A 10-minute walk after lunch is the best tonic.' },
+          { id: 'life-fork', label: 'Forked in two', score: 85, text: 'Your life line forks into two. You come alive when opening a new path alongside the old one. If something has been waiting on the side, start it small.' }
+        ],
+        head: [
+          { id: 'head-straight', label: 'Runs straight', score: 87, text: 'Your head line runs straight and clean. Clear logic and practical sense make decisions fast, and you see things through.' },
+          { id: 'head-up', label: 'Curves upward', score: 88, text: 'The end of your head line curves upward. Strong imagination and sense for beauty help you find answers in new ideas. Jot them down right away.' },
+          { id: 'head-down', label: 'Curves downward', score: 81, text: 'The end of your head line curves downward. You weigh reality carefully and avoid big mistakes. When a worry drags on, write down just three points.' }
+        ],
+        heart: [
+          { id: 'heart-long', label: 'Long and soft', score: 90, text: 'Your heart line is long and soft. You read other people’s moods first, so people stay by your side for a long time. When things are not fine, say so first.' },
+          { id: 'heart-short', label: 'Short and strong', score: 83, text: 'Your heart line is short and strong. You say how you feel instead of holding it in, which keeps your heart light. Pause a beat when words come fast.' },
+          { id: 'heart-chain', label: 'Chained links', score: 86, text: 'Your heart line links like a chain. Your feelings may rise and fall a little, yet that gives you a wide heart for others. On a wobbly day, talk briefly with someone close.' }
+        ]
+      }
     }
   };
 
@@ -770,25 +946,511 @@
      ========================================================= */
   function setPhoto(file) {
     clearPhoto();
-    state.photo = { url: URL.createObjectURL(file), name: file.name || 'photo' };
+    state.photo = { url: URL.createObjectURL(file), name: file.name || 'photo', quality: null, src: null, proc: null };
+    state.enhance = 'enhance';   /* recommended by default */
+    state.issueAck = false;
     renderCapture();
+    preparePhoto(state.photo.url);
   }
   function clearPhoto() {
     if (state.photo && state.photo.url) {
       try { URL.revokeObjectURL(state.photo.url); } catch (e) {}
     }
     state.photo = null;
+    state.enhance = 'enhance';
+    state.issueAck = false;
     /* also wipe the preview element so no photo stays in the DOM */
     var img = document.getElementById('photoImg');
     if (img && img.parentNode) img.parentNode.removeChild(img);
+    var cv = document.getElementById('photoCanvas');
+    if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
     var chip = document.querySelector('.photo-chip');
     if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
     var pf = document.getElementById('previewFrame');
     if (pf) pf.classList.remove('has-photo');
+    var tools = document.getElementById('photoTools');
+    if (tools) tools.innerHTML = '';
     var pb = document.getElementById('analyzePhotoBtn');
     if (pb && pb.parentNode) pb.parentNode.removeChild(pb);
     var cb = document.getElementById('clearPhotoBtn');
     if (cb && cb.parentNode) cb.parentNode.removeChild(cb);
+  }
+
+  /* =========================================================
+     PHOTO QUALITY CHECK & CLARITY ENHANCE (v2)
+     Everything below runs on <canvas> inside this browser only.
+     No upload, no network: CSP connect-src 'none' stays intact,
+     and all buffers die with the object URL in clearPhoto().
+     ========================================================= */
+  var QUALITY_MAX = 200;     /* small copy used for quality metrics */
+  var ENHANCE_MAX = 720;     /* working copy used for the enhance preview */
+  var SHARP_SOFT_RATIO = 0.14;
+  var SHARP_GOOD_RATIO = 0.55;
+
+  function clamp255(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+
+  function copyToPixels(img, maxSide) {
+    var w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+    if (!w0 || !h0) return null;
+    var s = Math.min(1, maxSide / Math.max(w0, h0));
+    var w = Math.max(1, Math.round(w0 * s)), h = Math.max(1, Math.round(h0 * s));
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+    return { width: w, height: h, data: ctx.getImageData(0, 0, w, h) };
+  }
+
+  function histPercentile(hist, total, ratio) {
+    var target = total * ratio, acc = 0;
+    for (var v = 0; v < 256; v++) { acc += hist[v]; if (acc >= target) return v; }
+    return 255;
+  }
+
+  /* 3 traffic-light checks: brightness · sharpness (Laplacian variance, normalised) · contrast/skin tone */
+  function analyzePixels(pix) {
+    var w = pix.width, h = pix.height, d = pix.data.data, n = w * h;
+    var gray = new Float32Array(n);
+    var hist = new Uint32Array(256);
+    var sum = 0, dark = 0, bright = 0, skin = 0;
+    var i, j;
+    for (i = 0, j = 0; i < n; i++, j += 4) {
+      var r = d[j], g = d[j + 1], b = d[j + 2];
+      var y = 0.299 * r + 0.587 * g + 0.114 * b;
+      gray[i] = y; sum += y;
+      if (y < 45) dark++;
+      if (y > 240) bright++;
+      var mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      var mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      if (r > 60 && g > 30 && b > 15 && r >= g && g >= b - 8 && (r - b) > 12 && (mx - mn) > 10 && r < 250) skin++;
+      hist[y < 0 ? 0 : (y > 255 ? 255 : Math.round(y))]++;
+    }
+    var mean = sum / n;
+    var variance = 0;
+    for (i = 0; i < n; i++) { var dv = gray[i] - mean; variance += dv * dv; }
+    var std = Math.sqrt(variance / n);
+    var p5 = histPercentile(hist, n, 0.05), p95 = histPercentile(hist, n, 0.95);
+    var spread = p95 - p5;
+    var lapSum = 0, lapSq = 0, cnt = 0;
+    for (var yy = 1; yy < h - 1; yy++) {
+      var row = yy * w;
+      for (var xx = 1; xx < w - 1; xx++) {
+        var idx = row + xx;
+        var lap = 4 * gray[idx] - gray[idx - 1] - gray[idx + 1] - gray[idx - w] - gray[idx + w];
+        lapSum += lap; lapSq += lap * lap; cnt++;
+      }
+    }
+    var lapMean = cnt ? lapSum / cnt : 0;
+    var lapVar = cnt ? Math.max(0, lapSq / cnt - lapMean * lapMean) : 0;
+    var ratio = lapVar / Math.max(std * std, 1);
+    var sharpIndex = Math.round(Math.max(0, Math.min(1, ratio)) * 100 * Math.min(1, lapVar / 10));
+    var darkRatio = dark / n, brightRatio = bright / n, skinRatio = skin / n;
+
+    var brightness = (mean < 62 || darkRatio > 0.45) ? 'dark' : ((mean > 205 || brightRatio > 0.30) ? 'bright' : 'good');
+    var sharpness = (lapVar < 2 || ratio < SHARP_SOFT_RATIO) ? 'blur' : (ratio < SHARP_GOOD_RATIO ? 'soft' : 'good');
+    var contrast = (spread < 26 || std < 12 || skinRatio < 0.10) ? 'low' : 'good';
+
+    return {
+      brightness: brightness, sharpness: sharpness, contrast: contrast,
+      mean: mean, std: std, spread: spread, lapVar: lapVar, ratio: ratio,
+      darkRatio: darkRatio, brightRatio: brightRatio, skinRatio: skinRatio,
+      metrics: {
+        brightPct: Math.round(mean / 2.55),
+        sharpIndex: sharpIndex,
+        contrastPct: Math.round(spread / 2.55)
+      },
+      issue: brightness !== 'good' || sharpness !== 'good' || contrast !== 'good'
+    };
+  }
+
+  /* tone LUT: lift dark shots (gamma) + gentle auto-levels (0.5–99.5%) blended to keep natural skin tone */
+  function buildToneLut(hist, n, meanY) {
+    var gamma = meanY < 110 ? 0.75 : 1;
+    var lo = histPercentile(hist, n, 0.005), hi = histPercentile(hist, n, 0.995);
+    var gmap = function (v) { return gamma === 1 ? v : 255 * Math.pow(v / 255, gamma); };
+    var loG = gmap(lo), hiG = gmap(hi), rangeG = hiG - loG;
+    var stretch = rangeG >= 30;
+    var lut = new Float32Array(256);
+    for (var v = 0; v < 256; v++) {
+      var g = gmap(v);
+      if (stretch) {
+        var st = clamp255((g - loG) * 255 / rangeG);
+        g = clamp255(g + 0.6 * (st - g));
+      }
+      lut[v] = g;
+    }
+    return lut;
+  }
+
+  /* separable box blur (radius r) on a Float32Array grayscale buffer — used for unsharp mask */
+  function boxBlurF(src, w, h, r) {
+    var tmp = new Float32Array(w * h);
+    var out = new Float32Array(w * h);
+    var x, y, k, sum;
+    var win = r * 2 + 1;
+    for (y = 0; y < h; y++) {
+      var row = y * w;
+      sum = 0;
+      for (k = -r; k <= r; k++) sum += src[row + Math.min(w - 1, Math.max(0, k))];
+      for (x = 0; x < w; x++) {
+        tmp[row + x] = sum / win;
+        sum += src[row + Math.min(w - 1, x + r + 1)] - src[row + Math.max(0, x - r)];
+      }
+    }
+    for (x = 0; x < w; x++) {
+      sum = 0;
+      for (k = -r; k <= r; k++) sum += tmp[Math.min(h - 1, Math.max(0, k)) * w + x];
+      for (y = 0; y < h; y++) {
+        out[y * w + x] = sum / win;
+        sum += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x];
+      }
+    }
+    return out;
+  }
+
+  /* ✨ 선명 보정 — contrast + unsharp mask (3×3 box, radius 2) so palm lines stand out */
+  function applyEnhancePixels(src, w, h) {
+    var d = src.data, n = w * h, i, j;
+    var hist = new Uint32Array(256), sumY = 0;
+    for (i = 0, j = 0; i < n; i++, j += 4) {
+      var y0 = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+      sumY += y0;
+      hist[y0 < 0 ? 0 : (y0 > 255 ? 255 : Math.round(y0))]++;
+    }
+    var lut = buildToneLut(hist, n, sumY / n);
+    var buf = new Float32Array(n * 3);
+    var lum = new Float32Array(n);
+    for (i = 0, j = 0; i < n; i++, j += 4) {
+      var r = d[j], g = d[j + 1], b = d[j + 2];
+      var yy = 0.299 * r + 0.587 * g + 0.114 * b;
+      var yi = yy < 0 ? 0 : (yy > 255 ? 255 : Math.round(yy));
+      var y2 = lut[yi];
+      var k = yy > 1 ? y2 / yy : 0;
+      buf[i * 3] = clamp255(r * k); buf[i * 3 + 1] = clamp255(g * k); buf[i * 3 + 2] = clamp255(b * k);
+      lum[i] = y2;
+    }
+    var lumS = boxBlurF(lum, w, h, 1);
+    var blur = boxBlurF(lumS, w, h, 2);
+    var out = new Uint8ClampedArray(n * 4);
+    var amount = 1.2;
+    for (i = 0; i < n; i++) {
+      var detail = amount * (lumS[i] - blur[i]);
+      var o = i * 4;
+      out[o] = clamp255(buf[i * 3] + detail);
+      out[o + 1] = clamp255(buf[i * 3 + 1] + detail);
+      out[o + 2] = clamp255(buf[i * 3 + 2] + detail);
+      out[o + 3] = 255;
+    }
+    return out;
+  }
+
+  /* 🔍 손금 강조 — grayscale + tone LUT + strong edge emphasis + high contrast */
+  function applyEdgePixels(src, w, h) {
+    var d = src.data, n = w * h, i, j;
+    var hist = new Uint32Array(256), sumY = 0;
+    var gray = new Float32Array(n);
+    for (i = 0, j = 0; i < n; i++, j += 4) {
+      var y0 = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+      gray[i] = y0; sumY += y0;
+      hist[y0 < 0 ? 0 : (y0 > 255 ? 255 : Math.round(y0))]++;
+    }
+    var lut = buildToneLut(hist, n, sumY / n);
+    var g2 = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      var gi = Math.round(gray[i]);
+      g2[i] = lut[gi < 0 ? 0 : (gi > 255 ? 255 : gi)];
+    }
+    var gS = boxBlurF(g2, w, h, 1);
+    var blur = boxBlurF(gS, w, h, 2);
+    var out = new Uint8ClampedArray(n * 4);
+    var amount = 1.5;
+    for (i = 0; i < n; i++) {
+      var v = gS[i] + amount * (gS[i] - blur[i]);
+      v = clamp255((v - 128) * 1.12 + 128);
+      var o = i * 4;
+      out[o] = v; out[o + 1] = v; out[o + 2] = v; out[o + 3] = 255;
+    }
+    return out;
+  }
+
+  function getEnhancedCanvas(kind) {
+    var p = state.photo;
+    if (!p || !p.src) return null;
+    if (!p.proc) p.proc = {};
+    if (p.proc[kind]) return p.proc[kind];
+    var w = p.src.width, h = p.src.height;
+    var pixels = kind === 'edge' ? applyEdgePixels(p.src.data, w, h) : applyEnhancePixels(p.src.data, w, h);
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    var id = ctx.createImageData(w, h);
+    id.data.set(pixels);
+    ctx.putImageData(id, 0, 0);
+    p.proc[kind] = cv;
+    return cv;
+  }
+
+  function syncPreview() {
+    var img = document.getElementById('photoImg');
+    var cv = document.getElementById('photoCanvas');
+    if (!img || !cv || !state.photo) return;
+    var kind = state.enhance;
+    if (kind === 'original' || !state.photo.src) {
+      img.hidden = false; cv.hidden = true; return;
+    }
+    var srcCv = getEnhancedCanvas(kind);
+    if (!srcCv) { img.hidden = false; cv.hidden = true; return; }
+    if (cv.width !== srcCv.width) cv.width = srcCv.width;
+    if (cv.height !== srcCv.height) cv.height = srcCv.height;
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(srcCv, 0, 0);
+    img.hidden = true; cv.hidden = false;
+  }
+
+  function preparePhoto(url) {
+    var img = new Image();
+    img.onload = function () {
+      if (!state.photo || state.photo.url !== url) return;
+      try {
+        var small = copyToPixels(img, QUALITY_MAX);
+        if (!small) return;
+        var q = analyzePixels(small);
+        var src = copyToPixels(img, ENHANCE_MAX);
+        if (!state.photo || state.photo.url !== url) return;
+        state.photo.quality = q;
+        state.photo.width = img.naturalWidth;
+        state.photo.height = img.naturalHeight;
+        state.photo.src = src;
+        state.photo.proc = {};
+        renderPhotoTools();
+      } catch (e) { /* canvas unavailable — plain preview stays */ }
+    };
+    img.onerror = function () {
+      if (!state.photo || state.photo.url !== url) return;
+      toast(T[state.lang].toastNotImage);
+    };
+    img.src = url;
+  }
+
+  function enhNote(t) {
+    if (state.enhance === 'original') return t.enhNoteOriginal;
+    if (state.enhance === 'edge') return t.enhNoteEdge;
+    return t.enhNoteEnhance;
+  }
+
+  function qualityTile(key, icon, label, stateText, metric, level) {
+    return '<div class="q-tile ' + level + '" data-q="' + key + '" data-level="' + level + '">' +
+      '<span class="q-ico" aria-hidden="true">' + icon + '</span>' +
+      '<span class="q-label">' + esc(label) + '</span>' +
+      '<span class="q-state">' + esc(stateText) + '</span>' +
+      '<span class="q-metric">' + esc(metric) + '</span>' +
+      '</div>';
+  }
+
+  function buildQualityTiles(q, t, isFace) {
+    var bLevel = q.brightness === 'good' ? 'good' : (q.brightness === 'dark' ? 'bad' : 'warn');
+    var bText = q.brightness === 'good' ? t.qBrightGood : (q.brightness === 'dark' ? t.qBrightDark : t.qBrightBright);
+    var sLevel = q.sharpness === 'good' ? 'good' : (q.sharpness === 'blur' ? 'bad' : 'warn');
+    var sText = q.sharpness === 'good' ? t.qSharpGood : (q.sharpness === 'blur' ? t.qSharpBlur : t.qSharpSoft);
+    var cLevel = q.contrast === 'good' ? 'good' : 'warn';
+    var cText = q.contrast === 'good' ? (isFace ? t.qContrastGoodFace : t.qContrastGood) : t.qContrastLow;
+    return qualityTile('brightness', '💡', t.qBright, bText, t.qMetricBright(q.metrics.brightPct), bLevel) +
+      qualityTile('sharpness', '🔎', t.qSharp, sText, t.qMetricSharp(q.metrics.sharpIndex), sLevel) +
+      qualityTile('contrast', '🎯', isFace ? t.qContrastFace : t.qContrast, cText, t.qMetricContrast(q.metrics.contrastPct), cLevel);
+  }
+
+  function qualityAdvice(q, mode, t) {
+    var list = [];
+    if (q.brightness === 'dark') list.push(mode === 'palm' ? t.qAdviceDarkPalm : t.qAdviceDarkFace);
+    if (q.brightness === 'bright') list.push(t.qAdviceBright);
+    if (q.sharpness === 'blur') list.push(t.qAdviceBlur);
+    else if (q.sharpness === 'soft') list.push(t.qAdviceSoft);
+    /* the dark-photo advice already carries the natural-light sentence, so no duplicate line */
+    if (q.contrast === 'low' && q.brightness !== 'dark') list.push(mode === 'palm' ? t.qAdviceContrastPalm : t.qAdviceContrastFace);
+    return list;
+  }
+
+  function enhanceButton(mode, label, small) {
+    var on = state.enhance === mode;
+    return '<button class="enh-btn' + (on ? ' active' : '') + '" type="button" aria-pressed="' + (on ? 'true' : 'false') + '" data-enh="' + mode + '">' +
+      '<span>' + esc(label) + '</span>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</button>';
+  }
+
+  function renderPhotoTools() {
+    var slot = document.getElementById('photoTools');
+    if (!slot) return;
+    if (!state.photo) { slot.innerHTML = ''; return; }
+    var t = T[state.lang];
+    var q = state.photo.quality;
+    if (!q) {
+      slot.innerHTML = '<div class="quality-panel" id="qualityPanel"><div class="qp-head"><strong>' + esc(t.qHead) + '</strong><span>' + esc(t.qHeadSub) + '</span></div><p class="q-checking">' + esc(t.qChecking) + '</p></div>';
+      return;
+    }
+    var issue = q.brightness !== 'good' || q.sharpness !== 'good' || q.contrast !== 'good';
+    var html = '<div class="quality-panel" id="qualityPanel" data-ok="' + (issue ? 'false' : 'true') + '">' +
+      '<div class="qp-head"><strong>' + esc(t.qHead) + '</strong><span>' + esc(t.qHeadSub) + '</span></div>' +
+      '<div class="q-list">' + buildQualityTiles(q, t, state.mode === 'face') + '</div>';
+    if (issue) {
+      html += '<div class="q-advice" id="qAdvice"><strong>' + esc(t.qAdviceTitle) + '</strong><ul>' +
+        qualityAdvice(q, state.mode, t).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+      if (!state.issueAck) {
+        html += '<div class="q-actions row2">' +
+          '<button class="btn soft" id="qRetryBtn" type="button">' + esc(t.qRetry) + '</button>' +
+          '<button class="btn primary" id="qContinueBtn" type="button">' + esc(t.qContinue) + '</button>' +
+          '</div>';
+      }
+    } else {
+      html += '<p class="q-ok" id="qOk">' + esc(t.qAllGood) + '</p>';
+    }
+    html += '</div>';
+    html += '<div class="enhance-block" id="enhanceBlock">' +
+      '<div class="enh-head"><strong>' + esc(t.enhLabel) + '</strong><span id="enhNote">' + esc(enhNote(t)) + '</span></div>' +
+      '<div class="enhance-bar" id="enhanceBar" role="group" aria-label="' + esc(t.enhAria) + '">' +
+        enhanceButton('original', t.enhOriginal, '') +
+        enhanceButton('enhance', t.enhEnhance, t.enhRec) +
+        enhanceButton('edge', t.enhEdge, '') +
+      '</div>' +
+    '</div>';
+    slot.innerHTML = html;
+
+    $$('#enhanceBar .enh-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setEnhanceMode(b.getAttribute('data-enh')); });
+    });
+    var retry = document.getElementById('qRetryBtn');
+    if (retry) retry.addEventListener('click', function () {
+      var alb = document.getElementById('albumInput');
+      if (alb) alb.click();
+    });
+    var cont = document.getElementById('qContinueBtn');
+    if (cont) cont.addEventListener('click', function () {
+      state.issueAck = true;
+      setEnhanceMode('enhance');
+      startAnalysis(true);   /* apply the enhance and go straight on to the reading */
+    });
+    syncPreview();
+  }
+
+  function setEnhanceMode(mode) {
+    if (mode !== 'original' && mode !== 'enhance' && mode !== 'edge') return;
+    state.enhance = mode;
+    var t = T[state.lang];
+    $$('#enhanceBar .enh-btn').forEach(function (b) {
+      var on = b.getAttribute('data-enh') === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var note = document.getElementById('enhNote');
+    if (note) note.textContent = enhNote(t);
+    syncPreview();
+  }
+
+  function successTipsHtml(isPalm) {
+    var t = T[state.lang];
+    var tips = isPalm ? t.palmSuccessTips : t.faceSuccessTips;
+    return '<div class="tips-card" id="tipsCard">' +
+      '<div class="tc-title">' + esc(t.tipsTitle) + '</div>' +
+      '<ul>' + tips.map(function (x, i) {
+        return '<li><span class="tc-num" aria-hidden="true">' + (i + 1) + '</span><span class="tc-copy"><strong>' + esc(x.t) + '</strong> <span class="tc-d">' + esc(x.d) + '</span></span></li>';
+      }).join('') + '</ul>' +
+    '</div>';
+  }
+
+  /* =========================================================
+     MANUAL PALM-TYPE BACKUP — pick 3 lines when a photo will not work
+     ========================================================= */
+  function manualPickCount() {
+    return (state.manualPicks.life ? 1 : 0) + (state.manualPicks.head ? 1 : 0) + (state.manualPicks.heart ? 1 : 0);
+  }
+
+  function findManualOption(t, group, id) {
+    var list = (t.manualOptions && t.manualOptions[group]) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function manualPickerHtml() {
+    var t = T[state.lang];
+    return t.manualGroups.map(function (g) {
+      var picked = state.manualPicks[g.key];
+      var opts = (t.manualOptions && t.manualOptions[g.key]) || [];
+      return '<div class="mp-group" data-group="' + g.key + '">' +
+        '<div class="mp-head"><span aria-hidden="true">' + g.emoji + '</span><strong>' + esc(g.name) + '</strong><small>' + esc(g.sub) + '</small></div>' +
+        '<div class="mp-opts" role="radiogroup" aria-label="' + esc(g.name) + '">' +
+          opts.map(function (o) {
+            var on = picked === o.id;
+            return '<button class="mp-opt' + (on ? ' active' : '') + '" type="button" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" data-mp-group="' + g.key + '" data-mp-id="' + esc(o.id) + '">' + esc(o.label) + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    }).join('') +
+    '<div class="mp-foot">' +
+      '<span class="mp-count" id="mpCount">' + esc(t.manualCount(manualPickCount())) + '</span>' +
+      '<button class="btn primary" id="manualGoBtn" type="button">' + esc(t.manualBtn) + '</button>' +
+    '</div>';
+  }
+
+  function renderManualPicker() {
+    var box = document.getElementById('manualPicker');
+    if (!box) return;
+    box.innerHTML = manualPickerHtml();
+    var t = T[state.lang];
+    $$('#manualPicker .mp-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var g = b.getAttribute('data-mp-group'), id = b.getAttribute('data-mp-id');
+        state.manualPicks[g] = (state.manualPicks[g] === id) ? null : id;
+        renderManualPicker();
+      });
+    });
+    var goBtn = document.getElementById('manualGoBtn');
+    if (goBtn) goBtn.addEventListener('click', function () {
+      if (manualPickCount() === 0) { toast(t.manualNeedPick); return; }
+      state.result = buildManualResult(state.hand, state.manualPicks);
+      state.saved = false;
+      go('result');
+    });
+  }
+
+  function manualCardHtml() {
+    var t = T[state.lang];
+    return '<div class="manual-card" id="manualCard">' +
+      '<div class="mc-head"><span class="mc-emoji" aria-hidden="true">🤲</span><div><strong>' + esc(t.manualTitle) + '</strong><small>' + esc(t.manualSub) + '</small></div></div>' +
+      '<button class="btn soft mc-toggle" id="manualToggleBtn" type="button" aria-expanded="' + (state.manualOpen ? 'true' : 'false') + '" aria-controls="manualPicker">' + esc(state.manualOpen ? t.manualClose : t.manualOpen) + '</button>' +
+      '<div class="manual-picker" id="manualPicker"' + (state.manualOpen ? '' : ' hidden') + '></div>' +
+    '</div>';
+  }
+
+  function buildManualResult(hand, picks) {
+    var lang = state.lang;
+    var t = T[lang];
+    var kind = hand === 'left' ? 'palm-left' : 'palm-right';
+    var r = buildResult(kind, lang, 'manual');
+    var keys = ['life', 'head', 'heart'];
+    for (var i = 0; i < keys.length; i++) {
+      var o = picks[keys[i]] ? findManualOption(t, keys[i], picks[keys[i]]) : null;
+      if (!o) continue;
+      r.lines[i].score = o.score;
+      r.lines[i].text = o.text;
+    }
+    var sum = 0;
+    for (var k = 0; k < r.lines.length; k++) sum += r.lines[k].score;
+    r.score = Math.round(sum / r.lines.length);
+    r.label = t.manualResultLabel + ' · ' + (hand === 'left' ? t.leftHand : t.rightHand);
+    r.summary = t.manualSummary + ' ' + r.summary;
+    r.manual = { life: picks.life || null, head: picks.head || null, heart: picks.heart || null };
+    return r;
+  }
+
+  function manualPickedHtml(r) {
+    var t = T[state.lang];
+    var L = r.lang || state.lang;
+    var keys = ['life', 'head', 'heart'], chips = [];
+    for (var i = 0; i < keys.length; i++) {
+      var o = r.manual && r.manual[keys[i]] ? findManualOption(T[L], keys[i], r.manual[keys[i]]) : null;
+      if (o) chips.push('<span>' + esc(o.label) + '</span>');
+    }
+    if (!chips.length) return '';
+    return '<div class="res-manual" id="resManual"><strong>' + esc(t.manualPickedTitle) + '</strong>' + chips.join('') + '</div>';
   }
 
   function renderCapture() {
@@ -811,26 +1473,29 @@
         '<div class="privacy-badge" id="privacyBadge"><span class="pb-lock" aria-hidden="true">🔒</span><span>' + esc(t.privacyBadge) + '</span></div>' +
         '<div class="preview-frame' + (state.photo ? ' has-photo' : '') + '" id="previewFrame">' +
           '<div class="guide-layer">' + (isPalm ? palmGuideSVG() : faceGuideSVG()) + '</div>' +
-          (state.photo ? '<img class="photo-img" id="photoImg" src="' + state.photo.url + '" alt="' + esc(t.photoPreviewAlt) + '"><span class="photo-chip">' + esc(t.previewOnlyChip) + '</span>' : '') +
+          (state.photo ? '<img class="photo-img" id="photoImg" src="' + state.photo.url + '" alt="' + esc(t.photoPreviewAlt) + '"><canvas class="photo-img" id="photoCanvas" hidden aria-label="' + esc(t.enhLabel) + '"></canvas><span class="photo-chip">' + esc(t.previewOnlyChip) + '</span>' : '') +
         '</div>' +
-        '<ul class="tips">' + (isPalm ? t.palmTips : t.faceTips).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<div id="photoTools" class="photo-tools"></div>' +
+        successTipsHtml(isPalm) +
         '<div class="cap-btns">' +
+          (state.photo ? '<button class="btn primary lg" id="analyzePhotoBtn" type="button">✨ ' + esc(t.analyzeThisPhoto) + '</button>' : '') +
           '<div class="row2">' +
             '<button class="btn soft" id="cameraBtn" type="button">📷 ' + esc(t.takePhoto) + '</button>' +
             '<button class="btn soft" id="albumBtn" type="button">🖼️ ' + esc(t.pickPhoto) + '</button>' +
           '</div>' +
-          (state.photo ?
-            '<button class="btn primary" id="analyzePhotoBtn" type="button">✨ ' + esc(t.analyzeThisPhoto) + '</button>' +
-            '<button class="btn ghost danger" id="clearPhotoBtn" type="button">🗑 ' + esc(t.clearPhoto) + '</button>' : '') +
+          (state.photo ? '<button class="btn ghost danger" id="clearPhotoBtn" type="button">🗑 ' + esc(t.clearPhoto) + '</button>' : '') +
           '<button class="btn demo" id="demoBtn" type="button"><span>✨ ' + esc(t.demoBtn) + '</span><small>' + esc(t.demoBtnSub) + '</small></button>' +
         '</div>' +
         '<p class="proto-note">' + t.protoNote + '</p>' +
       '</div>' +
+      (isPalm ? manualCardHtml() : '') +
       '<div class="privacy-strip">🛡️ ' + esc(t.privacyStrip) + '</div>' +
       '<input type="file" id="cameraInput" accept="image/*" capture="' + (isPalm ? 'environment' : 'user') + '" hidden>' +
       '<input type="file" id="albumInput" accept="image/*" hidden>';
 
     bindCapture();
+    if (state.photo) renderPhotoTools();
+    if (state.manualOpen) renderManualPicker();
   }
 
   function bindCapture() {
@@ -857,6 +1522,18 @@
         state.hand = b.getAttribute('data-hand') === 'right' ? 'right' : 'left';
         renderCapture();
       });
+    });
+    var manualToggle = $('#manualToggleBtn');
+    if (manualToggle) manualToggle.addEventListener('click', function () {
+      state.manualOpen = !state.manualOpen;
+      manualToggle.setAttribute('aria-expanded', state.manualOpen ? 'true' : 'false');
+      manualToggle.textContent = state.manualOpen ? t.manualClose : t.manualOpen;
+      var picker = document.getElementById('manualPicker');
+      if (picker) {
+        picker.hidden = !state.manualOpen;
+        if (state.manualOpen) renderManualPicker();
+        else picker.innerHTML = '';
+      }
     });
   }
 
@@ -899,11 +1576,12 @@
     var t = T[state.lang];
     var L = r.lang || state.lang;
     var modeLabel = r.label;
+    var isManual = r.source === 'manual';
     var el = $('#view-result');
     el.innerHTML =
       '<div class="res-topbar">' +
         '<button class="back-link" type="button" data-go="home">← ' + esc(t.home) + '</button>' +
-        '<span class="res-demo-chip">' + esc(t.demoChip) + '</span>' +
+        '<span class="res-demo-chip' + (isManual ? ' manual' : '') + '">' + esc(isManual ? t.manualResultChip : t.demoChip) + '</span>' +
       '</div>' +
       '<article class="res-hero">' +
         '<span class="res-stars" aria-hidden="true">✦</span>' +
@@ -918,6 +1596,7 @@
           '</div>' +
         '</div>' +
         '<p class="res-summary">“' + esc(r.summary) + '”</p>' +
+        (isManual && r.manual ? manualPickedHtml(r) : '') +
         (r.mode === 'face' && r.balance ?
           '<div class="balance-box"><div class="balance-head"><span>' + esc(t.balanceLabel) + '</span><strong>' + r.balance + '%</strong></div><div class="bar gold"><span style="width:' + r.balance + '%"></span></div></div>' : '') +
       '</article>' +
@@ -935,7 +1614,7 @@
           '</div>';
         }).join('') +
       '</div>' +
-      '<div class="card-note">' + t.resultDemoNote + '</div>' +
+      '<div class="card-note">' + (isManual ? t.manualResultNote : t.resultDemoNote) + '</div>' +
       '<div class="res-actions">' +
         '<button class="btn primary lg" id="shareCardBtn" type="button">📸 ' + esc(t.saveCard) + '</button>' +
         '<div class="row2">' +
@@ -1472,7 +2151,12 @@
     try { localStorage.setItem(LS.lang, state.lang); } catch (e) {}
     if (state.result) {
       var r = state.result;
-      var rebuilt = buildResult(r.kind, state.lang, r.source);
+      var rebuilt;
+      if (r.source === 'manual' && r.manual) {
+        rebuilt = buildManualResult(r.kind === 'palm-right' ? 'right' : 'left', r.manual);
+      } else {
+        rebuilt = buildResult(r.kind, state.lang, r.source);
+      }
       rebuilt.id = r.id; rebuilt.date = r.date; rebuilt.savedAt = r.savedAt;
       state.result = rebuilt;
       state.saved = !!r.savedAt;
@@ -1536,6 +2220,9 @@
     go: go,
     loadArchive: loadArchive,
     buildShareCard: buildShareCard,
-    buildResult: buildResult
+    buildResult: buildResult,
+    buildManualResult: buildManualResult,
+    analyzePixels: analyzePixels,
+    setEnhanceMode: setEnhanceMode
   };
 })();
