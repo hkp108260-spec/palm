@@ -11,8 +11,13 @@
   var LS = {
     large: 'bbsongeum_large_text',
     lang: 'bbsongeum_lang',
-    archive: 'bbsongeum_archive_v1'
+    archive: 'bbsongeum_archive_v1',
+    notify: 'bbsongeum_daily_notify'
   };
+
+  /* 매일 아침 손금 운세 알림 시간 선택지 (기본 08:00) */
+  var NOTIFY_TIMES = ['07:00', '08:00', '09:00', '10:00', '12:00', '20:00'];
+  var NOTIFY_DEFAULT_TIME = '08:00';
 
   var LANGS = ['ko', 'en', 'ja', 'zh'];
   var LANG_LABELS = { ko: '한국어', en: 'English', ja: '日本語', zh: '繁體中文' };
@@ -74,12 +79,10 @@
       backHome: '홈으로',
       home: '홈으로',
       /* hero */
-      heroEyebrow: '별별스튜디오 · 손금',
       heroTitle1: '손바닥에 적힌',
       heroTitle2: '나만의 별',
       heroTitle3: '을 읽어요',
-      heroSub: '손바닥 사진 한 장이면 충분해요. 오늘의 나를 따뜻하게 풀어드려요.',
-      privacyChip: '얼굴 사진 안 받음 · 손금 사진 저장 0',
+      privacyChip: '사진 저장 안 함',
       /* large text */
       bigTitle: '큰 글씨',
       bigDesc: '메뉴는 한 줄로, 글씨도 1.2배',
@@ -95,7 +98,7 @@
       dailyDesc: '날짜 따라 매일 바뀌는 오늘의 기운·행운·추천 색',
       compatTitle: '손금 궁합',
       compatDesc: '두 사람의 손금으로 보는 케미',
-      y2027Title: '2027 정미년 운 흐름',
+      y2027Title: '2027 정미년\n운 흐름',
       y2027Desc: '손금으로 보는 새해 강점·주의점',
       tagFree: '무료',
       tagStar1: '⭐ 별 1개 · 990원',
@@ -316,6 +319,17 @@
         colorLabel: '추천 색상',
         ctaLead: '내 손금 제대로 보고 싶다면?',
         ctaBtn: '⭐1 정밀 손금 보기',
+        notify: {
+          title: '매일 아침 손금 운세 알림',
+          sub: '원하는 시간에 무료 오늘의 손금 운세를 받아보세요 · 정식 오픈(DB 연결) 시 실제 푸시 발송',
+          stateOn: 'ON',
+          stateOff: 'OFF',
+          timeLabel: '알림 시간',
+          switchAria: '매일 아침 손금 운세 알림 켜기·끄기',
+          toastOn: '설정 저장됨 · 월요일 DB 연결 후 실제 아침 알림으로 발송돼요',
+          toastOff: '아침 알림을 껐어요',
+          toastTime: '알림 시간 저장됨 · {time}'
+        },
         keywords: [
           { emoji: '🌿', word: '고요한 추진력', line: '오늘은 서두르지 않아도 일이 제 속도로 굴러가요. 한 가지에 집중하면 생각보다 멀리 가요.' },
           { emoji: '✨', word: '반짝이는 결단', line: '망설이던 작은 결정 하나를 오늘 정하면 마음이 한결 가벼워져요.' },
@@ -467,12 +481,10 @@
       sib3: 'Palm',
       backHome: 'Home',
       home: 'Home',
-      heroEyebrow: 'Byeolbyeol Studio · Palm Reading',
       heroTitle1: 'Your own star, written on',
       heroTitle2: 'your palm',
       heroTitle3: '',
-      heroSub: 'One palm photo is enough. A warm reading of who you are today.',
-      privacyChip: 'No face photos · 0 palm photos stored',
+      privacyChip: 'No photos saved',
       bigTitle: 'Large Text',
       bigDesc: 'One column · 1.2× text',
       bigOn: 'On',
@@ -699,6 +711,17 @@
         colorLabel: 'Lucky color',
         ctaLead: 'Want to read your real palm?',
         ctaBtn: '⭐1 Precision Palm Reading',
+        notify: {
+          title: 'Daily Morning Palm Alert',
+          sub: 'Get your free Today’s Palm Fortune at the time you choose · real push delivery starts when the service opens (DB connected)',
+          stateOn: 'ON',
+          stateOff: 'OFF',
+          timeLabel: 'Alert time',
+          switchAria: 'Turn the daily morning palm alert on or off',
+          toastOn: 'Saved · real morning alerts will be sent after Monday’s DB connection',
+          toastOff: 'Morning alert turned off',
+          toastTime: 'Alert time saved · {time}'
+        },
         keywords: [
           { emoji: '🌿', word: 'Quiet Momentum', line: 'You do not have to rush today; things move at their own pace. Focus on one thing and you will go further than you think.' },
           { emoji: '✨', word: 'Bright Decision', line: 'Settle one small choice you have been putting off, and your mind will feel lighter today.' },
@@ -850,12 +873,10 @@
       "sib3": "手相",
       "backHome": "ホームへ",
       "home": "ホームへ",
-      "heroEyebrow": "星々スタジオ · 手相",
       "heroTitle1": "手のひらに書かれた",
       "heroTitle2": "わたしだけの星",
       "heroTitle3": "を読む",
-      "heroSub": "手のひらの写真が1枚あれば十分。今日のあなたをあたたかく読み解きます。",
-      "privacyChip": "顔写真は不要 · 手相写真の保存は0",
+      "privacyChip": "写真は保存しません",
       "bigTitle": "大文字",
       "bigDesc": "メニューは1列に、文字も1.2倍",
       "bigOn": "オン",
@@ -869,7 +890,7 @@
       "dailyDesc": "日付で毎日変わる今日の気・ラッキー行動・おすすめの色",
       "compatTitle": "手相相性",
       "compatDesc": "二人の手相で見る相性",
-      "y2027Title": "2027 丁未年の運の流れ",
+      "y2027Title": "2027 丁未年\n運の流れ",
       "y2027Desc": "手相で見る新年の強み・注意点",
       "tagFree": "無料",
       "tagStar1": "⭐ 星1個 · 990ウォン",
@@ -1108,6 +1129,17 @@
         "colorLabel": "おすすめの色",
         "ctaLead": "自分の手相をちゃんと見たいなら？",
         "ctaBtn": "⭐1 精密手相鑑定を見る",
+        "notify": {
+          "title": "毎朝の手相運勢お知らせ",
+          "sub": "好きな時間に無料の今日の手相運勢を受け取れます · 正式オープン（DB接続）時に実際のプッシュ配信を開始",
+          "stateOn": "ON",
+          "stateOff": "OFF",
+          "timeLabel": "お知らせ時間",
+          "switchAria": "毎朝の手相運勢お知らせのオン・オフ",
+          "toastOn": "設定を保存しました · 月曜にDB接続後、実際の朝のお知らせとして配信されます",
+          "toastOff": "朝のお知らせをオフにしました",
+          "toastTime": "お知らせ時間を保存しました · {time}"
+        },
         "keywords": [
             {
   "emoji": "🌿",
@@ -1410,12 +1442,10 @@
       "sib3": "手相",
       "backHome": "回首頁",
       "home": "回首頁",
-      "heroEyebrow": "星辰工作室 · 手相",
       "heroTitle1": "手心上寫著",
       "heroTitle2": "屬於我的星",
       "heroTitle3": "為你解讀",
-      "heroSub": "一張手心照片就足夠。溫暖解讀今天的你。",
-      "privacyChip": "不收人臉照片 · 手相照片儲存 0",
+      "privacyChip": "不儲存照片",
       "bigTitle": "大字",
       "bigDesc": "選單改單欄，字也放大 1.2 倍",
       "bigOn": "開啟",
@@ -1429,7 +1459,7 @@
       "dailyDesc": "依日期每天變化的今日能量・幸運行動・推薦顏色",
       "compatTitle": "手相速配",
       "compatDesc": "從兩個人的手相看默契",
-      "y2027Title": "2027 丁未年運勢走向",
+      "y2027Title": "2027 丁未年\n運勢走向",
       "y2027Desc": "從手相看新一年的強項與留意處",
       "tagFree": "免費",
       "tagStar1": "⭐ 星星 1 顆 · 990 韓元",
@@ -1668,6 +1698,17 @@
         "colorLabel": "推薦顏色",
         "ctaLead": "想好好看看自己的手相？",
         "ctaBtn": "⭐1 看精密手相解讀",
+        "notify": {
+          "title": "每日早晨手相運勢提醒",
+          "sub": "在想要的時間收到免費的今日手相運勢 · 正式開放（連接 DB）時開始實際推播發送",
+          "stateOn": "ON",
+          "stateOff": "OFF",
+          "timeLabel": "提醒時間",
+          "switchAria": "開啟・關閉每日早晨手相運勢提醒",
+          "toastOn": "設定已儲存 · 週一連接 DB 後會以實際早晨提醒發送",
+          "toastOff": "已關閉早晨提醒",
+          "toastTime": "提醒時間已儲存 · {time}"
+        },
         "keywords": [
             {
   "emoji": "🌿",
@@ -3276,24 +3317,22 @@
     $('#view-home').innerHTML =
       '<section class="hero">' +
         '<div class="hero-decor" aria-hidden="true">' + sparkleSVG('s1', '#F7C95C') + sparkleSVG('s2', '#F59E0B') + sparkleSVG('s3', '#34BAA4') + '</div>' +
-        '<span class="hero-eyebrow">✦ ' + esc(t.heroEyebrow) + '</span>' +
         '<h1 class="hero-title">' + esc(t.heroTitle1) + '<br><span class="hl">' + esc(t.heroTitle2) + '</span>' + esc(t.heroTitle3) + '</h1>' +
-        '<p class="hero-sub">' + esc(t.heroSub) + '</p>' +
         '<span class="hero-privacy"><span class="lock" aria-hidden="true">🔒</span>' + esc(t.privacyChip) + '</span>' +
       '</section>' +
       '<div class="sec-head"><h2>' + esc(t.menuHead) + '</h2><span>' + esc(t.menuHeadSub) + '</span></div>' +
       '<div class="menu-grid" id="mainGrid">' +
-        '<button class="menu-card card-palm" type="button" data-go="palm">' +
-          '<span class="m-icon" aria-hidden="true">✋</span>' +
-          '<span class="m-title">' + esc(t.palmTitle) + '</span>' +
-          '<span class="m-desc">' + esc(t.palmDesc) + '</span>' +
-          '<span class="m-tags"><span class="tag star">' + esc(t.tagStar1) + '</span></span>' +
-        '</button>' +
         '<button class="menu-card card-daily" type="button" data-go="daily">' +
           '<span class="m-icon" aria-hidden="true">✨</span>' +
           '<span class="m-title">' + esc(t.dailyTitle) + '</span>' +
           '<span class="m-desc">' + esc(t.dailyDesc) + '</span>' +
           '<span class="m-tags"><span class="tag free">' + esc(t.tagFree) + '</span></span>' +
+        '</button>' +
+        '<button class="menu-card card-palm" type="button" data-go="palm">' +
+          '<span class="m-icon" aria-hidden="true">✋</span>' +
+          '<span class="m-title">' + esc(t.palmTitle) + '</span>' +
+          '<span class="m-desc">' + esc(t.palmDesc) + '</span>' +
+          '<span class="m-tags"><span class="tag star">' + esc(t.tagStar1) + '</span></span>' +
         '</button>' +
         '<button class="menu-card card-compat" type="button" data-go="compat">' +
           '<span class="m-icon" aria-hidden="true">💞</span>' +
@@ -3303,7 +3342,7 @@
         '</button>' +
         '<button class="menu-card card-2027" type="button" data-go="2027">' +
           '<span class="m-icon" aria-hidden="true">🐑</span>' +
-          '<span class="m-title">' + esc(t.y2027Title) + '</span>' +
+          '<span class="m-title">' + esc(t.y2027Title).replace(/\n/g, '<br>') + '</span>' +
           '<span class="m-desc">' + esc(t.y2027Desc) + '</span>' +
           '<span class="m-tags"><span class="tag soft">' + esc(t.tagY2027) + '</span></span>' +
         '</button>' +
@@ -3982,6 +4021,7 @@
     var d = t.daily;
     var f = dailyFortuneFor(todayISO());
     var dateLabel = formatDailyDate(f.date);
+    var ntf = loadDailyNotify();
     $('#view-daily').innerHTML =
       '<button class="back-link" type="button" data-go="home">← ' + esc(t.backHome) + '</button>' +
       '<div class="view-head">' +
@@ -4006,7 +4046,79 @@
           '<a class="btn primary" href="#palm" id="dailyPalmBtn">' + esc(d.ctaBtn) + '</a>' +
         '</div>' +
       '</article>' +
+      dailyNotifyHtml(d, ntf) +
       '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
+    bindDailyNotify(d);
+  }
+
+  /* 매일 아침 손금 운세 알림 — localStorage(bbsongeum_daily_notify)에만 저장, 외부 요청 없음 */
+  function loadDailyNotify() {
+    var out = { on: false, time: NOTIFY_DEFAULT_TIME };
+    try {
+      var raw = localStorage.getItem(LS.notify);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          out.on = !!o.on;
+          if (typeof o.time === 'string' && NOTIFY_TIMES.indexOf(o.time) !== -1) out.time = o.time;
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function saveDailyNotify(v) {
+    try { localStorage.setItem(LS.notify, JSON.stringify({ on: !!v.on, time: v.time })); } catch (e) {}
+  }
+  function dailyNotifyHtml(d, ntf) {
+    var n = d.notify;
+    var opts = NOTIFY_TIMES.map(function (tm) {
+      return '<option value="' + tm + '"' + (tm === ntf.time ? ' selected' : '') + '>' + tm + '</option>';
+    }).join('');
+    return '<section class="daily-notify' + (ntf.on ? ' is-on' : '') + '" id="dailyNotifyCard" data-notify-on="' + (ntf.on ? '1' : '0') + '" aria-labelledby="dailyNotifyTitle">' +
+      '<div class="dn-head">' +
+        '<span class="dn-ico" aria-hidden="true">🔔</span>' +
+        '<div class="dn-copy">' +
+          '<div class="dn-title-row">' +
+            '<strong class="dn-title" id="dailyNotifyTitle">' + esc(n.title) + '</strong>' +
+            '<span class="dn-pill" id="dailyNotifyPill">' + esc(ntf.on ? n.stateOn : n.stateOff) + '</span>' +
+          '</div>' +
+          '<p class="dn-sub">' + esc(n.sub) + '</p>' +
+        '</div>' +
+        '<button class="dn-switch" id="dailyNotifySwitch" type="button" role="switch" aria-checked="' + (ntf.on ? 'true' : 'false') + '" aria-label="' + esc(n.switchAria) + '"><span class="dn-knob"></span></button>' +
+      '</div>' +
+      '<div class="dn-time-row">' +
+        '<label class="dn-time-label" for="dailyNotifyTime"><span class="dn-time-ico" aria-hidden="true">⏰</span><span>' + esc(n.timeLabel) + '</span></label>' +
+        '<select class="dn-time" id="dailyNotifyTime">' + opts + '</select>' +
+      '</div>' +
+    '</section>';
+  }
+  function bindDailyNotify(d) {
+    var n = d.notify;
+    var card = document.getElementById('dailyNotifyCard');
+    var sw = document.getElementById('dailyNotifySwitch');
+    var sel = document.getElementById('dailyNotifyTime');
+    function paint(cur) {
+      if (!card || !sw) return;
+      card.classList.toggle('is-on', cur.on);
+      card.setAttribute('data-notify-on', cur.on ? '1' : '0');
+      sw.setAttribute('aria-checked', cur.on ? 'true' : 'false');
+      var pill = document.getElementById('dailyNotifyPill');
+      if (pill) pill.textContent = cur.on ? n.stateOn : n.stateOff;
+    }
+    if (sw) sw.addEventListener('click', function () {
+      var cur = loadDailyNotify();
+      cur.on = !cur.on;
+      if (sel && NOTIFY_TIMES.indexOf(sel.value) !== -1) cur.time = sel.value;
+      saveDailyNotify(cur);
+      paint(cur);
+      toast(cur.on ? n.toastOn : n.toastOff);
+    });
+    if (sel) sel.addEventListener('change', function () {
+      var cur = loadDailyNotify();
+      if (NOTIFY_TIMES.indexOf(sel.value) !== -1) cur.time = sel.value;
+      saveDailyNotify(cur);
+      toast(n.toastTime.replace('{time}', cur.time));
+    });
   }
 
   /* =========================================================
