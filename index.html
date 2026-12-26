@@ -32,7 +32,18 @@
           <span class="lt-label" id="topBigLabel">큰 글씨</span>
           <span class="lt-switch" aria-hidden="true"><span class="lt-knob"></span></span>
         </button>
-        <button class="pill lang-pill" id="langBtn" type="button" aria-label="언어 변경"></button>
+        <div class="lang-wrap">
+          <button class="pill lang-pill" id="langTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택">
+            <span id="langLabel">한국어</span>
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu">
+            <button class="lang-option active" data-lang="ko" type="button" role="menuitem"><span>한국어</span><span class="lang-check" aria-hidden="true">✓</span></button>
+            <button class="lang-option" data-lang="en" type="button" role="menuitem"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button>
+            <button class="lang-option" data-lang="ja" type="button" role="menuitem"><span>日本語</span><span class="lang-check" aria-hidden="true">✓</span></button>
+            <button class="lang-option" data-lang="zh" type="button" role="menuitem"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button>
+          </div>
+        </div>
         <button class="pill login-btn" id="loginBtn" type="button"></button>
       </div>
     </header>

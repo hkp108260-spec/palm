@@ -14,6 +14,10 @@
     archive: 'bbsongeum_archive_v1'
   };
 
+  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var LANG_LABELS = { ko: '한국어', en: 'English', ja: '日本語', zh: '繁體中文' };
+  var BIG_ICO = { ko: '가+', en: 'A+', ja: 'あ+', zh: '字+' };
+
   var VIEWS = ['home', 'palm', 'daily', 'result', 'archive', 'compat', '2027'];
 
   var state = {
@@ -56,10 +60,13 @@
     ko: {
       htmlLang: 'ko',
       docTitle: '별별손금 — 정밀 손금 풀이',
+      docDesc: '손바닥에 적힌 나만의 별 — 손금 사진 한 장으로 보는 정밀 손금 풀이. 얼굴 사진 안 받음 · 손금 사진은 서버에 저장하지 않고 분석 직후 바로 사라져요.',
       brand: '별별손금',
       langBtn: '한국어',
       login: '로그인',
       sibLabel: '별별 패밀리',
+      switchAria: '별별 앱 전환',
+      langAria: '언어 선택',
       sib1: '별별사주',
       sib2: '별별타로',
       sib3: '별별손금',
@@ -143,8 +150,10 @@
       anDemoSub: '사진 없이 예시 손금으로 읽는 중이에요',
       /* result */
       scoreSmall: '종합',
+      scoreUnit: '점',
       palmBreakTitle: '네 갈래 손금',
       scoreHint: '100점 만점',
+      resCompatBars: '세 가지 케미',
       demoChip: '데모 샘플 풀이',
       resultDemoNote: '✨ 지금은 <strong>데모 샘플 풀이</strong>예요 · 정식 오픈 시 Gemini Vision AI가 실제 사진을 분석해요',
       saveCard: '결과 카드 저장',
@@ -225,7 +234,9 @@
           '참다가 한 번에 터지는 말투 — 작은 마음도 바로 말로 꺼내요',
           '가을철 일정 과부하 — 한 달에 하루는 비워 두세요'
         ],
-        note: '데모 샘플 풀이 · 정식 오픈 시 내 손금으로 맞춤 분석해요'
+        note: '데모 샘플 풀이 · 정식 오픈 시 내 손금으로 맞춤 분석해요',
+        seasonHead: '계절별 흐름',
+        btnPalm: '내 손금 보기'
       },
       /* sheets */
       sheetLoginTitle: '로그인',
@@ -419,10 +430,13 @@
     en: {
       htmlLang: 'en',
       docTitle: 'Byeolbyeol Palm — Precision Palm Reading',
-      brand: '별별손금',
+      docDesc: 'Your own star, written on your palm — a precision palm reading from one palm photo. No face photos · palm photos are never stored and vanish right after analysis.',
+      brand: 'Byeolbyeol Palm',
       langBtn: 'English',
       login: 'Sign in',
       sibLabel: 'Byeolbyeol Family',
+      switchAria: 'Switch app',
+      langAria: 'Choose language',
       sib1: 'Saju',
       sib2: 'Tarot',
       sib3: 'Palm',
@@ -473,7 +487,7 @@
       payHeroPrice: '⭐ 1 Star <small>(₩990)</small>',
       payHeroText: 'At official launch, My Precision Palm Reading opens with ⭐ 1 Star (₩990).',
       payDraftNote: 'This is a pre-launch <strong>draft preview</strong>, so you can try it now without any payment.',
-      payItems: ['Life, Wealth, Head and Heart lines in detail', 'Your palm photo disappears right after the reading', 'The same ⭐ Star wallet works across 별별사주 and 별별타로'],
+      payItems: ['Life, Wealth, Head and Heart lines in detail', 'Your palm photo disappears right after the reading', 'The same ⭐ Star wallet works across Byeolbyeol Saju and Byeolbyeol Tarot'],
       paySmall: 'At launch, Stars are ₩990 for 1 · ₩9,900 for 10+1. Deep dives are ⭐ 1 Star (₩990) per line, or ⭐ 2 Stars (₩1,900) for the full bundle.',
       payContinue: 'Continue with draft preview',
       resPriceChip: '⭐ 1 Star (₩990) · Draft preview',
@@ -500,8 +514,10 @@
       anPhotoSub: 'Your photo disappears the moment the reading ends',
       anDemoSub: 'Reading a sample palm without a photo',
       scoreSmall: 'Overall',
+      scoreUnit: 'pts',
       palmBreakTitle: 'The four palm lines',
       scoreHint: 'out of 100',
+      resCompatBars: 'Three chemistries',
       demoChip: 'Demo sample',
       resultDemoNote: '✨ This is a <strong>demo sample reading</strong> · Gemini Vision AI will analyse real photos at launch',
       saveCard: 'Save result card',
@@ -578,18 +594,20 @@
           'Words that burst after holding back — say small feelings right away',
           'Autumn schedule overload — keep one day a month empty'
         ],
-        note: 'Demo sample reading · at launch, analysed from your own palm'
+        note: 'Demo sample reading · at launch, analysed from your own palm',
+        seasonHead: 'Season by season',
+        btnPalm: 'My palm reading'
       },
       sheetLoginTitle: 'Sign in',
-      sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>Connected at official launch</h3><p>One <strong>Byeolbyeol account</strong> signs you in to 별별사주, 별별타로 and 별별손금. This is a draft, so every menu works without signing in.</p></div><div class="auth-chips"><span>G Google</span><span>💬 Kakao</span><span>✉️ Email</span></div><p class="sheet-small">At launch this connects through Supabase auth, and the ⭐ Star wallet is shared by all three apps.</p>',
+      sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>Connected at official launch</h3><p>One <strong>Byeolbyeol account</strong> signs you in to Byeolbyeol Saju, Byeolbyeol Tarot and Byeolbyeol Palm. This is a draft, so every menu works without signing in.</p></div><div class="auth-chips"><span>G Google</span><span>💬 Kakao</span><span>✉️ Email</span></div><p class="sheet-small">At launch this connects through Supabase auth, and the ⭐ Star wallet is shared by all three apps.</p>',
       sheetTermsTitle: 'Terms of Use',
-      sheetTermsBody: '<h3>1. Nature of the service</h3><p>별별손금 is fun, self-reflective content based on traditional interpretation. It is not medical, scientific, legal or investment advice.</p><h3>2. Use and pricing</h3><p>Anyone aged 14 or older can use Today’s Palm Fortune (free) and the trial samples. My Precision Palm Reading opens with ⭐ 1 Star (₩990) at launch. Deep dives are ⭐ 1 Star (₩990) per line, or ⭐ 2 Stars (₩1,900) for all four in one bundle. Stars top up at 10+1 for ₩9,900.</p><h3>3. Palm photos</h3><p>Upload only your own palm photo. No face photos — we only accept palm photos. You are responsible for photos of others you upload without permission.</p><h3>4. Limitation of liability</h3><p>Decisions made with the reading and their outcomes are the user’s own.</p><h3>5. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft terms for this prototype; final wording will be reviewed before launch.</p>',
+      sheetTermsBody: '<h3>1. Nature of the service</h3><p>Byeolbyeol Palm is fun, self-reflective content based on traditional interpretation. It is not medical, scientific, legal or investment advice.</p><h3>2. Use and pricing</h3><p>Anyone aged 14 or older can use Today’s Palm Fortune (free) and the trial samples. My Precision Palm Reading opens with ⭐ 1 Star (₩990) at launch. Deep dives are ⭐ 1 Star (₩990) per line, or ⭐ 2 Stars (₩1,900) for all four in one bundle. Stars top up at 10+1 for ₩9,900.</p><h3>3. Palm photos</h3><p>Upload only your own palm photo. No face photos — we only accept palm photos. You are responsible for photos of others you upload without permission.</p><h3>4. Limitation of liability</h3><p>Decisions made with the reading and their outcomes are the user’s own.</p><h3>5. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft terms for this prototype; final wording will be reviewed before launch.</p>',
       sheetPrivacyTitle: 'Privacy Policy',
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>No face photos · 0 palm photos stored</strong><p>Palm photos are never stored on a server. They vanish the moment the reading ends. Neither the result card nor the archive holds a photo.</p></div></div><h3>1. Palm photo handling</h3><ul><li>No face photos — we only accept palm (hand) photos.</li><li>Your selected palm photo is previewed inside your browser only.</li><li>In this draft, the photo file is never sent to or stored on a server.</li><li>It is removed from memory right after the reading and as soon as you leave the page.</li><li>The result card (1080×1350) contains only the reading, never the photo.</li></ul><h3>2. Archive</h3><ul><li>The archive stores reading text only, on your device (localStorage), up to 50 items.</li><li>Photos are never saved in the archive.</li></ul><h3>3. At official launch</h3><ul><li>Real palm photo analysis will be entrusted to the Google Gemini Vision API, and photos sent are discarded right after analysis.</li><li>On sign-in, account details such as email are kept securely in Supabase.</li></ul><h3>4. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft policy for this prototype; final wording will be reviewed before launch.</p>',
       sheetInviteTitle: 'Share a Star',
       sheetInviteBody: '<div class="sheet-hero"><span class="sheet-emoji">🎁</span><h3>Share a star with a friend</h3><p>When a friend joins through your link, <strong>you both get ⭐ 1 Star</strong>. The inviter earns up to 5.</p></div><button class="btn primary" type="button" disabled>Create invite link (at launch)</button><p class="sheet-small">Available as soon as sign-in opens.</p>',
       sheetInstallTitle: 'Add to Home Screen',
-      sheetInstallBody: '<div class="sheet-hero"><span class="sheet-emoji">📲</span><h3>Add 별별손금 to your home screen</h3></div><div class="install-steps"><h4>Android (Chrome)</h4><ol><li>Tap the <strong>⋮</strong> menu at the top right.</li><li>Choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li><li>Confirm the name and tap <strong>Add</strong>.</li></ol></div><div class="install-steps"><h4>iPhone (Safari)</h4><ol><li>Tap the <strong>Share</strong> button at the bottom.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> at the top right.</li></ol></div><p class="sheet-small">An emerald-and-gold palm icon will appear on your home screen.</p>',
+      sheetInstallBody: '<div class="sheet-hero"><span class="sheet-emoji">📲</span><h3>Add Byeolbyeol Palm to your home screen</h3></div><div class="install-steps"><h4>Android (Chrome)</h4><ol><li>Tap the <strong>⋮</strong> menu at the top right.</li><li>Choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li><li>Confirm the name and tap <strong>Add</strong>.</li></ol></div><div class="install-steps"><h4>iPhone (Safari)</h4><ol><li>Tap the <strong>Share</strong> button at the bottom.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> at the top right.</li></ol></div><p class="sheet-small">An emerald-and-gold palm icon will appear on your home screen.</p>',
       sheetOk: 'OK',
       deep: {
         eyebrow: '✨ Go Deeper',
@@ -766,6 +784,1078 @@
           { id: 'heart-chain', label: 'Chained links', score: 86, text: 'Your heart line links like a chain. Your feelings may rise and fall a little, yet that gives you a wide heart for others. On a wobbly day, talk briefly with someone close.' }
         ]
       }
+    },
+
+    ja: {
+      "htmlLang": "ja",
+      "docTitle": "星々手相 — 精密手相占い",
+      "docDesc": "手のひらに書かれたわたしだけの星 — 手のひら写真1枚で見る精密手相占い。顔写真は不要・手相写真はサーバーに保存せず分析後すぐに消えます。",
+      "brand": "星々手相",
+      "langBtn": "日本語",
+      "login": "ログイン",
+      "sibLabel": "星々ファミリー",
+      "switchAria": "アプリを切り替え",
+      "langAria": "言語を選択",
+      "sib1": "四柱",
+      "sib2": "タロット",
+      "sib3": "手相",
+      "backHome": "ホームへ",
+      "home": "ホームへ",
+      "heroEyebrow": "星々スタジオ · 手相",
+      "heroTitle1": "手のひらに書かれた",
+      "heroTitle2": "わたしだけの星",
+      "heroTitle3": "を読む",
+      "heroSub": "手のひらの写真が1枚あれば十分。今日のあなたをあたたかく読み解きます。",
+      "privacyChip": "顔写真は不要 · 手相写真の保存は0",
+      "bigTitle": "大文字",
+      "bigDesc": "メニューは1列に、文字も1.2倍",
+      "bigOn": "オン",
+      "bigOff": "オフ",
+      "bigAria": "大文字モードのオン・オフ",
+      "menuHead": "何を読んでみましょうか？",
+      "menuHeadSub": "今日も気軽に ✦",
+      "palmTitle": "自分の手相を精密鑑定",
+      "palmDesc": "生命線・財運線・頭脳線・感情線の4本を精密に",
+      "dailyTitle": "今日の手相運勢",
+      "dailyDesc": "日付で毎日変わる今日の気・ラッキー行動・おすすめの色",
+      "compatTitle": "手相相性",
+      "compatDesc": "二人の手相で見る相性",
+      "y2027Title": "2027 丁未年の運の流れ",
+      "y2027Desc": "手相で見る新年の強み・注意点",
+      "tagFree": "無料",
+      "tagStar1": "⭐ 星1個 · 990ウォン",
+      "tagCompat": "⭐ 星1個 · 体験可",
+      "tagY2027": "⭐ 星1個 · 体験可",
+      "archiveTitle": "保存ボックス",
+      "archiveDesc": function (n) { return n > 0 ? '保存した鑑定 ' + n + '件 · 写真は保存しません' : '保存した鑑定はここでいつでも読み返せます'; },
+      "inviteTitle": "星をシェア",
+      "inviteDesc": "友だち1人につき二人とも ⭐ 星1個 · 最大5個",
+      "inviteBadge": "正式オープン時",
+      "installBtn": "📲 ホーム画面に追加",
+      "footerTerms": "利用規約",
+      "footerPrivacy": "プライバシーポリシー",
+      "footerDisclaimer": "本手相鑑定は伝統的な解釈に基づく楽しみと自己省察のための参考コンテンツであり、医学的・科学的な診断ではありません。",
+      "footerCopy": "© 2026 星々スタジオ · 写真は保存しません",
+      "palmEyebrow": "✋ 自分の手相を精密鑑定",
+      "palmCaptureH": "手のひらをガイドに合わせてください",
+      "palmCaptureSub": "手相の線がよく見えるように手を広げてください",
+      "priceLabel": "⭐ 星1個 · 990ウォン",
+      "priceNote": "試作プレビュー · 正式オープン時に決済",
+      "priceAria": "自分の手相精密鑑定の料金案内を見る",
+      "payTitle": "⭐ 自分の手相精密鑑定 · 決済予定のご案内",
+      "payHeroPrice": "⭐ 星1個 <small>(990ウォン)</small>",
+      "payHeroText": "正式オープン時、⭐ 星1個（990ウォン）で自分の手相精密鑑定がひらきます。",
+      "payDraftNote": "いまはリリース前の<strong>試作プレビュー</strong>なので、実際の決済なしでそのまま体験できます。",
+      "payItems": ["生命線・財運線・頭脳線・感情線の4本を精密鑑定", "手相写真は分析後すぐに消えます", "星々四柱・星々タロットと同じ ⭐ 星ウォレットを一緒に使えます"],
+      "paySmall": "正式オープン時、⭐ 星は1個990ウォン · 10+1個9,900ウォンです。4本の深掘り分析は線ごとに各星1個（990ウォン）、全部まとめると星2個（1,900ウォン）です。",
+      "payContinue": "試作プレビューで続きを見る",
+      "resPriceChip": "⭐ 星1個 (990ウォン) · 試作プレビュー",
+      "handLabel": "どちらの手を見ますか？",
+      "leftHand": "左手",
+      "leftHandSub": "生まれ持った気質",
+      "rightHand": "右手",
+      "rightHandSub": "現在・未来",
+      "privacyBadge": "手相写真はサーバーに保存せず、分析後すぐに消えます",
+      "previewOnlyChip": "自分の端末だけでプレビュー",
+      "photoPreviewAlt": "選んだ写真のプレビュー（サーバー送信なし）",
+      "takePhoto": "写真を撮る",
+      "pickPhoto": "アルバムから選ぶ",
+      "analyzeThisPhoto": "この写真で鑑定を見る",
+      "clearPhoto": "写真をすぐ消す",
+      "demoBtn": "写真なしでサンプルを体験",
+      "demoBtnSub": "デモの手相で結果をすぐ見る",
+      "protoNote": "いまはリリース前の試作なので<strong>デモサンプル鑑定</strong>をお見せしています · 正式オープン時はGemini Vision AIが手相写真を読みます",
+      "privacyStrip": "顔写真は不要 · スマホの中だけでプレビュー · 試作段階ではサーバーに送りません · ページを離れると写真はすぐ削除",
+      "palmTips": ["手のひらを広げ、指先まで枠に収めます。", "明るい場所で影ができないように撮ります。", "手相の線がはっきり見えるのがいちばんです。"],
+      "guidePalm": {
+        "heart": "感情線",
+        "head": "頭脳線",
+        "life": "生命線",
+        "wealth": "財運線"
+      },
+      "toastNotImage": "画像ファイル（jpg・png）を選んでください",
+      "anPalmTitle": "手相の線をたどって読んでいます…",
+      "anPhotoSub": "写真は分析が終わるとすぐに消えます",
+      "anDemoSub": "写真なしでサンプルの手相を読んでいます",
+      "scoreSmall": "総合",
+      "scoreUnit": "点",
+      "palmBreakTitle": "4本の手相線",
+      "scoreHint": "100点満点",
+      "resCompatBars": "3つの相性",
+      "demoChip": "デモサンプル鑑定",
+      "resultDemoNote": "✨ いまは<strong>デモサンプル鑑定</strong>です · 正式オープン時はGemini Vision AIが実際の写真を分析します",
+      "saveCard": "結果カードを保存",
+      "saveArchive": "保存ボックスに保存",
+      "savedArchive": "保存ボックスに保存済み",
+      "goDeep": "4本の深掘り分析",
+      "goDeepSub": "線ごとに星1個 · 990ウォンから",
+      "retakePalm": "別の手をもう一度見る",
+      "disclaimer": "本手相鑑定は伝統的な解釈に基づく楽しみと自己省察のための参考コンテンツであり、医学的・科学的な診断ではありません。",
+      "toastArchived": "保存ボックスに保存しました · 写真は保存していません",
+      "toastCardSaved": "結果カードを保存しました",
+      "toastCardReady": "結果カードを作成しました",
+      "shareSheetTitle": "📸 結果カード",
+      "shareCardNote": "写真は入れず、今日の鑑定結果だけを入れたカードです（1080×1350 PNG）。",
+      "shareCardSave": "画像を保存",
+      "shareCardTip": "保存できないときは、画像を長押しして写真に保存してみてください。",
+      "cardEmptyTag": "写真保存0 · 結果だけのカード",
+      "cardModePalm": "手相鑑定",
+      "cardLeft": "左手",
+      "cardRight": "右手",
+      "cardOverall": "総合",
+      "cardFooterPrivacy": "顔写真は不要 · 手相写真の保存は0",
+      "cardBrandSub": "星々スタジオ · 精密手相鑑定",
+      "close": "閉じる",
+      "archiveHeadTitle": "🗂️ 保存ボックス",
+      "archiveHead": "保存した鑑定",
+      "archiveSub": "保存した鑑定はこの端末だけに保管されます。写真は保存しません。",
+      "archiveEmpty": "まだ保存した鑑定がありません",
+      "archiveEmptySub": "手相を見たあと、保存ボックスに保存してみましょう。",
+      "archiveEmptyBtn": "手相を見に行く",
+      "archiveOpen": "もう一度見る",
+      "archiveDel": "削除",
+      "archiveDeleted": "保存ボックスから消しました",
+      "archiveNoPhoto": "写真なしの鑑定",
+      "archiveCount": function (n) { return '全 ' + n + '件 · 最大50件'; },
+      "compat": {
+        "eyebrow": "💞 手相相性",
+        "chip": "お試しサンプル",
+        "heading": "二人の手相で見る相性",
+        "sub": "一人は先に笑い、一人はワンテンポ遅れて笑う組み合わせ",
+        "score": 87,
+        "summary": "手相はお互いに違うリズムを持っています。片方が気づかうともう片方が楽になる — 一緒にいるほど心地よくなる縁です。",
+        "bars": [
+            {
+  "name": "手相の相性",
+  "score": 89,
+  "text": "似た生活リズム — 片方が気づかうともう片方が楽になります"
+},
+            {
+  "name": "生活リズム",
+  "score": 84,
+  "text": "互いのペースに合わせていく結びつき — 一緒にいるほど息が合います"
+},
+            {
+  "name": "会話の相性",
+  "score": 88,
+  "text": "言葉は短く、心は深く — 長く話すほど心地よくなります"
+}
+        ],
+        "goodTitle": "一緒にいると良いこと",
+        "goodText": "夕方の散歩、旅行の計画づくり、小さな家事の分担",
+        "cautionTitle": "気をつけること",
+        "cautionText": "疲れていると言葉が短くなります。ワンテンポおいてから話しましょう",
+        "note": "正式オープン時は二人の手相写真で読み解きます。写真は保存されません。",
+        "btnPalm": "自分の手相を先に見る"
+      },
+      "y2027": {
+        "eyebrow": "🐑 2027 丁未年の運の流れ",
+        "heading": "落ち着いて押し進めれば実りが見える一年",
+        "score": 82,
+        "summary": "手相の粘り強さと穏やかな回復力は2027年によく合う流れです。急ぐ春よりも秋に光ります。",
+        "seasons": [
+            {
+  "name": "春",
+  "score": 84,
+  "text": "種をまく時 — 学びと始まりに良い"
+},
+            {
+  "name": "夏",
+  "score": 76,
+  "text": "スピードより体力 — コンディション管理が第一"
+},
+            {
+  "name": "秋",
+  "score": 88,
+  "text": "収穫とご縁 — 先延ばしにしたことが実りにつながる"
+},
+            {
+  "name": "冬",
+  "score": 80,
+  "text": "整理と充実 — 新しい計画は落ち着いて準備"
+}
+        ],
+        "strengthsTitle": "今年の強み",
+        "strengths": ["粘り強さが武器 — 頭脳線がまっすぐ伸びている", "人がついてくる安心感 — 感情線がやわらかく続いている", "漏れるお金をキャッチ — 財運線が安定している"],
+        "cautionsTitle": "今年の注意点",
+        "cautions": ["我慢してから一気に爆発する口調 — 小さな気持ちもすぐ言葉にしましょう", "秋の予定オーバーロード — 月に1日は空けておきましょう"],
+        "note": "デモサンプル鑑定 · 正式オープン時は自分の手相で個別分析します",
+        "seasonHead": "季節ごとの流れ",
+        "btnPalm": "自分の手相を見る"
+      },
+      "sheetLoginTitle": "ログイン",
+      "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式オープン時に連携予定です</h3><p>星々四柱・星々タロットと同じ<strong>星々アカウント</strong>ひとつでログインできます。いまは試作体験なので、ログインなしでもすべてのメニューを試せます。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ メール</span></div><p class=\"sheet-small\">正式オープン時はSupabase認証で連携し、⭐ 星ウォレットも3つのアプリで共通です。</p>",
+      "sheetTermsTitle": "利用規約",
+      "sheetTermsBody": "<h3>1. サービスの性質</h3><p>星々手相は伝統的な解釈に基づく楽しみと自己省察のためのコンテンツです。医学的・科学的な診断や法律・投資の助言ではありません。</p><h3>2. 利用と料金</h3><p>満14歳以上の方ならどなたでも、今日の手相運勢（無料）とお試しサンプルを利用できます。自分の手相精密鑑定は ⭐ 星1個（990ウォン）でひらきます（正式オープン時）。4本の深掘り分析は線ごとに各 ⭐ 星1個（990ウォン）、4本まとめると ⭐ 星2個（1,900ウォン）です。星は10+1個9,900ウォンでチャージします。</p><h3>3. 手相写真の利用</h3><p>ご本人の手相（手のひら）写真だけをアップロードしてください。顔写真は不要 — 手相写真だけを受け付けます。他人の写真を無断でアップロードした場合の責任はアップロードした方にあります。</p><h3>4. 責任の限界</h3><p>鑑定結果を参考にした決定とその結果はご利用者ご本人の責任です。</p><h3>5. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の規約例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
+      "sheetPrivacyTitle": "プライバシーポリシー",
+      "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>顔写真は不要 · 手相写真の保存は0</strong><p>手相写真はサーバーに保存しません。分析が終わる瞬間にすぐ消えます。結果カードや保存ボックスにも写真は入りません。</p></div></div><h3>1. 手相写真の扱い</h3><ul><li>顔写真は不要 — 手相（手のひら）写真だけを受け付けます。</li><li>選んだ手相写真はご自身のブラウザの中だけでプレビューされます。</li><li>現在の試作段階では、写真ファイルがサーバーに送信・保存されることはありません。</li><li>分析直後、ページを離れた瞬間にメモリから削除されます。</li><li>結果カード（1080×1350）に入るのは鑑定結果だけで、写真は入りません。</li></ul><h3>2. 保存ボックス</h3><ul><li>保存ボックスには鑑定の文字だけを端末（localStorage）に最大50件保存します。</li><li>写真が保存ボックスに保存されることは決してありません。</li></ul><h3>3. 正式オープン時</h3><ul><li>実際の手相写真の分析はGoogle Gemini Vision APIに委託し、送信した手相写真は分析直後に破棄します。</li><li>ログイン時はメールなどのアカウント情報をSupabaseに安全に保管します。</li></ul><h3>4. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
+      "sheetInviteTitle": "星をシェア",
+      "sheetInviteBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">🎁</span><h3>友だちに星をシェアしましょう</h3><p>友だちが私のリンクから入ると<strong>二人とも ⭐ 星1個</strong>をもらえます。招待した側は最大5個まで受け取れます。</p></div><button class=\"btn primary\" type=\"button\" disabled>招待リンクを作る（正式オープン時）</button><p class=\"sheet-small\">ログインがひらいたらすぐ使えます。</p>",
+      "sheetInstallTitle": "ホーム画面に追加",
+      "sheetInstallBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">📲</span><h3>星々手相をホーム画面に追加</h3></div><div class=\"install-steps\"><h4>Android（Chrome）</h4><ol><li>右上の <strong>⋮</strong> メニューを押します。</li><li><strong>ホーム画面に追加</strong> または <strong>アプリをインストール</strong> を選びます。</li><li>名前を確認して <strong>追加</strong> を押せば完了！</li></ol></div><div class=\"install-steps\"><h4>iPhone（Safari）</h4><ol><li>下の <strong>共有</strong> ボタンを押します。</li><li><strong>ホーム画面に追加</strong> を選びます。</li><li>右上の <strong>追加</strong> を押せば完了！</li></ol></div><p class=\"sheet-small\">エメラルド色に輝く金色の手のひらアイコンがホーム画面に現れます。</p>",
+      "sheetOk": "OK",
+      "deep": {
+        "eyebrow": "✨ もっと深く見る",
+        "title": "4本の深掘り分析",
+        "sub": "線を1本ずつもっと深く — 要点・時期ごとの流れ・強み・落とし穴・実践チェックリストまで",
+        "moreLabel": "もっと深く読む",
+        "tipsLabel": "今日から試すルーティン",
+        "locked": function (n) { return '⭐ 星' + n + '個で全体の深掘り鑑定がひらきます'; },
+        "sampleBtn": "体験で開いてみる（試作プレビュー）",
+        "sampleBtnAll": "4本ぜんぶ体験で開いてみる（試作プレビュー）",
+        "sampleBtnOpened": "体験中 · 試作プレビュー",
+        "sheetFoot": "正式オープン時は決済後に全体がひらきます · いまは試作プレビューです。",
+        "bundleName": "4本ぜんぶ深掘りセット",
+        "bundleDesc": "生命線・財運線・頭脳線・感情線の深掘りをまとめて",
+        "bundleStrike": "別々に見ると3,960ウォン",
+        "bundleSale": "まとめて1,900ウォン！",
+        "bundlePrice": "⭐ 星2個 · 1,900ウォン",
+        "bundleSave": "52%お得 · 4本まとめて",
+        "bundleSheetNote": "4本の深掘りを別々に見ると星4個（3,960ウォン）、まとめると星2個（1,900ウォン）です。",
+        "hookLabel": "この手相、こんな人にぴったりです",
+        "previewLabel": "手相から読み取れたこと",
+        "flowLabel": "時期ごとの流れ",
+        "strengthsLabel": "この手相だけの強み TOP 3",
+        "trapsLabel": "気をつけたい落とし穴パターン2つ",
+        "trapsSub": "まさにこの時、揺らぎやすいんです！",
+        "checklistLabel": "すぐ使える実践チェックリスト3つ",
+        "checklistSub": "今日から試すルーティン · ひとつずつチェックしてみましょう",
+        "nextLabel": "次の線も気になりませんか？",
+        "nextBtn": function (name) { return name + 'を見る'; },
+        "nextBundleLabel": "4本まとめて深掘りを見る"
+      },
+      "daily": {
+        "eyebrow": "✨ 今日の手相運勢",
+        "title": "今日の手相運勢",
+        "sub": "日付に合わせて毎日新しく変わります · 無料",
+        "free": "無料",
+        "kwLabel": "今日の気のキーワード",
+        "luckLabel": "ラッキー行動",
+        "cautionLabel": "今日の注意",
+        "colorLabel": "おすすめの色",
+        "ctaLead": "自分の手相をちゃんと見たいなら？",
+        "ctaBtn": "⭐1 精密手相鑑定を見る",
+        "keywords": [
+            {
+  "emoji": "🌿",
+  "word": "静かな推進力",
+  "line": "今日は急がなくても物事が自分のペースで進みます。一つに集中すれば思ったより遠くまで行けます。"
+},
+            {
+  "emoji": "✨",
+  "word": "きらめく決断",
+  "line": "迷っていた小さな決断を今日ひとつ決めると、心がすっと軽くなります。"
+},
+            {
+  "emoji": "💧",
+  "word": "しなやかな流れ",
+  "line": "予定が少しずれても大丈夫。水のように回り道するほうが、いい景色を連れてきてくれます。"
+},
+            {
+  "emoji": "🔥",
+  "word": "あたたかな始まり",
+  "line": "先延ばしにしていた一歩を、今日はほんの少しだけ踏み出してみましょう。小さな始まりが長く温もりを残します。"
+},
+            {
+  "emoji": "🕊️",
+  "word": "ワンテンポの余裕",
+  "line": "答える前にひとつ呼吸を整えると、今日の言葉がもっとやさしくなります。"
+},
+            {
+  "emoji": "🌸",
+  "word": "やさしいまなざし",
+  "line": "そばにいる人の小さな変化を先に気づいてあげられる日です。"
+},
+            {
+  "emoji": "🪙",
+  "word": "こつこつ",
+  "line": "小さな節約と小さな貯蓄が今日はとくに似合います。数字より習慣が力になります。"
+},
+            {
+  "emoji": "🧭",
+  "word": "軸を持つ",
+  "line": "いろんな声に揺れるより、自分の基準をひとつ思い出しましょう。答えがはっきりしてきます。"
+},
+            {
+  "emoji": "🌤️",
+  "word": "すっきり整理",
+  "line": "ずっと残していた場所をひとつ空けると、新しい気が入る余白が生まれます。"
+},
+            {
+  "emoji": "🍀",
+  "word": "小さな幸運",
+  "line": "ふとした一言や、いつも通る道でうれしい機会に出会えるかもしれません。"
+},
+            {
+  "emoji": "💪",
+  "word": "しっかり回復",
+  "line": "少し疲れていても大丈夫。今日はしっかり休むこともいい選択です。"
+},
+            {
+  "emoji": "🎨",
+  "word": "自分を彩る",
+  "line": "好きな色や香りをひとつ添えると、一日の質感が変わります。"
+}
+        ],
+        "luck": [
+            "朝に水を1杯飲んで、窓辺で1分間ストレッチ",
+            "先延ばしにしていた連絡先ひとつに短く挨拶を送る",
+            "机の上の一か所だけ3分間片づける",
+            "昼食のあと10分ゆっくり歩く",
+            "「ありがとう」を一度声に出して伝える",
+            "今日やることを三つ、紙に書いてみる",
+            "あたたかいお茶を1杯ゆっくり味わう",
+            "財布の中のレシートを1枚整理する",
+            "好きな曲を1曲さいごまで聴く",
+            "明日着る服を先に選んでおく",
+            "近しい人と写真を1枚残す",
+            "寝る前に、今日よくできたことをひとつ思い出す"
+        ],
+        "caution": [
+            "言葉が速くなりやすいです。ワンテンポおいてから話しましょう。",
+            "衝動買いに注意。カートの物は一晩寝かせてみましょう。",
+            "人のことを自分のことのように抱えこまないよう、線を引きましょう。",
+            "夜遅く考えが連なったら、紙に書いてから眠りましょう。",
+            "カフェインを少し減らすと心がぐっと静かになります。",
+            "待ち合わせは5分余裕をもって設定しましょう。",
+            "疲れているときは大きな決断を先延ばしにするのがいいです。",
+            "期待を全部言葉にしないでください。相手もこちらの気持ちはわからないことがあります。",
+            "よく見る画面から少し目を離し、遠くを眺めましょう。",
+            "今日の比較はあなたを疲れさせます。自分のペースだけ覚えておきましょう。",
+            "急ぐと小さなミスが生まれます。もう一度確認しましょう。",
+            "いつものことでも今日は無理をせず、ほどよいところで止まりましょう。"
+        ],
+        "colors": [
+            {
+  "name": "あたたかなアプリコット",
+  "hex": "#F6B98A"
+},
+            {
+  "name": "エメラルドグリーン",
+  "hex": "#0F766E"
+},
+            {
+  "name": "ゴールドイエロー",
+  "hex": "#F7C95C"
+},
+            {
+  "name": "スカイブルー",
+  "hex": "#9CCBE8"
+},
+            {
+  "name": "ラベンダーパープル",
+  "hex": "#B7A4E0"
+},
+            {
+  "name": "ローズコーラル",
+  "hex": "#F29A8E"
+},
+            {
+  "name": "ミントティール",
+  "hex": "#4FBFAE"
+},
+            {
+  "name": "クリームアイボリー",
+  "hex": "#F4E8CC"
+},
+            {
+  "name": "ディープネイビー",
+  "hex": "#334A78"
+},
+            {
+  "name": "オリーブグリーン",
+  "hex": "#8CA86B"
+},
+            {
+  "name": "ベリープラム",
+  "hex": "#9B5A7A"
+},
+            {
+  "name": "スカイミント",
+  "hex": "#BDE6DD"
+}
+        ]
+      },
+      "qHead": "📊 写真品質チェック",
+      "qHeadSub": "自分の端末だけで分析 · サーバー送信0",
+      "qChecking": "写真を確認しています…",
+      "qBright": "明るさ",
+      "qBrightGood": "ちょうど良い",
+      "qBrightDark": "暗すぎる",
+      "qBrightBright": "明るすぎる",
+      "qSharp": "鮮明さ",
+      "qSharpGood": "鮮明",
+      "qSharpSoft": "少しぼやけています",
+      "qSharpBlur": "ブレ注意",
+      "qContrast": "構図・手相のコントラスト",
+      "qContrastGood": "手相のコントラスト良好",
+      "qContrastLow": "コントラストが低い",
+      "qMetricBright": function (v) { return '平均の明るさ ' + v + '%'; },
+      "qMetricSharp": function (v) { return '鮮明指数 ' + v; },
+      "qMetricContrast": function (v) { return '明暗コントラスト ' + v + '%'; },
+      "qAllGood": "手相がよく見えます！このまま鑑定に進めます ✨",
+      "qAdviceTitle": "こう撮り直すと、もっとよく見えます",
+      "qAdviceDarkPalm": "暗すぎます · 窓辺の自然光で手のひらを広げて撮り直してみてください",
+      "qAdviceBright": "光が強すぎます · 手に映る反射を避け、少し影のある明るい場所で撮ってみてください",
+      "qAdviceSoft": "少しぼやけています · 手を固定して1秒止めて撮ってみてください",
+      "qAdviceBlur": "ブレています · ひじを固定し、手のひらを広げて撮り直してみてください",
+      "qAdviceContrastPalm": "窓辺の自然光で手のひらを広げて撮り直してみてください",
+      "qRetry": "📷 選び直す",
+      "qContinue": "✨ 補正して続きを見る",
+      "enhLabel": "手相の鮮明さ補正",
+      "enhAria": "手相の鮮明さ補正方法を選ぶ",
+      "enhOriginal": "オリジナル",
+      "enhEnhance": "✨ 鮮明補正",
+      "enhEdge": "🔍 手相強調",
+      "enhRec": "おすすめ",
+      "enhNoteOriginal": "選んだ写真のままです",
+      "enhNoteEnhance": "明暗コントラスト + 3×3シャープで手相の線をくっきり",
+      "enhNoteEdge": "白黒ハイコントラストのエッジ強調で生命線・頭脳線・感情線をひと目で",
+      "tipsTitle": "📸 撮影成功のコツ3つ",
+      "palmSuccessTips": [
+          {
+  "t": "自然光・影を避ける",
+  "d": "窓辺の自然光で、影ができないように"
+},
+          {
+  "t": "手のひらを広げて水平に",
+  "d": "指先まで広げてカメラと平行に"
+},
+          {
+  "t": "反射光を避ける",
+  "d": "手に映る光・フラッシュは少し避けましょう"
+}
+      ],
+      "manualTitle": "写真がうまく撮れませんか？",
+      "manualSub": "手相の3本だけタップして選べば、写真なしでもすぐに鑑定できます",
+      "manualOpen": "🤲 手相タイプを自分で選ぶ",
+      "manualClose": "たたむ",
+      "manualCount": function (n) { return n + '/3 選択中 · 選んだ線だけ反映して読みます'; },
+      "manualBtn": "✨ このタイプで鑑定を見る",
+      "manualNeedPick": "手相の線を1つ以上選んでください",
+      "manualResultLabel": "手相鑑定 · 自分で選択",
+      "manualResultChip": "選択鑑定",
+      "manualPickedTitle": "自分で選んだ手相タイプ",
+      "manualSummary": "写真の代わりに自分で選んだ手相タイプで読み解きます。",
+      "manualResultNote": "✨ 写真の代わりに<strong>自分で選んだ手相タイプ</strong>で読み解きました · 選んだタイプは保存ボックスに文字だけ残ります",
+      "manualGroups": [
+          {
+  "key": "life",
+  "emoji": "🌿",
+  "name": "生命線",
+  "sub": "生命力・体力"
+},
+          {
+  "key": "head",
+  "emoji": "🧭",
+  "name": "頭脳線",
+  "sub": "思考・集中"
+},
+          {
+  "key": "heart",
+  "emoji": "💗",
+  "name": "感情線",
+  "sub": "心・人間関係"
+}
+      ],
+      "manualOptions": {
+        "life": [
+            {
+  "id": "life-long",
+  "label": "長くてはっきり",
+  "score": 90,
+  "text": "生命線が長くはっきりしたタイプです。体力の土台がしっかりしていて、きつい予定のあとでも一日休めばすぐに調子が戻ります。無理をした日の翌日は、必ずひと息ついてください。"
+},
+            {
+  "id": "life-short",
+  "label": "短くて薄い",
+  "score": 76,
+  "text": "生命線が短く薄く見えるタイプです。長くがんばるより、短くこまめに休むほうがずっと合っています。昼食のあと10分の散歩が特効薬になります。"
+},
+            {
+  "id": "life-fork",
+  "label": "二つに分かれる",
+  "score": 85,
+  "text": "生命線が二股に分かれたタイプです。ひとつの道にとどまるより、新しいことを同時に始めるときに力がよみがえります。気になっていたことがあれば、小さくても始めてみましょう。"
+}
+        ],
+        "head": [
+            {
+  "id": "head-straight",
+  "label": "まっすぐ伸びる",
+  "score": 87,
+  "text": "頭脳線がまっすぐ伸びたタイプです。論理と現実感覚がしっかりしていて、決断が速く、任されたことを最後まで押し進める力があります。"
+},
+            {
+  "id": "head-up",
+  "label": "上へ曲がる",
+  "score": 88,
+  "text": "頭脳線の先が上に曲がったタイプです。想像力とセンスがよく、新しいアイデアの中に答えを見つけます。思いついたらすぐメモしておきましょう。"
+},
+            {
+  "id": "head-down",
+  "label": "下へ曲がる",
+  "score": 81,
+  "text": "頭脳線の先が下に曲がったタイプです。現実をこまやかに確かめる慎重派で、大きなミスを減らします。ただし悩みが長引いたら、三つだけ書き出してみてください。"
+}
+        ],
+        "heart": [
+            {
+  "id": "heart-long",
+  "label": "長くてやわらかい",
+  "score": 90,
+  "text": "感情線が長くやわらかいタイプです。相手の心を先に読むやさしい人なので、そばに人が長く残ります。平気でないときは平気と言わず、先に打ち明けてみましょう。"
+},
+            {
+  "id": "heart-short",
+  "label": "短くて力強い",
+  "score": 83,
+  "text": "感情線が短く力強いタイプです。感情を長くためこまず、素直に表すほうなので胸がすっとします。言葉が速くなったら、ワンテンポだけ休みましょう。"
+},
+            {
+  "id": "heart-chain",
+  "label": "鎖のようにつながる",
+  "score": 86,
+  "text": "感情線が鎖のように連なったタイプです。気持ちの波は少しあっても、その分だけ共感の幅が広いです。気分が揺れる日は、近しい人と短くても話してみましょう。"
+}
+        ]
+      }
+    },
+
+    zh: {
+      "htmlLang": "zh-Hant",
+      "docTitle": "星辰手相 — 精密手相解讀",
+      "docDesc": "手心上寫著屬於我的星——一張手心照片就能看的精密手相解讀。不收人臉照片・手相照片不存到伺服器，分析後立即消失。",
+      "brand": "星辰手相",
+      "langBtn": "繁體中文",
+      "login": "登入",
+      "sibLabel": "星辰家族",
+      "switchAria": "切換應用",
+      "langAria": "選擇語言",
+      "sib1": "八字",
+      "sib2": "塔羅",
+      "sib3": "手相",
+      "backHome": "回首頁",
+      "home": "回首頁",
+      "heroEyebrow": "星辰工作室 · 手相",
+      "heroTitle1": "手心上寫著",
+      "heroTitle2": "屬於我的星",
+      "heroTitle3": "為你解讀",
+      "heroSub": "一張手心照片就足夠。溫暖解讀今天的你。",
+      "privacyChip": "不收人臉照片 · 手相照片儲存 0",
+      "bigTitle": "大字",
+      "bigDesc": "選單改單欄，字也放大 1.2 倍",
+      "bigOn": "開啟",
+      "bigOff": "關閉",
+      "bigAria": "開啟・關閉大字模式",
+      "menuHead": "今天想讀什麼？",
+      "menuHeadSub": "今天也輕鬆一點 ✦",
+      "palmTitle": "我的精密手相解讀",
+      "palmDesc": "生命線・財運線・頭腦線・感情線 4 線精密解讀",
+      "dailyTitle": "今日手相運勢",
+      "dailyDesc": "依日期每天變化的今日能量・幸運行動・推薦顏色",
+      "compatTitle": "手相速配",
+      "compatDesc": "從兩個人的手相看默契",
+      "y2027Title": "2027 丁未年運勢走向",
+      "y2027Desc": "從手相看新一年的強項與留意處",
+      "tagFree": "免費",
+      "tagStar1": "⭐ 星星 1 顆 · 990 韓元",
+      "tagCompat": "⭐ 星星 1 顆 · 可體驗",
+      "tagY2027": "⭐ 星星 1 顆 · 可體驗",
+      "archiveTitle": "我的收藏庫",
+      "archiveDesc": function (n) { return n > 0 ? '已儲存的解讀 ' + n + ' 則 · 不儲存照片' : '已儲存的解讀可以在這裡再看一次'; },
+      "inviteTitle": "分享星星",
+      "inviteDesc": "每邀請 1 位朋友雙方各得 ⭐ 星星 1 顆 · 最多 5 顆",
+      "inviteBadge": "正式上線時",
+      "installBtn": "📲 加到主畫面",
+      "footerTerms": "服務條款",
+      "footerPrivacy": "隱私權政策",
+      "footerDisclaimer": "本手相解讀是依據傳統解讀、供娛樂與自我省思參考的內容，並非醫學或科學診斷。",
+      "footerCopy": "© 2026 星辰工作室 · 不儲存照片",
+      "palmEyebrow": "✋ 我的精密手相解讀",
+      "palmCaptureH": "請把手心對準引導框",
+      "palmCaptureSub": "把手張開，讓手相紋路看得更清楚",
+      "priceLabel": "⭐ 星星 1 顆 · 990 韓元",
+      "priceNote": "試作預覽 · 正式上線時付款",
+      "priceAria": "查看我的精密手相解讀費用說明",
+      "payTitle": "⭐ 我的精密手相解讀 · 預計付款說明",
+      "payHeroPrice": "⭐ 星星 1 顆 <small>(990 韓元)</small>",
+      "payHeroText": "正式上線時，⭐ 星星 1 顆（990 韓元）即可開啟我的精密手相解讀。",
+      "payDraftNote": "目前是上線前的<strong>試作預覽</strong>，不需實際付款即可直接體驗。",
+      "payItems": ["生命線・財運線・頭腦線・感情線 4 線精密解讀", "手相照片在分析後立即消失", "與星辰八字・星辰塔羅共用同一個 ⭐ 星星錢包"],
+      "paySmall": "正式上線時，⭐ 星星為 1 顆 990 韓元 · 10+1 顆 9,900 韓元。4 線深度分析每線各 ⭐ 星星 1 顆（990 韓元），全部合購為 ⭐ 星星 2 顆（1,900 韓元）。",
+      "payContinue": "以試作預覽繼續查看",
+      "resPriceChip": "⭐ 星星 1 顆 (990 韓元) · 試作預覽",
+      "handLabel": "要看哪一隻手？",
+      "leftHand": "左手",
+      "leftHandSub": "天生的氣質",
+      "rightHand": "右手",
+      "rightHandSub": "現在・未來",
+      "privacyBadge": "手相照片不會存到伺服器，分析後立即消失",
+      "previewOnlyChip": "只在自己的裝置上預覽",
+      "photoPreviewAlt": "所選照片預覽（不上傳伺服器）",
+      "takePhoto": "拍照",
+      "pickPhoto": "從相簿選擇",
+      "analyzeThisPhoto": "用這張照片解讀",
+      "clearPhoto": "立即清除照片",
+      "demoBtn": "不用照片，用範例體驗",
+      "demoBtnSub": "直接看示範手相結果",
+      "protoNote": "目前是上線前的試作，以<strong>示範樣本解讀</strong>呈現 · 正式上線時將由 Gemini Vision AI 讀取手相照片",
+      "privacyStrip": "不收人臉照片 · 只在自己手機上預覽 · 試作階段不會傳到伺服器 · 離開頁面照片立即刪除",
+      "palmTips": ["把手心張開，指尖也對準框內。", "在明亮的地方拍，不要有陰影。", "手相紋路清晰可見最好。"],
+      "guidePalm": {
+        "heart": "感情線",
+        "head": "頭腦線",
+        "life": "生命線",
+        "wealth": "財運線"
+      },
+      "toastNotImage": "請選擇圖片檔（jpg・png）",
+      "anPalmTitle": "正在沿著手相紋路解讀…",
+      "anPhotoSub": "照片在分析結束後立即消失",
+      "anDemoSub": "正在用範例手相解讀（不使用照片）",
+      "scoreSmall": "綜合",
+      "scoreUnit": "分",
+      "palmBreakTitle": "四條手相線",
+      "scoreHint": "滿分 100 分",
+      "resCompatBars": "三種默契",
+      "demoChip": "示範樣本解讀",
+      "resultDemoNote": "✨ 目前是<strong>示範樣本解讀</strong> · 正式上線時 Gemini Vision AI 會分析真實照片",
+      "saveCard": "儲存結果卡片",
+      "saveArchive": "存到收藏庫",
+      "savedArchive": "已存到收藏庫",
+      "goDeep": "4 線深度分析",
+      "goDeepSub": "每線星星 1 顆 · 990 韓元起",
+      "retakePalm": "重新看另一隻手",
+      "disclaimer": "本手相解讀是依據傳統解讀、供娛樂與自我省思參考的內容，並非醫學或科學診斷。",
+      "toastArchived": "已存到收藏庫 · 沒有儲存照片",
+      "toastCardSaved": "已儲存結果卡片",
+      "toastCardReady": "已製作結果卡片",
+      "shareSheetTitle": "📸 結果卡片",
+      "shareCardNote": "不放照片，只放今天解讀結果的卡片（1080×1350 PNG）。",
+      "shareCardSave": "儲存圖片",
+      "shareCardTip": "如果無法儲存，請長按圖片再存到相簿試試看。",
+      "cardEmptyTag": "照片儲存 0 · 只放結果的卡片",
+      "cardModePalm": "手相解讀",
+      "cardLeft": "左手",
+      "cardRight": "右手",
+      "cardOverall": "綜合",
+      "cardFooterPrivacy": "不收人臉照片 · 手相照片儲存 0",
+      "cardBrandSub": "星辰工作室 · 精密手相解讀",
+      "close": "關閉",
+      "archiveHeadTitle": "🗂️ 我的收藏庫",
+      "archiveHead": "已儲存的解讀",
+      "archiveSub": "已儲存的解讀只保存在這台裝置。不儲存照片。",
+      "archiveEmpty": "還沒有儲存的解讀",
+      "archiveEmptySub": "看完手相後，試著存到收藏庫吧。",
+      "archiveEmptyBtn": "去看手相",
+      "archiveOpen": "再看一次",
+      "archiveDel": "刪除",
+      "archiveDeleted": "已從收藏庫移除",
+      "archiveNoPhoto": "無照片的解讀",
+      "archiveCount": function (n) { return '共 ' + n + ' 則 · 最多 50 則'; },
+      "compat": {
+        "eyebrow": "💞 手相速配",
+        "chip": "體驗用樣本",
+        "heading": "從兩個人的手相看默契",
+        "sub": "一個人先笑，另一個人慢半拍跟著笑的組合",
+        "score": 87,
+        "summary": "兩人的手相有著不同的節奏。一方多照顧一點，另一方就輕鬆一些——是越相處越自在的緣分。",
+        "bars": [
+            {
+  "name": "手相默契",
+  "score": 89,
+  "text": "相似的生活節奏——一方多照顧一點，另一方就輕鬆一些"
+},
+            {
+  "name": "生活節奏",
+  "score": 84,
+  "text": "慢慢配合彼此步調的連結——越相處越有默契"
+},
+            {
+  "name": "對話速配",
+  "score": 88,
+  "text": "話說得短，心走得深——聊得越久越自在"
+}
+        ],
+        "goodTitle": "一起做更好的事",
+        "goodText": "傍晚散步、一起規劃旅行、分擔小小的家事",
+        "cautionTitle": "要留意的事",
+        "cautionText": "累的時候話會變短。先停半拍再開口",
+        "note": "正式上線時將用兩個人的手相照片解讀。照片不會被儲存。",
+        "btnPalm": "先看我的手相"
+      },
+      "y2027": {
+        "eyebrow": "🐑 2027 丁未年運勢走向",
+        "heading": "穩穩推進就能看見成果的一年",
+        "score": 82,
+        "summary": "手相的踏實與沉穩的恢復力很適合 2027 年的走勢。比起急躁的春天，秋天更能發光。",
+        "seasons": [
+            {
+  "name": "春",
+  "score": 84,
+  "text": "播種的時節——適合學習與開始"
+},
+            {
+  "name": "夏",
+  "score": 76,
+  "text": "體力比速度更重要——先顧好狀態"
+},
+            {
+  "name": "秋",
+  "score": 88,
+  "text": "收穫與緣分——擱置的事會開花結果"
+},
+            {
+  "name": "冬",
+  "score": 80,
+  "text": "整理與充實——新計畫沉穩準備"
+}
+        ],
+        "strengthsTitle": "今年的強項",
+        "strengths": ["踏實是你的武器——頭腦線筆直延伸", "讓人願意跟隨的安心感——感情線柔和地延續", "抓得住漏掉的錢——財運線穩定"],
+        "cautionsTitle": "今年的留意處",
+        "cautions": ["忍到最後一次爆發的語氣——小小的心情也要馬上說出口", "秋季行程超載——每個月留一天空白"],
+        "note": "示範樣本解讀 · 正式上線時會依照我的手相個人化分析",
+        "seasonHead": "四季走向",
+        "btnPalm": "看我的手相"
+      },
+      "sheetLoginTitle": "登入",
+      "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式上線時將開放連結</h3><p>用與星辰八字・星辰塔羅相同的<strong>星辰帳號</strong>一個就能登入。目前是試作體驗，不用登入也能點開所有選單。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ 電子郵件</span></div><p class=\"sheet-small\">正式上線時會以 Supabase 驗證連結，⭐ 星星錢包也由三個 App 共用。</p>",
+      "sheetTermsTitle": "服務條款",
+      "sheetTermsBody": "<h3>1. 服務性質</h3><p>星辰手相是依據傳統解讀、供娛樂與自我省思的內容。並非醫學或科學診斷，也不是法律或投資建議。</p><h3>2. 使用與費用</h3><p>年滿 14 歲者皆可使用今日手相運勢（免費）與體驗用樣本。我的精密手相解讀以 ⭐ 星星 1 顆（990 韓元）開啟（正式上線時）。4 線深度分析每線各 ⭐ 星星 1 顆（990 韓元），4 線全部合購為 ⭐ 星星 2 顆（1,900 韓元）。星星以 10+1 顆 9,900 韓元儲值。</p><h3>3. 手相照片使用</h3><p>請只上傳本人的手相（手心）照片。不收人臉照片——只接受手相照片。未經同意上傳他人照片的責任由上傳者自行承擔。</p><h3>4. 責任限制</h3><p>參考解讀結果所做的決定及其後果，由使用者本人承擔。</p><h3>5. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作條款範例，正式上線前將經專家審閱後確定。</p>",
+      "sheetPrivacyTitle": "隱私權政策",
+      "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>不收人臉照片 · 手相照片儲存 0</strong><p>手相照片不會存到伺服器。分析結束的瞬間就立即消失。結果卡片與收藏庫也不會放入照片。</p></div></div><h3>1. 手相照片處理</h3><ul><li>不收人臉照片——只接受手相（手心）照片。</li><li>所選的手相照片只會在自己的瀏覽器內預覽。</li><li>目前試作階段不會把照片檔傳送或儲存到伺服器。</li><li>分析後與離開頁面的瞬間，就會從記憶體中刪除。</li><li>結果卡片（1080×1350）只包含解讀結果，不會放入照片。</li></ul><h3>2. 收藏庫</h3><ul><li>收藏庫只把解讀文字存在自己的裝置（localStorage），最多 50 則。</li><li>照片絕對不會儲存在收藏庫。</li></ul><h3>3. 正式上線時</h3><ul><li>實際的手相照片分析會委託 Google Gemini Vision API，傳送的手相照片會在分析後立即銷毀。</li><li>登入時，電子郵件等帳號資訊會安全地保存在 Supabase。</li></ul><h3>4. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作範例，正式上線前將經專家審閱後確定。</p>",
+      "sheetInviteTitle": "分享星星",
+      "sheetInviteBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">🎁</span><h3>把星星分享給朋友吧</h3><p>朋友透過我的連結進入時，<strong>雙方各得 ⭐ 星星 1 顆</strong>。邀請的一方最多可獲得 5 顆。</p></div><button class=\"btn primary\" type=\"button\" disabled>製作邀請連結（正式上線時）</button><p class=\"sheet-small\">登入開放後就能馬上使用。</p>",
+      "sheetInstallTitle": "加到主畫面",
+      "sheetInstallBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">📲</span><h3>把星辰手相加到主畫面</h3></div><div class=\"install-steps\"><h4>Android（Chrome）</h4><ol><li>點右上角的 <strong>⋮</strong> 選單。</li><li>選擇 <strong>加到主畫面</strong> 或 <strong>安裝應用程式</strong>。</li><li>確認名稱後按 <strong>新增</strong> 就完成了！</li></ol></div><div class=\"install-steps\"><h4>iPhone（Safari）</h4><ol><li>點下方的 <strong>分享</strong> 按鈕。</li><li>選擇 <strong>加到主畫面</strong>。</li><li>按右上角的 <strong>新增</strong> 就完成了！</li></ol></div><p class=\"sheet-small\">翡翠色調的金色手掌圖示會出現在主畫面上。</p>",
+      "sheetOk": "確認",
+      "deep": {
+        "eyebrow": "✨ 看得更深",
+        "title": "4 線深度分析",
+        "sub": "一條一條線看更深——核心摘要・時期走向・強項・陷阱・實戰檢查清單",
+        "moreLabel": "讀得更深",
+        "tipsLabel": "今天就能開始的日常",
+        "locked": function (n) { return '⭐ 星星 ' + n + ' 顆即可開啟完整深度解讀'; },
+        "sampleBtn": "體驗開啟（試作預覽）",
+        "sampleBtnAll": "4 線全部體驗開啟（試作預覽）",
+        "sampleBtnOpened": "體驗中 · 試作預覽",
+        "sheetFoot": "正式上線時付款後才會開啟全部 · 目前是試作預覽。",
+        "bundleName": "4 線完整深度合購",
+        "bundleDesc": "生命線・財運線・頭腦線・感情線深度一次看完",
+        "bundleStrike": "分開看要 3,960 韓元",
+        "bundleSale": "合購只要 1,900 韓元！",
+        "bundlePrice": "⭐ 星星 2 顆 · 1,900 韓元",
+        "bundleSave": "省 52% · 4 線一次看",
+        "bundleSheetNote": "4 線深度分析分開看要星星 4 顆（3,960 韓元），一次合購只要星星 2 顆（1,900 韓元）。",
+        "hookLabel": "這個手相，最適合這樣的人",
+        "previewLabel": "從手相讀到的",
+        "flowLabel": "時期走向",
+        "strengthsLabel": "這手相獨有的強項 TOP 3",
+        "trapsLabel": "要留意的陷阱模式 2 種",
+        "trapsSub": "就是這種時候特別容易動搖！",
+        "checklistLabel": "馬上能用的實戰檢查清單 3 項",
+        "checklistSub": "今天就能開始的日常 · 一項一項勾勾看",
+        "nextLabel": "不好奇下一條線嗎？",
+        "nextBtn": function (name) { return '查看 ' + name; },
+        "nextBundleLabel": "看 4 線完整深度合購"
+      },
+      "daily": {
+        "eyebrow": "✨ 今日手相運勢",
+        "title": "今日手相運勢",
+        "sub": "依日期每天更新 · 免費",
+        "free": "免費",
+        "kwLabel": "今日能量關鍵字",
+        "luckLabel": "幸運行動",
+        "cautionLabel": "今日留意",
+        "colorLabel": "推薦顏色",
+        "ctaLead": "想好好看看自己的手相？",
+        "ctaBtn": "⭐1 看精密手相解讀",
+        "keywords": [
+            {
+  "emoji": "🌿",
+  "word": "沉靜的推進力",
+  "line": "今天不用急，事情也會照自己的步調前進。專注在一件事上，會走得比想像更遠。"
+},
+            {
+  "emoji": "✨",
+  "word": "閃亮的決斷",
+  "line": "今天把一個猶豫已久的小決定定下來，心會輕快許多。"
+},
+            {
+  "emoji": "💧",
+  "word": "靈活的流動",
+  "line": "計畫稍微偏一點也沒關係。像水一樣繞個路，會帶來更好的風景。"
+},
+            {
+  "emoji": "🔥",
+  "word": "溫暖的開始",
+  "line": "今天把擱置的第一步跨出小小一格吧。小小的開始會留下長久的暖意。"
+},
+            {
+  "emoji": "🕊️",
+  "word": "慢半拍的餘裕",
+  "line": "回答前先調勻一次呼吸，今天的話語會更溫柔。"
+},
+            {
+  "emoji": "🌸",
+  "word": "溫柔的目光",
+  "line": "是能先察覺身邊的人小小變化的一天。"
+},
+            {
+  "emoji": "🪙",
+  "word": "一點一滴",
+  "line": "小小的節省與小小的儲蓄今天特別適合。習慣比數字更有力量。"
+},
+            {
+  "emoji": "🧭",
+  "word": "站穩中心",
+  "line": "與其被各種聲音搖晃，不如想起自己的一個標準。答案會更清楚。"
+},
+            {
+  "emoji": "🌤️",
+  "word": "清爽整理",
+  "line": "把一直留著的一個角落清空，新的能量就有地方進來。"
+},
+            {
+  "emoji": "🍀",
+  "word": "小幸運",
+  "line": "偶然的一句話、平常走過的路，都可能遇見開心的機會。"
+},
+            {
+  "emoji": "💪",
+  "word": "紮實恢復",
+  "line": "有點累也沒關係。今天好好休息，也是很好的選擇。"
+},
+            {
+  "emoji": "🎨",
+  "word": "妝點自己",
+  "line": "加上一個喜歡的顏色或香味，一天的質感就會不同。"
+}
+        ],
+        "luck": [
+            "早上喝一杯水，在窗邊伸展 1 分鐘",
+            "給一個一直想聯絡的人傳句簡短的問候",
+            "花 3 分鐘整理桌上的一個角落",
+            "午餐後慢慢散步 10 分鐘",
+            "把一句「謝謝」說出聲",
+            "把今天想做的三件事寫在紙上",
+            "慢慢品嚐一杯溫熱的茶",
+            "整理錢包裡的一張收據",
+            "完整聽完一首喜歡的歌",
+            "先挑好明天要穿的衣服",
+            "和親近的人拍一張照片",
+            "睡前想一件今天做得好的事"
+        ],
+        "caution": [
+            "話容易變快。先停半拍再開口。",
+            "留意衝動消費。購物車先放一晚再看看。",
+            "別把別人的事當成自己的事扛，要劃好界線。",
+            "深夜思緒一個接一個時，寫下來再睡。",
+            "少喝一點咖啡因，心情會更平靜。",
+            "約時間多留 5 分鐘餘裕。",
+            "累的時候，大決定先緩一緩比較好。",
+            "別把期待全說盡。對方也可能不懂你的心。",
+            "從常看的螢幕暫時移開視線，看看遠方。",
+            "今天的比較會讓你疲累。只要記住自己的步調就好。",
+            "心急一趕就容易出小錯。再確認一次。",
+            "常做的事今天也別硬撐，停在剛好的地方。"
+        ],
+        "colors": [
+            {
+  "name": "溫暖杏色",
+  "hex": "#F6B98A"
+},
+            {
+  "name": "翡翠綠",
+  "hex": "#0F766E"
+},
+            {
+  "name": "金黃",
+  "hex": "#F7C95C"
+},
+            {
+  "name": "天空藍",
+  "hex": "#9CCBE8"
+},
+            {
+  "name": "薰衣草紫",
+  "hex": "#B7A4E0"
+},
+            {
+  "name": "玫瑰珊瑚",
+  "hex": "#F29A8E"
+},
+            {
+  "name": "薄荷青",
+  "hex": "#4FBFAE"
+},
+            {
+  "name": "奶油象牙",
+  "hex": "#F4E8CC"
+},
+            {
+  "name": "深海軍藍",
+  "hex": "#334A78"
+},
+            {
+  "name": "橄欖綠",
+  "hex": "#8CA86B"
+},
+            {
+  "name": "莓果紫紅",
+  "hex": "#9B5A7A"
+},
+            {
+  "name": "天空薄荷",
+  "hex": "#BDE6DD"
+}
+        ]
+      },
+      "qHead": "📊 照片品質檢查",
+      "qHeadSub": "只在自己裝置上分析 · 伺服器傳送 0",
+      "qChecking": "正在檢視照片…",
+      "qBright": "亮度",
+      "qBrightGood": "剛剛好",
+      "qBrightDark": "太暗",
+      "qBrightBright": "太亮",
+      "qSharp": "清晰度",
+      "qSharpGood": "清晰",
+      "qSharpSoft": "有點模糊",
+      "qSharpBlur": "小心晃動",
+      "qContrast": "構圖・手相對比",
+      "qContrastGood": "手相對比良好",
+      "qContrastLow": "對比偏低",
+      "qMetricBright": function (v) { return '平均亮度 ' + v + '%'; },
+      "qMetricSharp": function (v) { return '清晰指數 ' + v; },
+      "qMetricContrast": function (v) { return '明暗對比 ' + v + '%'; },
+      "qAllGood": "手相看得很清楚！可以這樣繼續解讀 ✨",
+      "qAdviceTitle": "這樣重拍會看得更清楚",
+      "qAdviceDarkPalm": "太暗了 · 請在窗邊自然光下張開手心重拍一次",
+      "qAdviceBright": "光太強了 · 避開照在手上的反光，到稍微有陰影的明亮處拍一次",
+      "qAdviceSoft": "有點模糊 · 手固定好停 1 秒再拍一次",
+      "qAdviceBlur": "晃動了 · 手肘固定好、手心張開再拍一次",
+      "qAdviceContrastPalm": "請在窗邊自然光下張開手心重拍一次",
+      "qRetry": "📷 重新選擇",
+      "qContinue": "✨ 修飾後繼續看",
+      "enhLabel": "手相清晰度修飾",
+      "enhAria": "選擇手相清晰度修飾方式",
+      "enhOriginal": "原始照片",
+      "enhEnhance": "✨ 清晰修飾",
+      "enhEdge": "🔍 手相強化",
+      "enhRec": "推薦",
+      "enhNoteOriginal": "就是所選的照片原樣",
+      "enhNoteEnhance": "以明暗對比 + 3×3 銳化讓手相線條更清楚",
+      "enhNoteEdge": "以黑白高對比邊緣強化，讓生命線・頭腦線・感情線一眼看得到",
+      "tipsTitle": "📸 拍攝成功的 3 個訣竅",
+      "palmSuccessTips": [
+          {
+  "t": "自然光・避開陰影",
+  "d": "在窗邊自然光下，不要有陰影"
+},
+          {
+  "t": "手心張開保持水平",
+  "d": "指尖也張開，與鏡頭平行"
+},
+          {
+  "t": "避開反光",
+  "d": "照在手上的光或閃光燈稍微避開"
+}
+      ],
+      "manualTitle": "照片一直拍不好嗎？",
+      "manualSub": "只要點選 3 條手相紋路，不用照片也能馬上解讀",
+      "manualOpen": "🤲 自己選手相類型",
+      "manualClose": "收起",
+      "manualCount": function (n) { return '已選 ' + n + '/3 · 只反映所選的線來解讀'; },
+      "manualBtn": "✨ 用這類型解讀",
+      "manualNeedPick": "請至少選一條手相線",
+      "manualResultLabel": "手相解讀 · 自己選擇",
+      "manualResultChip": "自選解讀",
+      "manualPickedTitle": "自己選的手相類型",
+      "manualSummary": "不用照片，改用你自己選的手相類型來解讀。",
+      "manualResultNote": "✨ 以<strong>自己選的手相類型</strong>代替照片為你解讀 · 所選類型只會以文字存到收藏庫",
+      "manualGroups": [
+          {
+  "key": "life",
+  "emoji": "🌿",
+  "name": "生命線",
+  "sub": "活力・體力"
+},
+          {
+  "key": "head",
+  "emoji": "🧭",
+  "name": "頭腦線",
+  "sub": "思考・專注"
+},
+          {
+  "key": "heart",
+  "emoji": "💗",
+  "name": "感情線",
+  "sub": "心・人際"
+}
+      ],
+      "manualOptions": {
+        "life": [
+            {
+  "id": "life-long",
+  "label": "又長又清楚",
+  "score": 90,
+  "text": "生命線又長又清楚的類型。體力的底子很穩，就算行程再忙，休息一天狀態就很快回來。硬撐過後的隔天，一定要好好喘口氣。"
+},
+            {
+  "id": "life-short",
+  "label": "又短又淡",
+  "score": 76,
+  "text": "生命線看起來又短又淡的類型。與其長時間硬撐，短而頻繁地休息更適合你。午餐後散步 10 分鐘就是最好的補藥。"
+},
+            {
+  "id": "life-fork",
+  "label": "分成兩岔",
+  "score": 85,
+  "text": "生命線分成兩岔的類型。與其只停在一條路上，同時開啟新事物時能量會甦醒。有想嘗試的事，就從小地方開始吧。"
+}
+        ],
+        "head": [
+            {
+  "id": "head-straight",
+  "label": "筆直延伸",
+  "score": 87,
+  "text": "頭腦線筆直延伸的類型。邏輯與現實感清楚，決定得快，把事情推到底的力量也很好。"
+},
+            {
+  "id": "head-up",
+  "label": "向上彎",
+  "score": 88,
+  "text": "頭腦線末端向上彎的類型。想像力與感覺很好，會在新的想法裡找到答案。想到什麼就馬上記下來吧。"
+},
+            {
+  "id": "head-down",
+  "label": "向下彎",
+  "score": 81,
+  "text": "頭腦線末端向下彎的類型。實際做事仔細的謹慎型，能減少大失誤。不過煩惱拖長時，試著只寫下三件事。"
+}
+        ],
+        "heart": [
+            {
+  "id": "heart-long",
+  "label": "又長又柔和",
+  "score": 90,
+  "text": "感情線又長又柔和的類型。會先讀出對方的心，是溫柔的人，所以身邊的人會長久留下。覺得不好的時候，別說「沒事」，先說出來吧。"
+},
+            {
+  "id": "heart-short",
+  "label": "短而有力",
+  "score": 83,
+  "text": "感情線短而有力的類型。不會把情緒憋太久，比較直接表達，心裡很暢快。話變快時，記得停半拍。"
+},
+            {
+  "id": "heart-chain",
+  "label": "像鎖鏈般相連",
+  "score": 86,
+  "text": "感情線像鎖鏈般相連的類型。情緒起伏也許有一點，但同理心的寬度也一樣大。心情搖擺的日子，就和親近的人聊幾句吧。"
+}
+        ]
+      }
     }
   };
 
@@ -774,7 +1864,9 @@
      ========================================================= */
   var DAILY = {
     ko: T.ko.daily,
-    en: T.en.daily
+    en: T.en.daily,
+    ja: T.ja.daily,
+    zh: T.zh.daily
   };
 
   function dailyDayNumber(iso) {
@@ -799,6 +1891,10 @@
     var d = new Date(iso + 'T12:00:00');
     var ko = ['일', '월', '화', '수', '목', '금', '토'];
     var en = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var ja = ['日', '月', '火', '水', '木', '金', '土'];
+    var zh = ['日', '一', '二', '三', '四', '五', '六'];
+    if (state.lang === 'ja') return ja[d.getDay()];
+    if (state.lang === 'zh') return zh[d.getDay()];
     return state.lang === 'ko' ? ko[d.getDay()] : en[d.getDay()];
   }
   function formatDailyDate(iso) {
@@ -1084,6 +2180,628 @@
         ],
         next: { key: 'money', line: 'When your heart is at ease, you can tend money and people with room to spare.' }
       }
+    },
+
+    ja: {
+      "life": {
+        "key": "life",
+        "emoji": "🌿",
+        "name": "生命線の深掘り",
+        "desc": "体力・回復パターン・エネルギー管理のルーティン",
+        "price": "⭐ 星1個 · 990ウォン",
+        "stars": 1,
+        "won": 990,
+        "cardNotice": "健康・医療の診断ではありません",
+        "notice": "この鑑定は伝統的な手相解釈に基づく参考コンテンツであり、医学的な診断・治療・処方ではありません。体調がすぐれないときは、必ず医療従事者に相談してください。",
+        "hook": [
+            "こんな方にぴったり — 予定が重なっても一晩ぐっすり眠ればまた立ち上がれる人、「休むこと」も計画に入れないと落ち着かない人。",
+            "ひとこと要約：あなたの生命線は「よく耐える力」より「よく回復する力」が武器です。休み方を身につけた瞬間、エネルギーは2倍になって戻ってきます。"
+        ],
+        "preview": [
+            "生命線の始まりが親指と人差し指のあいだで深く力強く伸びています。生まれ持った体力の土台がしっかりしているので、忙しい予定が重なっても回復が早い人です。",
+            "ただ、線の途中に小さな枝が少し分かれるところが見えます。無理をしたあと十分に休まずまた走ると、疲れが翌週までついてくるパターンがあります。"
+        ],
+        "flow": [
+            {
+  "when": "2027 丁未年 上半期",
+  "text": "春に始めたことを夏まで引きずらず、7月の前に一度「充電週間」を決めておきましょう。この時期は新しいことを始めるより、体のリズムを先に整えるほうが合います。"
+},
+            {
+  "when": "2027 丁未年 下半期",
+  "text": "9〜10月に体力の気がまた上がってきます。先延ばしにしていた健康診断や運動の始まりは初秋がぴったり。11月に予定が重なる前に1日空けておくと、冬まで調子が続きます。"
+},
+            {
+  "when": "これから3年のポイント",
+  "text": "2028年は「生活リズムを立て直す年」、2029年は「体力が上がった分だけ新しいことを足す年」です。2027年に決めた睡眠時間を3年間守ること、それひとつが一番大きな差を生みます。"
+}
+        ],
+        "strengths": [
+            {
+  "t": "回復が早い",
+  "d": "疲れても一日か二日でまた上がってきます。人より休みの効率がいいタイプです。"
+},
+            {
+  "t": "体力の土台がしっかり",
+  "d": "大きな予定が重なっても崩れず、最後までやり遂げる粘りがあります。"
+},
+            {
+  "t": "体のサインに早く気づく",
+  "d": "疲れがたまる前に体が先に知らせてくれるのを、ちゃんと察知できる勘がいいほうです。"
+}
+        ],
+        "traps": [
+            {
+  "when": "大きな予定が終わった翌日",
+  "t": "まとめて休む",
+  "d": "週末に一日中寝ていると、月曜日がもっと重く感じるパターンです。休みの日も起きる時間だけは守ると、回復が2倍早くなります。"
+},
+            {
+  "when": "気分が良くて予定が重なるとき",
+  "t": "「大丈夫」と言って予定を増やす",
+  "d": "今日一日は耐えられても、その週いっぱい疲れがついてきます。新しい約束は「来週返事するね」と一日だけ延ばしてみましょう。"
+}
+        ],
+        "checklist": [
+            {
+  "t": "朝に水1杯 + 窓辺で3分ストレッチ",
+  "d": "目が覚めたらすぐ水を1杯飲み、窓辺で両腕を上へぐっと伸ばします。3分で十分です。"
+},
+            {
+  "t": "昼食のあと10分の散歩",
+  "d": "食事のあとすぐ座らず、近所でも10分歩きましょう。午後の眠気が目に見えて減ります。"
+},
+            {
+  "t": "大きな予定の翌日は1枠空ける",
+  "d": "予定が詰まった翌日は約束をひとつ空けておきましょう。その1枠がその週全体を守ってくれます。"
+}
+        ],
+        "next": {
+          "key": "head",
+          "line": "体力の土台がしっかりしている分、その力をどこに使うのかが気になってきます。"
+        }
+      },
+      "money": {
+        "key": "money",
+        "emoji": "💰",
+        "name": "財運線の深掘り",
+        "desc": "お金が集まるパターン・出費の落とし穴・収入を伸ばすタイミング",
+        "price": "⭐ 星1個 · 990ウォン",
+        "stars": 1,
+        "won": 990,
+        "cardNotice": "投資勧誘・収益保証ではありません",
+        "notice": "この鑑定は伝統的な手相解釈に基づく参考コンテンツであり、投資勧誘や収益を保証する助言ではありません。",
+        "hook": [
+            "こんな方にぴったり — 口座残高が見えないと落ち着かない人、ときどき「このくらいなら使っていいか」と大きめの決済をしてしまう人。",
+            "ひとこと要約：あなたの財運線は「一発の大当たり」より「小さな習慣」がお金を育てる構造です。先に取り分ける瞬間から数字が変わります。"
+        ],
+        "preview": [
+            "財運線が手のひらの中央の上に向かってきれいに伸びています。一度に大金を狙うより、稼いだ分をこつこつ貯めるときに力がつく構造です。",
+            "線のわきに細い線が並んで走るところが見えます。使い切って残った分を貯めるより、入ってきた瞬間に先に取り分けるやり方がよく合います。"
+        ],
+        "flow": [
+            {
+  "when": "2027 丁未年 上半期",
+  "text": "収入の入り口を見直すのにいい時です。3〜4月に固定費を整理し、収入日の自動振替を10%から15%へ一段上げてみましょう。"
+},
+            {
+  "when": "2027 丁未年 下半期",
+  "text": "9〜10月に新しい取引先や副業の提案が入りやすい流れです。夏の前に提案書を1枚用意しておけば、秋にすぐ使えます。"
+},
+            {
+  "when": "これから3年のポイント",
+  "text": "2028年は「貯めたお金を守る法を学ぶ年」、2029年は「小さな収入が二筋に増える年」です。生活費3か月分の非常用資金を2027年のうちに用意しておくと、後ろ盾がしっかりします。"
+}
+        ],
+        "strengths": [
+            {
+  "t": "漏れるお金を見つける勘",
+  "d": "出費を一度眺めれば「これは削ってもよさそう」という場所を正確に見つけます。"
+},
+            {
+  "t": "こつこつが複利で積み上がる",
+  "d": "一度に大金を狙わずこつこつ積むほうが体質なので、時間が経つほど差が開きます。"
+},
+            {
+  "t": "使う所と節約する所を分けている",
+  "d": "節約するばかりではなく、本当に必要な所には思い切って使います。人との関係がよくなる出費は残し、習慣で出ていく出費だけを減らします。"
+}
+        ],
+        "traps": [
+            {
+  "when": "気分が落ち込んだり疲れたりしているとき",
+  "t": "小さな決済が何度も出ていく",
+  "d": "一度に大金を使うわけではないのに、気晴らしの少額決済が積み重なって月末に驚くパターンです。決済の前に「これは癒しか、必要か」と一度だけ問いかけましょう。"
+},
+            {
+  "when": "収入が入った直後",
+  "t": "「このくらいなら使っていいか」と財布がゆるむ",
+  "d": "入った日にすぐ物を買うと、その月の貯蓄はほぼ失敗します。収入日には先に取り分けて、買い物は三日後に見ましょう。"
+}
+        ],
+        "checklist": [
+            {
+  "t": "収入日にすぐ10〜20%を取り分ける",
+  "d": "給料や収入が入る日、別の口座へ10〜20%を自動振替します。見えなければよく貯まります。"
+},
+            {
+  "t": "3万ウォン以上の決済は一晩寝かせる",
+  "d": "カートに入れて一日だけ待ってみましょう。翌日も欲しければ、そのときに買っても遅くありません。"
+},
+            {
+  "t": "2027年の春・秋に向けて新しい提案を用意",
+  "d": "小さな副業や提案書を1枚、春の前に書いておきましょう。秋の機会は準備した人に先に来ます。"
+}
+        ],
+        "next": {
+          "key": "life",
+          "line": "お金が入っても、体が支えてくれないと最後まで守れません。"
+        }
+      },
+      "head": {
+        "key": "head",
+        "emoji": "🧭",
+        "name": "頭脳線の深掘り",
+        "desc": "仕事・進路の強み・意思決定スタイル・集中できる環境",
+        "price": "⭐ 星1個 · 990ウォン",
+        "stars": 1,
+        "won": 990,
+        "cardNotice": "",
+        "notice": "",
+        "hook": [
+            "こんな方にぴったり — 一度決めたら最後までやり遂げる人、でも夜になると考えが連なって眠りが遅くなる人。",
+            "ひとこと要約：あなたの頭脳線は「計画を現実に変える力」が武器です。考えが多くなるほど、三行に書く習慣ひとつが答えを早めます。"
+        ],
+        "preview": [
+            "頭脳線が手のひらの中央をまっすぐ通り、先で少し上へ上がっています。論理と可能性を同時に見るタイプなので、任されたことを最後まで押し進める力があります。",
+            "途中に小さな分かれ目がひとつあります。ひとつのことを長く抱えるより、二つのことを交互にやるときにむしろ集中がよみがえる人です。"
+        ],
+        "flow": [
+            {
+  "when": "2027 丁未年 上半期",
+  "text": "新しいことを学んだり資格を取ったりするのにいい時です。春は学びに投資して、6月の前に「今年の一枚の絵」を書き出してみましょう。"
+},
+            {
+  "when": "2027 丁未年 下半期",
+  "text": "初秋（9〜10月）に任されたことが実りとなって見える流れです。その前に方向をひとつに絞っておくと、秋には成果がはっきり見えます。"
+},
+            {
+  "when": "これから3年のポイント",
+  "text": "2028年は「やり遂げたことを整理して名前をつける年」、2029年は「新しい分野へ一段広げる年」です。2027年に作った成果物ひとつふたつが、3年後の看板になります。"
+}
+        ],
+        "strengths": [
+            {
+  "t": "計画を分ける力",
+  "d": "大きなことを「今日できること」に分けて順番にやり遂げるのが、人より得意です。"
+},
+            {
+  "t": "決断が速く正確",
+  "d": "論理と現実を同時に見るので、一度決めると後ろを振り返らず押し進めます。"
+},
+            {
+  "t": "二つのことを交互にやっても集中が保てる",
+  "d": "ひとつにしがみつくと疲れるとき、別のことに少し移るとむしろ頭が整理されます。"
+}
+        ],
+        "traps": [
+            {
+  "when": "夜遅くひとりで考えが長引くとき",
+  "t": "考えが次々につながる",
+  "d": "昼に先延ばしにした悩みが夜に大きくなって眠りを遅らせるパターンです。考えが始まったら、紙に三つだけ書いて閉じておきましょう。"
+},
+            {
+  "when": "新しいことを同時に二つ以上任されたとき",
+  "t": "「これもやらなきゃ」と全部広げる",
+  "d": "広げた仕事が三つを超えると、どれも終わりません。新しく始める前に、進行中のものをひとつ先に閉じましょう。"
+}
+        ],
+        "checklist": [
+            {
+  "t": "新しい仕事は最初の週に全体の一枚絵を描く",
+  "d": "任されたことの順番を紙1枚に整理してみましょう。最初の週に描くと、その後がずっと楽になります。"
+},
+            {
+  "t": "悩みは三つに書いて比べる",
+  "d": "頭の中の悩みを三行に書き出して長所短所を比べると、答えがすぐ絞れます。"
+},
+            {
+  "t": "集中時間は通知を1時間オフ",
+  "d": "机は空けて、メモと水は片側だけに置きましょう。通知を1時間切るだけで没入感が変わります。"
+}
+        ],
+        "next": {
+          "key": "heart",
+          "line": "頭で答えが見つかっても、心が疲れているとその答えを押し進める力が揺らぎます。"
+        }
+      },
+      "heart": {
+        "key": "heart",
+        "emoji": "💗",
+        "name": "感情線の深掘り",
+        "desc": "恋愛・関係パターン・繰り返すすれ違い・相性のいい相手の特長",
+        "price": "⭐ 星1個 · 990ウォン",
+        "stars": 1,
+        "won": 990,
+        "cardNotice": "",
+        "notice": "",
+        "hook": [
+            "こんな方にぴったり — 相手の気持ちは先に察するのに、自分の本音は最後まで我慢してしまう人、一度傷つくとその場面を長く反芻する人。",
+            "ひとこと要約：あなたの感情線は「深く読む心」が武器です。傷ついた気持ちを小さく、こまめに言葉にする練習ひとつで、関係がずっと楽になります。"
+        ],
+        "preview": [
+            "感情線が手相の上を長くやわらかくカーブしています。相手の気分を先に読むやさしい人なので、そばに人が長く残ります。",
+            "線の先が静かに分かれるところが見えます。平気でないのに平気と言っているうちに、あとで一度に傷ついた気持ちが爆発するパターンがあります。"
+        ],
+        "flow": [
+            {
+  "when": "2027 丁未年 上半期",
+  "text": "新しいご縁が入るというより、古いご縁があたたかくなる時です。春に久しく連絡していない人へ安否の連絡を1通送ってみましょう。"
+},
+            {
+  "when": "2027 丁未年 下半期",
+  "text": "9〜10月に関係の実りが見える流れです。その前に先延ばしにした仲直りや感謝の言葉を先に口にしておくと、秋がぐっと軽くなります。"
+},
+            {
+  "when": "これから3年のポイント",
+  "text": "2028年は「自分の気持ちを表す法を身につける年」、2029年は「気楽な人と長く続く関係が結ばれる年」です。急に広げるより、一人二人を深く大切にするほうが合います。"
+}
+        ],
+        "strengths": [
+            {
+  "t": "相手の心を先に読む",
+  "d": "言葉が終わる前に気分を察するので、そばにいる人が安心を感じます。"
+},
+            {
+  "t": "一度決めたご縁を長く守る",
+  "d": "人を簡単に手放さないので、長年の友だちがそばに残ります。"
+},
+            {
+  "t": "共感の幅が広い",
+  "d": "うれしい日も悲しい日も一緒に感じてあげられるので、人がつらいときに先に頼ってくれます。"
+}
+        ],
+        "traps": [
+            {
+  "when": "返事が遅い、言葉が少なくなったとき",
+  "t": "ひとりで傷ついた気持ちを育てる",
+  "d": "相手は大したことないのに、ひとりで想像して傷つきが大きくなるパターンです。先に「今ちょっと傷ついた」と一行だけ送ってみましょう。"
+},
+            {
+  "when": "平気でないのに平気と言った日",
+  "t": "あとで一度に爆発する",
+  "d": "その日はやり過ごしても、数日後に小さなことで大きく腹が立ちます。その場で小さなお願いひとつに言い換えてみましょう。"
+}
+        ],
+        "checklist": [
+            {
+  "t": "一日一回、小さなお願いを口に出す",
+  "d": "「これ少し手伝って」「一緒に行って」のように、小さなお願いをひとつ言ってみましょう。"
+},
+            {
+  "t": "傷ついた気持ちは事実と心を分けて言う",
+  "d": "「昨日連絡がなかったから（事実）ちょっと傷ついた（心）」のように、二文に分けて話します。"
+},
+            {
+  "t": "表現多い人・待ってくれる人と相性がいい",
+  "d": "よく表現してやさしい人、自分の沈黙を待ってくれる穏やかな人。ゆっくり積み上がるご縁が長く続きます。"
+}
+        ],
+        "next": {
+          "key": "money",
+          "line": "心が楽でいてこそ、お金も人も余裕をもって大切にできます。"
+        }
+      }
+    },
+
+    zh: {
+      "life": {
+        "key": "life",
+        "emoji": "🌿",
+        "name": "生命線深度",
+        "desc": "體力・恢復模式・能量管理日常",
+        "price": "⭐ 星星 1 顆 · 990 韓元",
+        "stars": 1,
+        "won": 990,
+        "cardNotice": "非健康・醫療診斷",
+        "notice": "本解讀是依據傳統手相解讀的參考內容，並非醫學診斷・治療・處方。身體不舒服時，請務必諮詢醫療人員。",
+        "hook": [
+            "最適合這樣的人——行程再滿，只要好好睡一晚就能再站起來的人；連「休息」也要排進行程才安心的人。",
+            "一句話總結：你的生命線，武器不是「很能撐」而是「很能恢復」。學會休息的那一刻，能量會加倍回來。"
+        ],
+        "preview": [
+            "生命線從大拇指與食指之間深深有力地延伸出來。天生體力的底子很穩，即使行程忙碌，恢復的速度也很快。",
+            "不過線的中段有一處小小的分岔。硬撐之後沒有充分休息又繼續衝，疲勞會跟到下一週的模式。"
+        ],
+        "flow": [
+            {
+  "when": "2027 丁未年 上半年",
+  "text": "別把春天開始的事拖到夏天，7 月前先安排一次「充電週」。這個時期比起開始新事，先調好身體的節奏更適合你。"
+},
+            {
+  "when": "2027 丁未年 下半年",
+  "text": "9～10 月體力的能量會再升上來。一直擱置的健康檢查或開始運動，初秋剛剛好。11 月行程變多前先空出一天，好狀態就能延續到冬天。"
+},
+            {
+  "when": "未來 3 年重點",
+  "text": "2028 年是「重新建立生活節奏的一年」，2029 年是「體力變好，再多加新事的一年」。把 2027 年定下的睡眠時間在 3 年裡一直守住，這一件就能帶來最大的差別。"
+}
+        ],
+        "strengths": [
+            {
+  "t": "恢復速度快",
+  "d": "就算累了，一兩天就能再爬起來。你休息的效率比別人好。"
+},
+            {
+  "t": "體力底子很穩",
+  "d": "大行程堆在一起也不會垮，有把事情做到最後的韌性。"
+},
+            {
+  "t": "很早就察覺身體訊號",
+  "d": "疲勞累積之前身體會先提醒，而你察覺這訊號的直覺相當好。"
+}
+        ],
+        "traps": [
+            {
+  "when": "大行程結束的隔天",
+  "t": "一次補眠補到底",
+  "d": "週末整天躺著，星期一反而更沉重的模式。休息日也守住起床時間，恢復會快兩倍。"
+},
+            {
+  "when": "氣氛好、好幾個約重疊時",
+  "t": "說著「沒關係」又多接行程",
+  "d": "今天撐得過，但整週都會帶著疲勞。新約會就先回「下週再答覆你」，延一天看看吧。"
+}
+        ],
+        "checklist": [
+            {
+  "t": "早上喝一杯水 + 窗邊伸展 3 分鐘",
+  "d": "一睜開眼就喝一杯水，在窗邊把雙臂往上伸直。3 分鐘就夠。"
+},
+            {
+  "t": "午餐後散步 10 分鐘",
+  "d": "飯後別馬上坐下，就算在附近也走個 10 分鐘。下午的睡意會明顯減少。"
+},
+            {
+  "t": "大行程的隔天留一格空白",
+  "d": "行程很滿的隔天，空出一個約。這一格會守住整個星期。"
+}
+        ],
+        "next": {
+          "key": "head",
+          "line": "體力底子這麼穩，接下來會好奇這股力量要用在哪裡。"
+        }
+      },
+      "money": {
+        "key": "money",
+        "emoji": "💰",
+        "name": "財運線深度",
+        "desc": "錢聚集的模式・消費陷阱・增加收入的時機",
+        "price": "⭐ 星星 1 顆 · 990 韓元",
+        "stars": 1,
+        "won": 990,
+        "cardNotice": "非投資建議・非收益保證",
+        "notice": "本解讀是依據傳統手相解讀的參考內容，並非投資建議或保證收益的意見。",
+        "hook": [
+            "最適合這樣的人——看到帳戶餘額才安心的人；偶爾會想「這個程度可以花吧」而做大筆消費的人。",
+            "一句話總結：你的財運線，是靠「小習慣」而不是「一次大爆發」來養錢的結構。從先扣下一筆的那一刻起，數字就會改變。"
+        ],
+        "preview": [
+            "財運線在手心中央偏上是整齊上升的。與其一次瞄準大錢，不如把賺來的慢慢存，才越存越有力氣的結構。",
+            "線旁邊有一條細線並行。比起把花剩的錢才存起來，錢一進來就先扣下一部分更適合你。"
+        ],
+        "flow": [
+            {
+  "when": "2027 丁未年 上半年",
+  "text": "很適合檢視一下收入進來的路徑。3～4 月整理固定支出，把發薪日自動轉帳比例從 10% 調高一格到 15% 吧。"
+},
+            {
+  "when": "2027 丁未年 下半年",
+  "text": "9～10 月容易有新的合作對象或副業提案進來。夏天前先準備好一頁提案，秋天就能馬上派上用場。"
+},
+            {
+  "when": "未來 3 年重點",
+  "text": "2028 年是「學會守住存下來的錢的一年」，2029 年是「小收入分成兩路增加的一年」。2027 年內先備好 3 個月生活費的緊急預備金，後面就會踏實。"
+}
+        ],
+        "strengths": [
+            {
+  "t": "抓漏的直覺",
+  "d": "把支出明細看過一遍，就能準確找出「這筆可以省掉」的地方。"
+},
+            {
+  "t": "踏實會複利累積",
+  "d": "不一次瞄準大錢、慢慢堆疊才是你的體質，時間越久差距越大。"
+},
+            {
+  "t": "分得清該花與該省",
+  "d": "不只是省，真正需要的地方會乾脆地花。會留下讓關係變好的支出，只減掉習慣性流出的花費。"
+}
+        ],
+        "traps": [
+            {
+  "when": "心情低落或疲倦時",
+  "t": "小額付款一筆筆流出去",
+  "d": "不會一次花大錢，但轉換心情的小額付款一累積，月底就會嚇一跳。付款前只問自己一次：「這是安慰，還是需要？」"
+},
+            {
+  "when": "收入剛進來之後",
+  "t": "「這個程度可以花吧」錢包就鬆開",
+  "d": "錢進來當天就購物，那個月的儲蓄幾乎都會失敗。發薪日先扣下一筆，購物三天後再看。"
+}
+        ],
+        "checklist": [
+            {
+  "t": "收入日馬上扣下 10～20%",
+  "d": "薪水或收入入帳那天，自動轉帳 10～20% 到另一個帳戶。看不到就存得住。"
+},
+            {
+  "t": "3 萬韓元以上消費先放一晚",
+  "d": "放進購物車等一天。明天還想要，那時再買也不遲。"
+},
+            {
+  "t": "為 2027 春・秋準備一個新提案",
+  "d": "一個小副業或一頁提案，在春天前先寫好。秋天的機會會先來到準備好的人面前。"
+}
+        ],
+        "next": {
+          "key": "life",
+          "line": "錢進得順，也要體力撐得住才能守到最後。"
+        }
+      },
+      "head": {
+        "key": "head",
+        "emoji": "🧭",
+        "name": "頭腦線深度",
+        "desc": "工作・職涯強項・決定風格・專注環境",
+        "price": "⭐ 星星 1 顆 · 990 韓元",
+        "stars": 1,
+        "won": 990,
+        "cardNotice": "",
+        "notice": "",
+        "hook": [
+            "最適合這樣的人——一旦決定就做到底的人；但到了晚上思緒一個接一個，睡得越來越晚的人。",
+            "一句話總結：你的頭腦線，武器是「把計畫變成現實的力量」。想法越多，只要養成寫成三行的習慣，答案就會提早到來。"
+        ],
+        "preview": [
+            "頭腦線筆直穿過手心中央，末端稍微往上抬起。同時看見邏輯與可能性的類型，把事情推到底的力量很好。",
+            "中段有一個小小的分岔。與其長時間抓著一件事，不如兩件事交替做時，專注反而更活絡的人。"
+        ],
+        "flow": [
+            {
+  "when": "2027 丁未年 上半年",
+  "text": "很適合學新東西或考取資格。春天投資在學習上，6 月前寫下「今年的一張大圖」吧。"
+},
+            {
+  "when": "2027 丁未年 下半年",
+  "text": "初秋（9～10 月）是承接的事開始看見成果的走向。在那之前先把方向收窄成一個，秋天成果就會很清楚。"
+},
+            {
+  "when": "未來 3 年重點",
+  "text": "2028 年是「把完成的事整理並命名的一年」，2029 年是「往新領域再拓寬一格的一年」。2027 年做出的一兩件成果，會成為 3 年後的招牌。"
+}
+        ],
+        "strengths": [
+            {
+  "t": "把計畫拆開的能力",
+  "d": "把大事分成「今天能做的」，按順序完成，這點比別人強。"
+},
+            {
+  "t": "決定快又準",
+  "d": "同時看邏輯與現實，一旦決定就不回頭地推進。"
+},
+            {
+  "t": "兩件事交替也能保持專注",
+  "d": "只黏著一件事會累時，短暫換到另一件事，反而能把腦子整理清楚。"
+}
+        ],
+        "traps": [
+            {
+  "when": "深夜一個人想得越來越久時",
+  "t": "思緒一個接一個",
+  "d": "白天擱下的煩惱到晚上變大，拖晚了睡眠的模式。思緒開始時，就在紙上寫下三點再闔上。"
+},
+            {
+  "when": "同時接到兩件以上的新事時",
+  "t": "說著「這個也要做」全部攤開",
+  "d": "攤開的事超過三件，就沒有一件做得完。開始新的之前，先把進行中的一件收尾。"
+}
+        ],
+        "checklist": [
+            {
+  "t": "新事在第一週先畫出整張圖",
+  "d": "把承接事項的順序整理在一張紙上。第一週就畫好，之後會輕鬆很多。"
+},
+            {
+  "t": "煩惱只寫三件來比較",
+  "d": "把腦中的煩惱寫成三行，比較優缺點，答案很快就會收斂。"
+},
+            {
+  "t": "專注時間把通知關一小時",
+  "d": "書桌清空，筆記和水只放一側。只關一小時通知，專注感就會不同。"
+}
+        ],
+        "next": {
+          "key": "heart",
+          "line": "就算頭腦找到答案，心累了，推動這個答案的力量也會動搖。"
+        }
+      },
+      "heart": {
+        "key": "heart",
+        "emoji": "💗",
+        "name": "感情線深度",
+        "desc": "戀愛・關係模式・重複的衝突・合得來的對象特質",
+        "price": "⭐ 星星 1 顆 · 990 韓元",
+        "stars": 1,
+        "won": 990,
+        "cardNotice": "",
+        "notice": "",
+        "hook": [
+            "最適合這樣的人——會先察覺別人的心情，卻把自己的心裡話忍到最後的人；一旦受了委屈，會把那個場面反覆想很久的人。",
+            "一句話總結：你的感情線，武器是「能深深讀懂的心」。只要練成一個習慣——把委屈說得小一點、多說幾次——關係會輕鬆許多。"
+        ],
+        "preview": [
+            "感情線在手相上方又長又柔和地彎著。會先讀出對方心情的溫柔的人，所以身邊的人會長久留下。",
+            "線的末端靜靜地分岔。明明不好卻說「沒事」，之後一次把委屈爆出來的模式。"
+        ],
+        "flow": [
+            {
+  "when": "2027 丁未年 上半年",
+  "text": "與其說有新緣分進來，不如說是舊緣分再度升溫的時候。春天給好久沒聯絡的人傳一句問候吧。"
+},
+            {
+  "when": "2027 丁未年 下半年",
+  "text": "9～10 月是關係看見成果的走向。在那之前先把擱置的和解或感謝說出口，秋天會輕鬆許多。"
+},
+            {
+  "when": "未來 3 年重點",
+  "text": "2028 年是「學會表達自己心情的一年」，2029 年是「和自在的人締結長久關係的一年」。比起急著拓寬，深入珍惜一兩個人更適合你。"
+}
+        ],
+        "strengths": [
+            {
+  "t": "先讀出對方的心",
+  "d": "話還沒說完就察覺心情，身邊的人會感到安心。"
+},
+            {
+  "t": "一旦認定就長久守護",
+  "d": "不會輕易放開人，所以老朋友會留在身邊。"
+},
+            {
+  "t": "同理心很寬",
+  "d": "開心或難過的日子都能一起感受，所以大家辛苦時會先來找你。"
+}
+        ],
+        "traps": [
+            {
+  "when": "回覆慢了、話變少了的時候",
+  "t": "一個人把委屈養大",
+  "d": "對方沒什麼大不了，自己卻靠想像讓委屈變大的模式。先傳一句「我剛剛有點難過」吧。"
+},
+            {
+  "when": "明明不好卻說「沒事」的那天",
+  "t": "之後一次爆出來",
+  "d": "那天就這樣帶過，幾天後卻為小事大發脾氣。當場把它換成一個小小的請求說說看。"
+}
+        ],
+        "checklist": [
+            {
+  "t": "一天說一次小小的請求",
+  "d": "「這個幫我一下」「跟我一起去」——試著說出一個小小的請求。"
+},
+            {
+  "t": "委屈分開說事實與心情",
+  "d": "「昨天沒消息（事實）我有點難過（心情）」像這樣分成兩句說。"
+},
+            {
+  "t": "和表達多的人、願意等的人很合",
+  "d": "常表達又溫柔的人、願意等你沉默的沉穩的人。慢慢累積的緣分能長久。"
+}
+        ],
+        "next": {
+          "key": "money",
+          "line": "心自在，才會有餘裕照顧好錢和人也照顧好自己。"
+        }
+      }
     }
   };
   var DEEP_KEYS = ['life', 'money', 'head', 'heart'];
@@ -1145,6 +2863,168 @@
           { emoji: '🧭', name: 'Head Line', sub: 'Thought · Focus', score: 85, text: 'The end of your head line lifts slightly upward. You read both practical numbers and possibilities well. When a worry drags on, write down just three points — the answer narrows fast.' },
           { emoji: '💗', name: 'Heart Line', sub: 'Relationships · Feelings', score: 83, text: 'Your heart line flows calm and even. You don’t show feelings loudly, yet you feel deeper than most. Tell someone close one honest thing a day, out loud.' },
           { emoji: '🪙', name: 'Wealth Line', sub: 'Money · Opportunity', score: 87, text: 'Your wealth line rises neatly and steadily. This is a season when both earning and keeping are strong. Pick one savings goal this year and it will bear good fruit.' }
+        ]
+      }
+    },
+
+    ja: {
+      "palm-left": {
+        "mode": "palm",
+        "hand": "left",
+        "label": "手相鑑定 · 左手",
+        "title": "指先があたたかな、こつこつ光る人",
+        "keywords": ["やさしい決断力", "回復力", "こつこつ"],
+        "score": 84,
+        "summary": "心は深く、決断は軽やかに — 揺れてもすぐ自分のバランスを取り戻す手です。",
+        "lines": [
+            {
+  "emoji": "🌿",
+  "name": "生命線",
+  "sub": "生命力・回復力",
+  "score": 86,
+  "text": "親指の下へ長く伸びた線がはっきりしています。体力の土台がしっかりしていて、疲れても回復が早いほうです。忙しい予定のあとは一日まるまる空けておくと、すぐに調子が戻ります。"
+},
+            {
+  "emoji": "🧭",
+  "name": "頭脳線",
+  "sub": "思考・集中",
+  "score": 82,
+  "text": "考えの線が手のひらの中央をまっすぐ通っています。論理と直感を一緒に使うタイプなので決断が速いほうです。夜遅く考えが連なったら、書き留めてから眠る習慣が助けになります。"
+},
+            {
+  "emoji": "💗",
+  "name": "感情線",
+  "sub": "人間関係・心",
+  "score": 90,
+  "text": "手相の上をやわらかくカーブする線が長いです。相手の気分を先に読むやさしい人です。ただ、平気でないのに平気と言うことがあるので、小さなお願いでも先に口に出してみましょう。"
+},
+            {
+  "emoji": "🪙",
+  "name": "財運線",
+  "sub": "お金・機会",
+  "score": 78,
+  "text": "手のひらの中央の上に細い線が位置しています。一度に大金を狙うよりこつこつ積むときに力がつく構造です。漏れる出費をひとつだけ栓をするだけで、年末の数字が変わります。"
+}
+        ]
+      },
+      "palm-right": {
+        "mode": "palm",
+        "hand": "right",
+        "label": "手相鑑定 · 右手",
+        "title": "今の自分を押し進める、しっかりした航海者",
+        "keywords": ["主体的な力", "現実感覚", "あたたかなリーダーシップ"],
+        "score": 86,
+        "summary": "手に力がこもり線がはっきりしています — 今の選択がこれからの方向をはっきりさせます。",
+        "lines": [
+            {
+  "emoji": "🌿",
+  "name": "生命線",
+  "sub": "生命力・回復力",
+  "score": 88,
+  "text": "生命線が深く長く伸びています。最近の体力の流れがよく、新しい予定を受け入れる余裕があります。朝の日なたの散歩を足すと、その気が一か月続きます。"
+},
+            {
+  "emoji": "🧭",
+  "name": "頭脳線",
+  "sub": "思考・集中",
+  "score": 85,
+  "text": "頭脳線の先が少し上へ上がっています。現実的な計算と可能性を同時に見る感覚がいいです。悩みが長引いたら紙に三つだけ書いてみましょう。答えがすぐ絞れます。"
+},
+            {
+  "emoji": "💗",
+  "name": "感情線",
+  "sub": "人間関係・心",
+  "score": 83,
+  "text": "感情線が静かで均等に流れています。感情を大きく表には出しませんが、内側は誰より深い人です。近しい人には一日一回、本音を言葉にして伝えてみましょう。"
+},
+            {
+  "emoji": "🪙",
+  "name": "財運線",
+  "sub": "お金・機会",
+  "score": 87,
+  "text": "財運線がきれいに伸びています。稼ぐ力と守る力が揃っている時期です。今年は貯蓄やまとまったお金の計画をひとつ決めておくと、ちょうどいい実りがつきます。"
+}
+        ]
+      }
+    },
+
+    zh: {
+      "palm-left": {
+        "mode": "palm",
+        "hand": "left",
+        "label": "手相解讀 · 左手",
+        "title": "指尖溫暖、踏實發光的人",
+        "keywords": ["溫柔的決斷力", "恢復力", "一點一滴"],
+        "score": 84,
+        "summary": "心很深，決定很輕——即使搖晃也能很快找回自己的平衡的手。",
+        "lines": [
+            {
+  "emoji": "🌿",
+  "name": "生命線",
+  "sub": "活力・恢復力",
+  "score": 86,
+  "text": "從大拇指下方長長延伸的線很清楚。體力底子很穩，累了恢復也快。忙碌的行程過後，整天留白一天，狀態就很快回來。"
+},
+            {
+  "emoji": "🧭",
+  "name": "頭腦線",
+  "sub": "思考・專注",
+  "score": 82,
+  "text": "思考的線筆直穿過手心中央。邏輯與直覺一起用的類型，決定得比較快。深夜思緒一個接一個時，寫下來再睡的習慣會有幫助。"
+},
+            {
+  "emoji": "💗",
+  "name": "感情線",
+  "sub": "關係・心",
+  "score": 90,
+  "text": "在手相上方柔和彎著的線很長。會先讀出對方心情的溫柔的人。不過有時明明不好卻說沒事，即使是小小的請求，也試著先開口。"
+},
+            {
+  "emoji": "🪙",
+  "name": "財運線",
+  "sub": "錢・機會",
+  "score": 78,
+  "text": "手心中央偏上有一條細線。與其一次瞄準大錢，慢慢累積時越存越有力氣的結構。只要堵住一個漏財的洞，年底的數字就會不同。"
+}
+        ]
+      },
+      "palm-right": {
+        "mode": "palm",
+        "hand": "right",
+        "label": "手相解讀 · 右手",
+        "title": "推動現在的我，紮實的航海家",
+        "keywords": ["主動的力量", "現實感", "溫暖的領導力"],
+        "score": 86,
+        "summary": "手上充滿力道、線條清晰——現在的選擇會把前方的方向變得更明確。",
+        "lines": [
+            {
+  "emoji": "🌿",
+  "name": "生命線",
+  "sub": "活力・恢復力",
+  "score": 88,
+  "text": "生命線深深長長地延伸著。最近體力的流動很好，有餘裕接受新的行程。再加個早晨曬太陽的散步，這股能量會持續一整個月。"
+},
+            {
+  "emoji": "🧭",
+  "name": "頭腦線",
+  "sub": "思考・專注",
+  "score": 85,
+  "text": "頭腦線末端稍微往上升起。同時看實際計算與可能性的感覺很好。煩惱拖長時，在紙上寫下三件事吧。答案很快會收斂。"
+},
+            {
+  "emoji": "💗",
+  "name": "感情線",
+  "sub": "關係・心",
+  "score": 83,
+  "text": "感情線靜靜地、均勻地流著。不會大幅顯露情緒，內心卻比任何人都深。對親近的人一天一次，試著把真心說出口。"
+},
+            {
+  "emoji": "🪙",
+  "name": "財運線",
+  "sub": "錢・機會",
+  "score": 87,
+  "text": "財運線整齊地往上伸。是賺錢的力量與守錢的力量兼備的時期。今年定下一個儲蓄或整筆金額的計畫，就會結出剛好的果實。"
+}
         ]
       }
     }
@@ -1259,15 +3139,23 @@
   function renderChrome() {
     var t = T[state.lang];
     $('#brandName').textContent = t.sib3;
-    $('#langBtn').innerHTML = esc(t.langBtn) + ' <span class="lang-globe" aria-hidden="true">🌐</span>';
+    var langLabel = $('#langLabel'); if (langLabel) langLabel.textContent = LANG_LABELS[state.lang];
+    $$('.lang-option').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === state.lang); });
+    var langTrig = $('#langTrigger'); if (langTrig) { langTrig.setAttribute('aria-label', t.langAria); langTrig.setAttribute('aria-expanded', 'false'); }
+    var langMenu = $('#langMenu'); if (langMenu) langMenu.classList.remove('open');
     $('#loginBtn').textContent = t.login;
+    var nav = $('.fam-tabs'); if (nav) nav.setAttribute('aria-label', t.switchAria);
+    var sheetClose = $('#sheetClose'); if (sheetClose) sheetClose.setAttribute('aria-label', t.close);
     var sib1Lbl = $('#sib1Label'), sib2Lbl = $('#sib2Label');
     if (sib1Lbl) sib1Lbl.textContent = t.sib1;
     if (sib2Lbl) sib2Lbl.textContent = t.sib2;
-    var bigIco = $('#topBigIco'); if (bigIco) bigIco.textContent = state.lang === 'en' ? 'A+' : '가+';
+    var bigIco = $('#topBigIco'); if (bigIco) bigIco.textContent = BIG_ICO[state.lang] || '가+';
     var bigLbl = $('#topBigLabel'); if (bigLbl) bigLbl.textContent = t.bigTitle;
+    var bigBtn = $('#topBigBtn'); if (bigBtn) bigBtn.setAttribute('aria-label', t.bigAria);
     document.title = t.docTitle;
     document.documentElement.lang = t.htmlLang;
+    var md = document.querySelector('meta[name="description"]');
+    if (md && t.docDesc) md.setAttribute('content', t.docDesc);
   }
 
   function renderFooter() {
@@ -2319,13 +4207,26 @@
      SHARE CARD (1080 x 1350 canvas, zero photo)
      ========================================================= */
   function wrapLines(ctx, text, maxWidth) {
-    if (ctx.measureText(text).width <= maxWidth) return [text];
-    var words = String(text).split(' ');
+    var s = String(text == null ? '' : text);
+    if (ctx.measureText(s).width <= maxWidth) return [s];
+    var hasSpace = /\s/.test(s);
+    var tokens = hasSpace ? s.split(' ') : s.split('');
+    var sep = hasSpace ? ' ' : '';
     var lines = [], cur = '';
-    for (var i = 0; i < words.length; i++) {
-      var test = cur ? cur + ' ' + words[i] : words[i];
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i];
+      /* 한 덩어리가 너무 길면(긴 영단어·공백 없는 한자·가나 문장) 글자 단위로 나눈다 */
+      if (ctx.measureText(tok).width > maxWidth) {
+        for (var c = 0; c < tok.length; c++) {
+          var ch = tok.charAt(c);
+          if (ctx.measureText(cur + ch).width <= maxWidth || !cur) cur += ch;
+          else { lines.push(cur); cur = ch; }
+        }
+        continue;
+      }
+      var test = cur ? cur + sep + tok : tok;
       if (ctx.measureText(test).width <= maxWidth || !cur) cur = test;
-      else { lines.push(cur); cur = words[i]; }
+      else { lines.push(cur); cur = tok; }
     }
     if (cur) lines.push(cur);
     return lines;
@@ -2397,7 +4298,7 @@
     var W = 1080, H = 1350;
     var L = r.lang || 'ko';
     var t = T[L];
-    var FONT = '"Noto Sans CJK KR", "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", sans-serif';
+    var FONT = '"Noto Sans CJK KR", "Noto Sans CJK JP", "Noto Sans CJK TC", "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", sans-serif';
     ctx.save();
     ctx.clearRect(0, 0, W, H);
 
@@ -2434,7 +4335,7 @@
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#FFF8E3';
     ctx.font = '900 52px ' + FONT;
-    ctx.fillText(L === 'ko' ? '별별손금' : 'Byeolbyeol Palm', 218, 158);
+    ctx.fillText(t.brand, 218, 158);
     ctx.fillStyle = 'rgba(200,227,221,0.82)';
     ctx.font = '600 23px ' + FONT;
     ctx.fillText(t.cardBrandSub, 220, 200);
@@ -2536,8 +4437,16 @@
     ctx.strokeStyle = 'rgba(249,207,105,0.2)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(96, 1222); ctx.lineTo(984, 1222); ctx.stroke();
     ctx.fillStyle = 'rgba(200,227,221,0.86)';
-    ctx.font = '600 22px ' + FONT;
     ctx.textAlign = 'left';
+    ctx.font = '700 22px ' + FONT;
+    var domW = ctx.measureText('songeum.bbsaju.com').width;
+    var footMax = 560 - domW / 2 - 100 - 14;
+    var footSize = 22;
+    ctx.font = '600 ' + footSize + 'px ' + FONT;
+    while (ctx.measureText(t.cardFooterPrivacy).width > footMax && footSize > 15) {
+      footSize -= 1;
+      ctx.font = '600 ' + footSize + 'px ' + FONT;
+    }
     ctx.fillText(t.cardFooterPrivacy, 100, 1266);
     ctx.fillStyle = 'rgba(249,207,105,0.82)';
     ctx.font = '700 22px ' + FONT;
@@ -2584,6 +4493,19 @@
   /* =========================================================
      ARCHIVE VIEW
      ========================================================= */
+  /* 보관함에 저장된 풀이를 지금 언어로 다시 만들어 보여 준다 */
+  function localizeStoredResult(it) {
+    var out = JSON.parse(JSON.stringify(it || {}));
+    if (!out || !out.kind) return out;
+    var rebuilt;
+    try {
+      if (out.source === 'manual' && out.manual) rebuilt = buildManualResult(out.hand === 'right' ? 'right' : 'left', out.manual);
+      else rebuilt = buildResult(out.kind, state.lang, out.source);
+    } catch (e) { return out; }
+    rebuilt.id = out.id; rebuilt.date = out.date; rebuilt.savedAt = out.savedAt;
+    return rebuilt;
+  }
+
   function renderArchive() {
     var t = T[state.lang];
     var list = loadArchive();
@@ -2591,12 +4513,13 @@
     if (!list.length) {
       body = '<div class="empty-state"><span class="es-emoji" aria-hidden="true">🗂️</span><strong>' + esc(t.archiveEmpty) + '</strong><p>' + esc(t.archiveEmptySub) + '</p><button class="btn primary" type="button" data-go="palm">✋ ' + esc(t.archiveEmptyBtn) + '</button></div>';
     } else {
-      body = '<div class="archive-list">' + list.map(function (it, idx) {
+      body = '<div class="archive-list">' + list.map(function (src, idx) {
+        var it = localizeStoredResult(src);
         return '<div class="archive-item palm">' +
           '<span class="ar-emoji" aria-hidden="true">✋</span>' +
           '<div class="ar-copy">' +
             '<strong>' + esc(it.title) + '</strong>' +
-            '<div class="ar-meta"><span>' + esc(it.label) + '</span><span>·</span><span>' + it.score + '점</span><span>·</span><span>' + esc(dotDate(it.date)) + '</span><span class="ar-nophoto">' + esc(t.archiveNoPhoto) + '</span></div>' +
+            '<div class="ar-meta"><span>' + esc(it.label) + '</span><span>·</span><span>' + it.score + (t.scoreUnit ? ' ' + t.scoreUnit : '') + '</span><span>·</span><span>' + esc(dotDate(it.date)) + '</span><span class="ar-nophoto">' + esc(t.archiveNoPhoto) + '</span></div>' +
           '</div>' +
           '<div class="ar-actions">' +
             '<button class="ar-open" type="button" data-archive-open="' + idx + '">' + esc(t.archiveOpen) + '</button>' +
@@ -2617,7 +4540,7 @@
         var cur = loadArchive();
         var it = cur[idx];
         if (!it) return;
-        state.result = JSON.parse(JSON.stringify(it));
+        state.result = localizeStoredResult(it);
         state.saved = true;
         go('result');
       });
@@ -2655,7 +4578,7 @@
         '<div class="duo-card" aria-hidden="true"><span class="duo-avatar">✋</span><span class="duo-heart">♥</span><span class="duo-avatar b">🤚</span></div>' +
         '<p class="res-summary" style="border-top:1px solid rgba(249,207,105,0.22)">' + esc(c.summary) + '</p>' +
       '</article>' +
-      '<div class="sec-head"><h2>' + esc(t.resCompatBars || (state.lang === 'ko' ? '세 가지 케미' : 'Three chemistries')) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
+      '<div class="sec-head"><h2>' + esc(t.resCompatBars) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
       '<div class="breakdown">' +
         c.bars.map(function (b) {
           return '<div class="line-card">' +
@@ -2698,7 +4621,7 @@
         '</div>' +
         '<p class="res-summary">' + esc(y.summary) + '</p>' +
       '</article>' +
-      '<div class="sec-head"><h2>' + (state.lang === 'ko' ? '계절별 흐름' : 'Season by season') + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
+      '<div class="sec-head"><h2>' + esc(y.seasonHead) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
       '<div class="flow-list">' +
         y.seasons.map(function (s, i) {
           var emoji = ['🌱', '🌤️', '🍂', '❄️'][i] || '✦';
@@ -2720,7 +4643,7 @@
       '<div class="card-note">' + esc(y.note) + '</div>' +
       '<div class="res-actions">' +
         '<div class="row2">' +
-          '<button class="btn soft" type="button" data-go="palm">✋ ' + esc(state.lang === 'ko' ? '내 손금 보기' : 'My palm reading') + '</button>' +
+          '<button class="btn soft" type="button" data-go="palm">✋ ' + esc(y.btnPalm) + '</button>' +
           '<button class="btn soft" type="button" data-go="daily">✨ ' + esc(t.dailyTitle) + '</button>' +
         '</div>' +
       '</div>' +
@@ -2800,8 +4723,8 @@
     else location.hash = '#' + view;
   }
 
-  function toggleLang() {
-    state.lang = state.lang === 'ko' ? 'en' : 'ko';
+  function applyLang(lang) {
+    state.lang = T[lang] ? lang : 'ko';
     try { localStorage.setItem(LS.lang, state.lang); } catch (e) {}
     if (state.result) {
       var r = state.result;
@@ -2818,27 +4741,55 @@
     applyView();
   }
 
+  function closeLangMenu() {
+    var menu = $('#langMenu'); if (menu) menu.classList.remove('open');
+    var trig = $('#langTrigger'); if (trig) trig.setAttribute('aria-expanded', 'false');
+  }
+
   /* =========================================================
      INIT
      ========================================================= */
   function init() {
     try {
-      state.lang = localStorage.getItem(LS.lang) === 'en' ? 'en' : 'ko';
+      var savedLang = localStorage.getItem(LS.lang);
+      state.lang = LANGS.indexOf(savedLang) !== -1 ? savedLang : 'ko';
       state.large = localStorage.getItem(LS.large) === '1';
     } catch (e) {}
     document.documentElement.classList.toggle('large-text', state.large);
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = T[state.lang].htmlLang;
 
     $('#brandBtn').addEventListener('click', function () { go('home'); });
     var topBig = $('#topBigBtn');
     if (topBig) topBig.addEventListener('click', toggleLargeText);
     syncTopBigBtn();
-    $('#langBtn').addEventListener('click', toggleLang);
+
+    /* 4개 언어 드롭다운 (한국어 · English · 日本語 · 繁體中文) */
+    var langTrigger = $('#langTrigger'), langMenu = $('#langMenu');
+    if (langTrigger && langMenu) {
+      langTrigger.addEventListener('click', function (e) {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        var open = langMenu.classList.toggle('open');
+        langTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      langMenu.addEventListener('click', function (e) {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+      });
+      $$('.lang-option').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+          applyLang(btn.getAttribute('data-lang'));
+        });
+      });
+    }
+    document.addEventListener('click', closeLangMenu);
+
     $('#loginBtn').addEventListener('click', function () { openSheet('login'); });
     $('#sheetClose').addEventListener('click', closeSheet);
     $('#sheetBackdrop').addEventListener('click', function (e) { if (e.target && e.target.id === 'sheetBackdrop') closeSheet(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('#sheetBackdrop').hidden) closeSheet();
+      if (e.key !== 'Escape') return;
+      if (langMenu && langMenu.classList.contains('open')) { closeLangMenu(); return; }
+      if (!$('#sheetBackdrop').hidden) closeSheet();
     });
 
     /* delegated clicks for data-go / data-sheet buttons across dynamic views */
@@ -2888,11 +4839,17 @@
   /* small debug surface for verification */
   window.__bbsongeum = {
     state: state,
+    T: T,
+    DEEP: DEEP,
+    RESULT_CONTENT: RESULT_CONTENT,
+    DAILY: DAILY,
+    applyLang: applyLang,
     go: go,
     loadArchive: loadArchive,
     buildShareCard: buildShareCard,
     buildResult: buildResult,
     buildManualResult: buildManualResult,
+    wrapLines: wrapLines,
     analyzePixels: analyzePixels,
     setEnhanceMode: setEnhanceMode,
     dailyFortuneFor: dailyFortuneFor,
