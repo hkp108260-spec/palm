@@ -275,8 +275,9 @@
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>얼굴 사진 안 받음 · 손금 사진 저장 0</strong><p>손금 사진은 서버에 저장하지 않습니다. 분석이 끝나는 순간 바로 사라져요. 결과 카드와 보관함에도 사진은 담기지 않아요.</p></div></div><h3>1. 손금 사진 처리</h3><ul><li>얼굴 사진 안 받음 — 손금(손바닥) 사진만 받아요.</li><li>선택한 손금 사진은 내 브라우저 안에서만 미리 보여요.</li><li>현재 시안 단계에서는 사진 파일이 서버로 전송·저장되지 않아요.</li><li>분석 직후와 페이지를 나가는 즉시 메모리에서 삭제돼요.</li><li>결과 카드(1080×1350)에는 풀이 결과만 담기고 사진은 들어가지 않아요.</li></ul><h3>2. 보관함</h3><ul><li>보관함에는 풀이 글자만 내 기기(localStorage)에 최대 50건 저장돼요.</li><li>사진은 보관함에 절대 저장되지 않아요.</li></ul><h3>3. 정식 오픈 시</h3><ul><li>실제 손금 사진 분석은 Google Gemini Vision API에 위탁하며, 전송한 손금 사진은 분석 직후 파기해요.</li><li>로그인 시 이메일 등 계정 정보를 Supabase에 안전하게 보관해요.</li></ul><h3>4. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
       sheetInviteTitle: '별 나눠주기',
       sheetInviteBody: '<div class="sheet-hero"><span class="sheet-emoji">🎁</span><h3>친구에게 별을 나눠주세요</h3><p>친구가 내 링크로 들어오면 <strong>둘 다 ⭐ 별 1개</strong>를 받아요. 초대한 쪽은 최대 5개까지 받을 수 있어요.</p></div><button class="btn primary" type="button" disabled>초대 링크 만들기 (정식 오픈 시)</button><p class="sheet-small">로그인이 열리면 바로 쓸 수 있어요.</p>',
+      installHeroTitle: '홈 화면에 별별손금 추가하기', installNowBtn: '📲 지금 바로 추가하기', installNowNote: '버튼 한 번이면 홈 화면에 추가돼요.', toastInstalled: '✅ 홈 화면에 추가되었어요!', installInAppTitle: '지금은 앱 안 미리보기 창이에요', installInAppDesc: '오른쪽 위 ⋮ → Chrome에서 열기 후 홈 화면에 추가하면 돼요.', installOpenChrome: 'Chrome에서 열기',
       sheetInstallTitle: '홈 화면에 추가',
-      sheetInstallBody: '<div class="sheet-hero"><span class="sheet-emoji">📲</span><h3>홈 화면에 별별손금 추가하기</h3></div><div class="install-steps"><h4>안드로이드 (Chrome)</h4><ol><li>오른쪽 위 <strong>⋮</strong> 메뉴를 눌러요.</li><li><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 골라요.</li><li>이름을 확인하고 <strong>추가</strong>를 누르면 끝!</li></ol></div><div class="install-steps"><h4>아이폰 (Safari)</h4><ol><li>아래쪽 <strong>공유</strong> 버튼을 눌러요.</li><li><strong>홈 화면에 추가</strong>를 골라요.</li><li>오른쪽 위 <strong>추가</strong>를 누르면 끝!</li></ol></div><p class="sheet-small">에메랄드빛 황금 손바닥 아이콘이 홈 화면에 생겨요.</p>',
+      sheetInstallBody: '<div class="install-steps"><h4>안드로이드 (Chrome)</h4><ol><li>오른쪽 위 <strong>⋮</strong> 메뉴를 눌러요.</li><li><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 골라요.</li><li>이름을 확인하고 <strong>추가</strong>를 누르면 끝!</li></ol></div><div class="install-steps"><h4>아이폰 (Safari)</h4><ol><li>아래쪽 <strong>공유</strong> 버튼을 눌러요.</li><li><strong>홈 화면에 추가</strong>를 골라요.</li><li>오른쪽 위 <strong>추가</strong>를 누르면 끝!</li></ol></div><p class="sheet-small">에메랄드빛 황금 손바닥 아이콘이 홈 화면에 생겨요.</p>',
       sheetOk: '확인',
       deep: {
         eyebrow: '✨ 더 깊이 보는',
@@ -667,8 +668,9 @@
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>No face photos · 0 palm photos stored</strong><p>Palm photos are never stored on a server. They vanish the moment the reading ends. Neither the result card nor the archive holds a photo.</p></div></div><h3>1. Palm photo handling</h3><ul><li>No face photos — we only accept palm (hand) photos.</li><li>Your selected palm photo is previewed inside your browser only.</li><li>In this draft, the photo file is never sent to or stored on a server.</li><li>It is removed from memory right after the reading and as soon as you leave the page.</li><li>The result card (1080×1350) contains only the reading, never the photo.</li></ul><h3>2. Archive</h3><ul><li>The archive stores reading text only, on your device (localStorage), up to 50 items.</li><li>Photos are never saved in the archive.</li></ul><h3>3. At official launch</h3><ul><li>Real palm photo analysis will be entrusted to the Google Gemini Vision API, and photos sent are discarded right after analysis.</li><li>On sign-in, account details such as email are kept securely in Supabase.</li></ul><h3>4. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft policy for this prototype; final wording will be reviewed before launch.</p>',
       sheetInviteTitle: 'Share a Star',
       sheetInviteBody: '<div class="sheet-hero"><span class="sheet-emoji">🎁</span><h3>Share a star with a friend</h3><p>When a friend joins through your link, <strong>you both get ⭐ 1 Star</strong>. The inviter earns up to 5.</p></div><button class="btn primary" type="button" disabled>Create invite link (at launch)</button><p class="sheet-small">Available as soon as sign-in opens.</p>',
+      installHeroTitle: 'Add Byeolbyeol Palm to your home screen', installNowBtn: '📲 Add it now', installNowNote: 'One tap adds it to your Home Screen.', toastInstalled: '✅ Added to your Home Screen!', installInAppTitle: 'You’re in an in-app preview', installInAppDesc: 'Tap ⋮ → Open in Chrome, then add it to your Home Screen.', installOpenChrome: 'Open in Chrome',
       sheetInstallTitle: 'Add to Home Screen',
-      sheetInstallBody: '<div class="sheet-hero"><span class="sheet-emoji">📲</span><h3>Add Byeolbyeol Palm to your home screen</h3></div><div class="install-steps"><h4>Android (Chrome)</h4><ol><li>Tap the <strong>⋮</strong> menu at the top right.</li><li>Choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li><li>Confirm the name and tap <strong>Add</strong>.</li></ol></div><div class="install-steps"><h4>iPhone (Safari)</h4><ol><li>Tap the <strong>Share</strong> button at the bottom.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> at the top right.</li></ol></div><p class="sheet-small">An emerald-and-gold palm icon will appear on your home screen.</p>',
+      sheetInstallBody: '<div class="install-steps"><h4>Android (Chrome)</h4><ol><li>Tap the <strong>⋮</strong> menu at the top right.</li><li>Choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li><li>Confirm the name and tap <strong>Add</strong>.</li></ol></div><div class="install-steps"><h4>iPhone (Safari)</h4><ol><li>Tap the <strong>Share</strong> button at the bottom.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> at the top right.</li></ol></div><p class="sheet-small">An emerald-and-gold palm icon will appear on your home screen.</p>',
       sheetOk: 'OK',
       deep: {
         eyebrow: '✨ Go Deeper',
@@ -1085,8 +1087,9 @@
       "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>顔写真は不要 · 手相写真の保存は0</strong><p>手相写真はサーバーに保存しません。分析が終わる瞬間にすぐ消えます。結果カードや保存ボックスにも写真は入りません。</p></div></div><h3>1. 手相写真の扱い</h3><ul><li>顔写真は不要 — 手相（手のひら）写真だけを受け付けます。</li><li>選んだ手相写真はご自身のブラウザの中だけでプレビューされます。</li><li>現在の試作段階では、写真ファイルがサーバーに送信・保存されることはありません。</li><li>分析直後、ページを離れた瞬間にメモリから削除されます。</li><li>結果カード（1080×1350）に入るのは鑑定結果だけで、写真は入りません。</li></ul><h3>2. 保存ボックス</h3><ul><li>保存ボックスには鑑定の文字だけを端末（localStorage）に最大50件保存します。</li><li>写真が保存ボックスに保存されることは決してありません。</li></ul><h3>3. 正式オープン時</h3><ul><li>実際の手相写真の分析はGoogle Gemini Vision APIに委託し、送信した手相写真は分析直後に破棄します。</li><li>ログイン時はメールなどのアカウント情報をSupabaseに安全に保管します。</li></ul><h3>4. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
       "sheetInviteTitle": "星をシェア",
       "sheetInviteBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">🎁</span><h3>友だちに星をシェアしましょう</h3><p>友だちが私のリンクから入ると<strong>二人とも ⭐ 星1個</strong>をもらえます。招待した側は最大5個まで受け取れます。</p></div><button class=\"btn primary\" type=\"button\" disabled>招待リンクを作る（正式オープン時）</button><p class=\"sheet-small\">ログインがひらいたらすぐ使えます。</p>",
+      "installHeroTitle": "星々手相をホーム画面に追加", "installNowBtn": "📲 今すぐ追加する", "installNowNote": "1回タップするだけでホーム画面に追加されます。", "toastInstalled": "✅ ホーム画面に追加しました！", "installInAppTitle": "アプリ内のプレビューで開いています", "installInAppDesc": "右上の ⋮ →「Chrome で開く」を選んでから、ホーム画面に追加してください。", "installOpenChrome": "Chrome で開く",
       "sheetInstallTitle": "ホーム画面に追加",
-      "sheetInstallBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">📲</span><h3>星々手相をホーム画面に追加</h3></div><div class=\"install-steps\"><h4>Android（Chrome）</h4><ol><li>右上の <strong>⋮</strong> メニューを押します。</li><li><strong>ホーム画面に追加</strong> または <strong>アプリをインストール</strong> を選びます。</li><li>名前を確認して <strong>追加</strong> を押せば完了！</li></ol></div><div class=\"install-steps\"><h4>iPhone（Safari）</h4><ol><li>下の <strong>共有</strong> ボタンを押します。</li><li><strong>ホーム画面に追加</strong> を選びます。</li><li>右上の <strong>追加</strong> を押せば完了！</li></ol></div><p class=\"sheet-small\">エメラルド色に輝く金色の手のひらアイコンがホーム画面に現れます。</p>",
+      "sheetInstallBody": "<div class=\"install-steps\"><h4>Android（Chrome）</h4><ol><li>右上の <strong>⋮</strong> メニューを押します。</li><li><strong>ホーム画面に追加</strong> または <strong>アプリをインストール</strong> を選びます。</li><li>名前を確認して <strong>追加</strong> を押せば完了！</li></ol></div><div class=\"install-steps\"><h4>iPhone（Safari）</h4><ol><li>下の <strong>共有</strong> ボタンを押します。</li><li><strong>ホーム画面に追加</strong> を選びます。</li><li>右上の <strong>追加</strong> を押せば完了！</li></ol></div><p class=\"sheet-small\">エメラルド色に輝く金色の手のひらアイコンがホーム画面に現れます。</p>",
       "sheetOk": "OK",
       "deep": {
         "eyebrow": "✨ もっと深く見る",
@@ -1654,8 +1657,9 @@
       "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>不收人臉照片 · 手相照片儲存 0</strong><p>手相照片不會存到伺服器。分析結束的瞬間就立即消失。結果卡片與收藏庫也不會放入照片。</p></div></div><h3>1. 手相照片處理</h3><ul><li>不收人臉照片——只接受手相（手心）照片。</li><li>所選的手相照片只會在自己的瀏覽器內預覽。</li><li>目前試作階段不會把照片檔傳送或儲存到伺服器。</li><li>分析後與離開頁面的瞬間，就會從記憶體中刪除。</li><li>結果卡片（1080×1350）只包含解讀結果，不會放入照片。</li></ul><h3>2. 收藏庫</h3><ul><li>收藏庫只把解讀文字存在自己的裝置（localStorage），最多 50 則。</li><li>照片絕對不會儲存在收藏庫。</li></ul><h3>3. 正式上線時</h3><ul><li>實際的手相照片分析會委託 Google Gemini Vision API，傳送的手相照片會在分析後立即銷毀。</li><li>登入時，電子郵件等帳號資訊會安全地保存在 Supabase。</li></ul><h3>4. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作範例，正式上線前將經專家審閱後確定。</p>",
       "sheetInviteTitle": "分享星星",
       "sheetInviteBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">🎁</span><h3>把星星分享給朋友吧</h3><p>朋友透過我的連結進入時，<strong>雙方各得 ⭐ 星星 1 顆</strong>。邀請的一方最多可獲得 5 顆。</p></div><button class=\"btn primary\" type=\"button\" disabled>製作邀請連結（正式上線時）</button><p class=\"sheet-small\">登入開放後就能馬上使用。</p>",
+      "installHeroTitle": "把星辰手相加到主畫面", "installNowBtn": "📲 立即加入", "installNowNote": "按一下就能加到主畫面。", "toastInstalled": "✅ 已加入主畫面！", "installInAppTitle": "目前在 App 內的預覽視窗開啟", "installInAppDesc": "點右上角 ⋮ →「在 Chrome 中開啟」，再加入到主畫面即可。", "installOpenChrome": "在 Chrome 中開啟",
       "sheetInstallTitle": "加到主畫面",
-      "sheetInstallBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">📲</span><h3>把星辰手相加到主畫面</h3></div><div class=\"install-steps\"><h4>Android（Chrome）</h4><ol><li>點右上角的 <strong>⋮</strong> 選單。</li><li>選擇 <strong>加到主畫面</strong> 或 <strong>安裝應用程式</strong>。</li><li>確認名稱後按 <strong>新增</strong> 就完成了！</li></ol></div><div class=\"install-steps\"><h4>iPhone（Safari）</h4><ol><li>點下方的 <strong>分享</strong> 按鈕。</li><li>選擇 <strong>加到主畫面</strong>。</li><li>按右上角的 <strong>新增</strong> 就完成了！</li></ol></div><p class=\"sheet-small\">翡翠色調的金色手掌圖示會出現在主畫面上。</p>",
+      "sheetInstallBody": "<div class=\"install-steps\"><h4>Android（Chrome）</h4><ol><li>點右上角的 <strong>⋮</strong> 選單。</li><li>選擇 <strong>加到主畫面</strong> 或 <strong>安裝應用程式</strong>。</li><li>確認名稱後按 <strong>新增</strong> 就完成了！</li></ol></div><div class=\"install-steps\"><h4>iPhone（Safari）</h4><ol><li>點下方的 <strong>分享</strong> 按鈕。</li><li>選擇 <strong>加到主畫面</strong>。</li><li>按右上角的 <strong>新增</strong> 就完成了！</li></ol></div><p class=\"sheet-small\">翡翠色調的金色手掌圖示會出現在主畫面上。</p>",
       "sheetOk": "確認",
       "deep": {
         "eyebrow": "✨ 看得更深",
@@ -3359,8 +3363,9 @@
           '<span class="s-arrow" aria-hidden="true">→</span>' +
         '</button>' +
       '</div>' +
+      dailyNotifyHtml(t.daily, loadDailyNotify()) +
       '<button class="home-add-btn" type="button" data-sheet="install">' + esc(t.installBtn) + '</button>';
-
+    bindDailyNotify(t.daily);
   }
 
   function syncTopBigBtn() {
@@ -4021,7 +4026,6 @@
     var d = t.daily;
     var f = dailyFortuneFor(todayISO());
     var dateLabel = formatDailyDate(f.date);
-    var ntf = loadDailyNotify();
     $('#view-daily').innerHTML =
       '<button class="back-link" type="button" data-go="home">← ' + esc(t.backHome) + '</button>' +
       '<div class="view-head">' +
@@ -4046,9 +4050,7 @@
           '<a class="btn primary" href="#palm" id="dailyPalmBtn">' + esc(d.ctaBtn) + '</a>' +
         '</div>' +
       '</article>' +
-      dailyNotifyHtml(d, ntf) +
       '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
-    bindDailyNotify(d);
   }
 
   /* 매일 아침 손금 운세 알림 — localStorage(bbsongeum_daily_notify)에만 저장, 외부 요청 없음 */
@@ -5001,6 +5003,66 @@
     toastTimer = window.setTimeout(function () { el.hidden = true; }, 2400);
   }
 
+  /* ---------------- PWA 홈 화면에 추가 (beforeinstallprompt · Android Chrome intent) ---------------- */
+  var deferredInstallPrompt = null;
+  var installSheetOpen = false;
+  var CHROME_INTENT = 'intent://songeum.bbsaju.com/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fsongeum.bbsaju.com%2F;end';
+
+  function isStandaloneMode() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function isAndroidMobile() { return /Android/i.test(navigator.userAgent || ''); }
+  function isInAppBrowser() { return /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|Twitter|WebView|; wv\)/i.test(navigator.userAgent || ''); }
+
+  function installSheetHtml() {
+    var t = T[state.lang];
+    var hero = '<div class="sheet-hero"><span class="sheet-emoji">📲</span><h3>' + esc(t.installHeroTitle) + '</h3></div>';
+    var extra = '';
+    if (deferredInstallPrompt) {
+      extra = '<button class="install-now-btn" id="installNowBtn" type="button">' + esc(t.installNowBtn) + '</button>' +
+              '<p class="install-now-note">' + esc(t.installNowNote) + '</p>';
+    } else if (isAndroidMobile() && (isInAppBrowser() || isStandaloneMode())) {
+      extra = '<div class="install-steps install-inapp" id="installInAppBox"><h4>' + esc(t.installInAppTitle) + '</h4><p>' + esc(t.installInAppDesc) + '</p>' +
+              '<a class="install-now-btn" id="installOpenChrome" href="' + CHROME_INTENT + '">' + esc(t.installOpenChrome) + '</a></div>';
+    }
+    return hero + extra + t.sheetInstallBody;
+  }
+  function openInstallSheet() {
+    var t = T[state.lang];
+    openSheetContent(t.sheetInstallTitle, installSheetHtml());
+    installSheetOpen = true;
+    var btn = document.getElementById('installNowBtn');
+    if (btn) btn.addEventListener('click', promiseInstall);
+  }
+  function promiseInstall() {
+    var p = deferredInstallPrompt;
+    if (!p || typeof p.prompt !== 'function') return;
+    deferredInstallPrompt = null;
+    try {
+      p.prompt();
+      if (p.userChoice && typeof p.userChoice.then === 'function') {
+        p.userChoice.then(function (c) {
+          if (c && c.outcome === 'accepted') { try { toast(T[state.lang].toastInstalled); } catch (e) {} }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    closeSheet();
+  }
+  try {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      try { e.preventDefault(); } catch (err) {}
+      deferredInstallPrompt = e;
+      if (installSheetOpen) openInstallSheet();
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstallPrompt = null;
+      try { toast(T[state.lang].toastInstalled); } catch (e) {}
+      if (installSheetOpen) closeSheet();
+    });
+  } catch (e) {}
+
   function openSheetContent(title, bodyHtml) {
     var t = T[state.lang];
     $('#sheetTitle').textContent = title;
@@ -5012,6 +5074,7 @@
     if (sheet) sheet.scrollTop = 0;
   }
   function closeSheet() {
+    installSheetOpen = false;
     $('#sheetBackdrop').hidden = true;
     document.body.style.overflow = '';
   }
@@ -5022,7 +5085,7 @@
     else if (type === 'terms') openSheetContent(t.sheetTermsTitle, t.sheetTermsBody);
     else if (type === 'privacy') openSheetContent(t.sheetPrivacyTitle, t.sheetPrivacyBody);
     else if (type === 'invite') openSheetContent(t.sheetInviteTitle, t.sheetInviteBody);
-    else if (type === 'install') openSheetContent(t.sheetInstallTitle, t.sheetInstallBody);
+    else if (type === 'install') openInstallSheet();
   }
 
   /* =========================================================
@@ -5193,6 +5256,8 @@
     setEnhanceMode: setEnhanceMode,
     dailyFortuneFor: dailyFortuneFor,
     openDeepSheet: openDeepSheet,
-    openPaySheet: openPaySheet
+    openPaySheet: openPaySheet,
+    installSheetHtml: installSheetHtml,
+    installState: function () { return { ready: !!deferredInstallPrompt, standalone: isStandaloneMode(), inApp: isInAppBrowser() }; }
   };
 })();
