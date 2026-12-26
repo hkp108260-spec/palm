@@ -25,7 +25,7 @@ python3 -m http.server 8765
 | `app.js` (v4) | 4선 심층 분석 6섹션(핵심 훅 2줄 · 시기별 흐름 3 · 강점 TOP 3 · 함정 패턴 2 · 실전 체크리스트 3 · 다음 선 연결 카드) + `styles.css` v4 (`.ds-hook`·`.ds-sec`·`.ds-next`·잠금 320px 미리보기) |
 | `app.js` | 해시 라우터(`#home #palm #daily #result #archive #compat #2027`), **4개 국어(KO·EN·JA·ZH)**, 데모 콘텐츠, localStorage 보관함, 1080×1350 캔버스 결과 카드, **사진 품질 체크·선명도 보정·손금 유형 직접 고르기(v2)**, **오늘의 손금 운세·결제 예정 시트·4선 심층 분석 업셀(v3)** |
 | `manifest.webmanifest` | PWA 매니페스트 (theme `#0B3B36`, standalone, 아이콘 4종) — 이름 `별별손금 — 정밀 손금 풀이` |
-| `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v12`, https에서만 등록) |
+| `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v13`, https에서만 등록) |
 | `icons/icon-192-v2.png` · `icon-512-v2.png` | 앱 아이콘 v2 (딥 에메랄드 → 틸 그라디언트 + 황금 열린 손바닥 + 별 스파클) |
 | `icons/apple-touch-icon-v2.png` · `favicon.png` | 180×180 터치 아이콘, 192×192 파비콘 |
 | `icons/icon-maskable-192-v2.png` · `icon-maskable-512-v2.png` | 마스커블용(안전 영역 확보된 풀블리드) |
@@ -101,6 +101,9 @@ python3 -m http.server 8765
 
 ## 검증 (Playwright · 390×844 모바일)
 
+- **v13 (AI 기본법 대비 `AI 기반` 고지 — 푸터·결과 화면 면책 문구·이용약관 1항, 4개 국어 · `sw` 캐시 v13) — 전 항목 통과**:
+  - KO `본 손금 풀이는 AI 기반 전통 해석 참고용 콘텐츠이며, 의학적·과학적 진단이 아닙니다.` / EN `This palm reading is AI-generated reference content based on traditional interpretation, not medical or scientific advice.` / JA `本手相鑑定はAIを活用した伝統解釈ベースの参考コンテンツであり、医学的・科学的な診断ではありません。` / ZH `本手相解讀為基於 AI 的傳統詮釋參考內容，並非醫學或科學診斷。`
+  - 이용약관 1항 `AI` 고지 4개 국어 · 푸터·결과 화면 면책 문구 일치 · EN/JA/ZH 한글 잔여 0
 - **v12 (이용약관 `3. 손금 사진 이용` 문구 정리 4개 국어 · `sw` 캐시 v12) — 전 항목 통과**:
   - KO `본인의 손금(손바닥) 사진만 올려 주세요. 얼굴 사진 안 받음. 손금 사진은 분석 후 바로 삭제합니다.` / EN `Please upload only your own palm photo. No face photos accepted. Palm photos are deleted immediately after analysis.` / JA `ご本人の手相（手のひら）写真のみアップロードしてください。顔写真は不要です。手相写真は分析後すぐに削除します。` / ZH `請僅上傳您本人的手相（手掌）照片。不收人臉照片。手相照片於分析後立即刪除。`
   - 기존 타인 사진 업로드 책임 문구·`손금 사진만 받아요` 등 중복 문구 제거, EN/JA/ZH 한글 잔여 0
