@@ -241,11 +241,12 @@
       deep: {
         eyebrow: '✨ 더 깊이 보는',
         title: '4선 심층 분석',
-        sub: '선 하나하나를 더 깊이 — 패턴과 오늘부터 해볼 루틴까지',
+        sub: '선 하나하나를 더 깊이 — 핵심 요약·시기별 흐름·강점·함정·실전 체크리스트까지',
         moreLabel: '더 깊이 읽기',
         tipsLabel: '오늘부터 해볼 루틴',
         locked: function (n) { return '⭐ 별 ' + n + '개로 전체 심층 풀이가 열려요'; },
         sampleBtn: '체험 열어보기 (시안 미리보기)',
+        sampleBtnAll: '4선 전체 체험 열어보기 (시안 미리보기)',
         sampleBtnOpened: '체험 중 · 시안 미리보기',
         sheetFoot: '정식 오픈 시 결제 후 전체가 열려요 · 지금은 시안 미리보기예요.',
         bundleName: '4선 전체 심층 묶음',
@@ -254,7 +255,18 @@
         bundleSale: '한 번에 1,900원!',
         bundlePrice: '⭐ 별 2개 · 1,900원',
         bundleSave: '52% 절약 · 4선 전체 한 번에',
-        bundleSheetNote: '4선 심층 분석을 따로 보면 별 4개(3,960원), 한 번에 담으면 별 2개(1,900원)예요.'
+        bundleSheetNote: '4선 심층 분석을 따로 보면 별 4개(3,960원), 한 번에 담으면 별 2개(1,900원)예요.',
+        hookLabel: '이 손금, 이런 사람에게 딱 나와요',
+        previewLabel: '손금에서 읽은 것',
+        flowLabel: '시기별 흐름',
+        strengthsLabel: '내 손금만의 강점 TOP 3',
+        trapsLabel: '주의해야 할 함정 패턴 2가지',
+        trapsSub: '딱 이때 흔들리기 쉬워요!',
+        checklistLabel: '바로 써먹는 실전 체크리스트 3가지',
+        checklistSub: '오늘부터 해볼 루틴 · 하나씩 체크해 보세요',
+        nextLabel: '다음 선 궁금하지 않으세요?',
+        nextBtn: function (name) { return name + ' 보기'; },
+        nextBundleLabel: '4선 전체 묶음 보기'
       },
       daily: {
         eyebrow: '✨ 오늘의 손금 운세',
@@ -580,11 +592,12 @@
       deep: {
         eyebrow: '✨ Go Deeper',
         title: 'Four-Line Deep Analysis',
-        sub: 'One line at a time — patterns and routines you can start today',
+        sub: 'One line at a time — hook, timing, strengths, traps and a hands-on checklist',
         moreLabel: 'Deeper read',
         tipsLabel: 'Routine to start today',
         locked: function (n) { return 'Open the full deep dive with ⭐ ' + n + (n > 1 ? ' Stars' : ' Star'); },
         sampleBtn: 'Try it now (draft preview)',
+        sampleBtnAll: 'Open all four previews (draft)',
         sampleBtnOpened: 'Preview open · draft',
         sheetFoot: 'At launch the full deep dive opens after payment · this is a pre-launch draft preview.',
         bundleName: 'All Four Deep Dives',
@@ -593,7 +606,18 @@
         bundleSale: '1,900 KRW for all four!',
         bundlePrice: '⭐ 2 Stars · ₩1,900',
         bundleSave: 'Save 52% · all four at once',
-        bundleSheetNote: 'Four deep dives bought separately cost 4 Stars (3,960 KRW); in one bundle they are 2 Stars (1,900 KRW).'
+        bundleSheetNote: 'Four deep dives bought separately cost 4 Stars (3,960 KRW); in one bundle they are 2 Stars (1,900 KRW).',
+        hookLabel: 'This palm is made for someone like you',
+        previewLabel: 'What your palm shows',
+        flowLabel: 'Flow by timing',
+        strengthsLabel: 'Your palm’s top 3 strengths',
+        trapsLabel: '2 trap patterns to watch',
+        trapsSub: 'This is when you shake most easily!',
+        checklistLabel: '3 hands-on checklist items',
+        checklistSub: 'A routine to start today · tick them off one by one',
+        nextLabel: 'Curious about the next line?',
+        nextBtn: function (name) { return 'Open ' + name; },
+        nextBundleLabel: 'See all four deep dives in one bundle'
       },
       daily: {
         eyebrow: '✨ Today’s Palm Fortune',
@@ -780,7 +804,7 @@
   }
 
   /* =========================================================
-     FOUR-LINE DEEP ANALYSIS (sample content · v3)
+     FOUR-LINE DEEP ANALYSIS (sample content · v4 · 6 rich sections)
      ========================================================= */
   var DEEP = {
     ko: {
@@ -789,64 +813,136 @@
         price: '⭐ 별 1개 · 990원', stars: 1, won: 990,
         cardNotice: '건강·의료 진단 아님',
         notice: '이 풀이는 전통 손금 해석에 기반한 참고 콘텐츠이며, 의학적 진단·치료·처방이 아니에요. 몸이 불편하면 꼭 의료진과 상담하세요.',
+        hook: [
+          '이런 분께 딱 맞아요 — 일정이 몰려도 하루만 푹 자면 다시 일어서는 사람, ‘쉬는 것’도 계획에 넣어야 마음이 놓이는 사람.',
+          '한 줄 요약: 당신의 생명선은 ‘잘 버티는 힘’보다 ‘잘 회복하는 힘’이 무기예요. 쉬는 법을 익히는 순간 에너지가 두 배로 돌아와요.'
+        ],
         preview: [
           '생명선의 시작이 엄지와 검지 사이에서 깊고 힘있게 뻗어 있어요. 타고난 체력의 바닥이 단단한 편이라, 바쁜 일정이 몰려도 회복의 속도가 빠른 사람이에요.',
           '다만 선 가운데에 잔가지가 살짝 갈라지는 자리가 보여요. 무리한 뒤 충분히 쉬지 않고 다시 달리면, 피로가 다음 주까지 따라오는 패턴이 있어요.'
         ],
-        more: [
-          '회복 패턴: 저녁 10시 전후로 자리에 들면 다음 날 오전 컨디션이 눈에 띄게 좋아져요. 주말에 몰아서 쉬기보다, 평일 하루에 30분씩 비워 두는 편이 훨씬 잘 맞아요.',
-          '에너지 관리 루틴: 아침 물 한 잔 → 창가에서 기지개 3분 → 점심 뒤 10분 산책. 세 가지를 모두 지키지 않아도, 두 가지만 이어 가면 한 달 뒤 체감이 달라져요.',
-          '컨디션이 흔들리는 시기: 계절이 바뀌는 첫 2주와 큰 일정이 끝난 직후예요. 이때는 새로운 약속을 하나 덜 잡는 것이 가장 좋은 보약이에요.'
+        flow: [
+          { when: '2027 정미년 상반기', text: '봄에 시작한 일을 여름까지 끌고 가지 말고, 7월 전에 한 번 ‘충전 주간’을 잡아 두세요. 이 시기는 새 일을 벌이기보다 몸의 리듬을 먼저 잡아 주는 편이 잘 맞아요.' },
+          { when: '2027 정미년 하반기', text: '9~10월에 체력의 기운이 다시 올라와요. 미뤄 둔 검진이나 운동 시작은 초가을이 딱 좋아요. 11월 일정이 몰리기 전에 하루를 비워 두면 겨울까지 컨디션이 이어져요.' },
+          { when: '앞으로 3년 포인트', text: '2028년은 ‘생활 리듬을 다시 세우는 해’, 2029년은 ‘체력이 좋아진 만큼 새 일을 더하는 해’예요. 2027년에 잡은 수면 시간을 3년 내내 지키는 것 하나가 가장 큰 차이를 만들어요.' }
         ],
-        tips: ['아침 물 한 잔 + 기지개 3분', '점심 뒤 10분 산책', '큰 일정 다음 날은 하루 한 칸 비우기']
+        strengths: [
+          { t: '회복 속도가 빠르세요', d: '지쳐도 하루나 이틀이면 다시 올라와요. 남들보다 쉬는 효율이 좋은 타입이에요.' },
+          { t: '바닥 체력이 단단해요', d: '큰 일정이 몰려도 무너지지 않고 끝까지 해내는 끈기가 있어요.' },
+          { t: '몸의 신호를 일찍 알아채요', d: '피곤이 쌓이기 전에 몸이 먼저 알려 주는데, 그 신호를 알아채는 감이 좋은 편이에요.' }
+        ],
+        traps: [
+          { when: '큰 일정이 끝난 바로 다음 날', t: '몰아서 쉬기', d: '주말에 하루 종일 누워 있다가 월요일이 더 무겁게 느껴지는 패턴이에요. 쉬는 날도 기상 시간만은 지켜 주면 회복이 두 배로 빨라져요.' },
+          { when: '분위기가 좋아 여러 약속이 겹칠 때', t: '‘괜찮아’ 하고 일정을 더 잡기', d: '오늘 하루는 버텨도 그 주 내내 피로가 따라와요. 새 약속은 ‘다음 주에 답할게’라고 하루만 미뤄 보세요.' }
+        ],
+        checklist: [
+          { t: '아침 물 한 잔 + 창가 기지개 3분', d: '눈 뜨자마자 물 한 잔을 마시고, 창가에서 두 팔을 위로 쭉 뻗어요. 3분이면 충분해요.' },
+          { t: '점심 뒤 10분 산책', d: '식사 후 바로 앉지 말고 가까운 곳이라도 10분 걸어요. 오후 졸림이 눈에 띄게 줄어요.' },
+          { t: '큰 일정 다음 날은 한 칸 비우기', d: '일정이 빡빡했던 다음 날에는 약속 하나를 비워 두세요. 그 한 칸이 그 주 전체를 지켜 줘요.' }
+        ],
+        next: { key: 'head', line: '체력의 바닥이 단단한 만큼, 이제 그 힘을 어디에 쓸지가 궁금해져요.' }
       },
       money: {
         key: 'money', emoji: '💰', name: '재물선 심층', desc: '돈 모이는 패턴·지출 함정·수입 키우는 타이밍',
         price: '⭐ 별 1개 · 990원', stars: 1, won: 990,
-        cardNotice: '',
-        notice: '',
+        cardNotice: '투자 권유·수익 보장 아님',
+        notice: '이 풀이는 전통 손금 해석에 기반한 참고 콘텐츠이며, 투자 권유나 수익을 보장하는 조언이 아니에요.',
+        hook: [
+          '이런 분께 딱 맞아요 — 통장 잔고가 눈에 보여야 안심되는 사람, 가끔 ‘이 정도면 써도 되지’ 하고 과한 결제를 하는 사람.',
+          '한 줄 요약: 당신의 재물선은 ‘큰 한 방’보다 ‘작은 습관’이 돈을 키우는 구조예요. 먼저 떼어 두는 순간부터 숫자가 달라져요.'
+        ],
         preview: [
           '재물선이 손바닥 가운데 위쪽으로 가지런히 올라와 있어요. 큰돈을 한 번에 노리기보다, 버는 만큼 차곡차곡 모을 때 힘이 붙는 구조예요.',
           '선 옆에 가는 금이 나란히 가는 자리가 보여요. 다 쓰고 남는 돈을 모으는 방식보다, 들어오는 순간 먼저 떼어 두는 방식이 잘 맞아요.'
         ],
-        more: [
-          '돈 모이는 패턴: 통장을 하나 더 만들어 월급이나 수입이 들어오는 날 바로 10~20%를 옮겨 두세요. 눈에 보이지 않는 돈이 가장 잘 모여요.',
-          '지출 함정: 기분이 가라앉거나 지쳐 있을 때 작은 결제가 여러 번 나가는 패턴이 있어요. 3만 원 이상 결제는 장바구니에 하룻밤 묵혀 보세요.',
-          '수입을 키우는 타이밍: 2027년 봄과 가을이 새 일·새 거래를 시작하기 좋은 흐름이에요. 작은 부업이나 제안서 하나를 그 전에 준비해 두면 좋아요.'
+        flow: [
+          { when: '2027 정미년 상반기', text: '수입이 들어오는 경로를 한 번 점검하기 좋은 때예요. 3~4월에 고정 지출을 정리하고, 수입일 자동이체 비율을 10%에서 15%로 한 칸 올려 보세요.' },
+          { when: '2027 정미년 하반기', text: '9~10월에 새 거래처나 부업 제안이 들어오기 쉬운 흐름이에요. 여름 전에 제안서 한 장을 준비해 두면 가을에 바로 쓸 수 있어요.' },
+          { when: '앞으로 3년 포인트', text: '2028년은 ‘모은 돈을 지키는 법을 배우는 해’, 2029년은 ‘작은 수입이 두 갈래로 늘어나는 해’예요. 비상금 3개월 치를 2027년 안에 마련해 두면 뒤가 든든해요.' }
         ],
-        tips: ['수입일 바로 10~20% 떼어 두기', '3만 원 이상 결제는 하룻밤 묵히기', '2027 봄·가을 새 제안 준비']
+        strengths: [
+          { t: '새는 돈을 잡는 감각', d: '지출 내역을 한번 들여다보면 ‘이건 빠져도 되겠다’ 싶은 곳을 정확히 찾아내요.' },
+          { t: '꾸준함이 복리로 쌓여요', d: '큰돈을 한 번에 노리지 않고 차곡차곡 쌓는 쪽이 체질이라, 시간이 지날수록 차이가 벌어져요.' },
+          { t: '쓸 곳과 아낄 곳을 구분해요', d: '아끼기만 하는 게 아니라 진짜 필요한 곳에는 과감하게 써요. 사람이 좋아지는 지출은 남기고, 습관처럼 나가는 지출만 덜어내요.' }
+        ],
+        traps: [
+          { when: '기분이 가라앉거나 지쳐 있을 때', t: '작은 결제가 여러 번 나가요', d: '한 번에 큰돈을 쓰지는 않는데, 기분 전환용 소액 결제가 쌓여서 월말에 놀라는 패턴이에요. 결제 전에 ‘이건 위로인가, 필요인가’ 한 번만 물어보세요.' },
+          { when: '수입이 들어온 직후', t: '‘이 정도는 써도 되지’ 하고 지갑이 열려요', d: '들어온 날 바로 물건을 사면 그달 저축은 거의 늘 실패해요. 수입일에는 먼저 떼어 두고, 쇼핑은 사흘 뒤에 보세요.' }
+        ],
+        checklist: [
+          { t: '수입일 바로 10~20% 떼어 두기', d: '월급이나 수입이 들어오는 날, 다른 통장으로 자동이체 10~20%를 옮겨요. 눈에 안 보이면 잘 모여요.' },
+          { t: '3만 원 이상 결제는 하룻밤 묵히기', d: '장바구니에 담고 하루만 기다려 보세요. 다음 날에도 갖고 싶으면 그때 사도 늦지 않아요.' },
+          { t: '2027 봄·가을 새 제안 준비', d: '작은 부업이나 제안서 한 장을 봄 전에 써 두세요. 가을의 기회는 준비된 사람에게 먼저 와요.' }
+        ],
+        next: { key: 'life', line: '돈이 잘 들어와도 체력이 받쳐 줘야 끝까지 지켜요.' }
       },
       head: {
         key: 'head', emoji: '🧭', name: '두뇌선 심층', desc: '일·진로 강점·의사결정 스타일·집중 환경',
         price: '⭐ 별 1개 · 990원', stars: 1, won: 990,
         cardNotice: '',
         notice: '',
+        hook: [
+          '이런 분께 딱 맞아요 — 한번 정하면 끝까지 해내는 사람, 그런데 밤이 되면 생각이 꼬리를 물어 잠이 늦어지는 사람.',
+          '한 줄 요약: 당신의 두뇌선은 ‘계획을 현실로 바꾸는 힘’이 무기예요. 생각이 많을수록 세 줄로 적는 습관 하나가 답을 앞당겨요.'
+        ],
         preview: [
           '두뇌선이 손바닥 가운데를 곧게 지나가다, 끝에서 살짝 위로 올라가요. 논리와 가능성을 함께 보는 타입이라, 맡은 일을 끝까지 밀고 나가는 힘이 좋아요.',
           '중간에 작은 갈라짐이 하나 있어요. 한 가지 일을 오래 붙들기보다, 두 가지 일을 번갈아 할 때 오히려 집중이 살아나는 사람이에요.'
         ],
-        more: [
-          '일·진로 강점: 계획을 세우고 현실적인 순서로 쪼개는 능력이 뛰어나요. 새 일을 맡으면 첫 주에 전체 그림을 한 장으로 그려 보세요.',
-          '의사결정 스타일: 고민이 길어지면 답이 흐려지는 편이에요. 세 가지만 적어 비교하면 결정이 빠르고 정확해져요.',
-          '집중 환경: 책상 위 눈에 보이는 곳은 깨끗하게, 손이 자주 가는 메모와 물은 한쪽에만 두세요. 알림은 한 시간만 꺼 두어도 몰입이 달라져요.'
+        flow: [
+          { when: '2027 정미년 상반기', text: '새 일을 배우거나 자격을 따기 좋은 때예요. 봄에는 배움에 투자하고, 6월 전에 ‘올해 한 장의 그림’을 적어 보세요.' },
+          { when: '2027 정미년 하반기', text: '초가을(9~10월)에 맡은 일이 결실로 보이는 흐름이에요. 그전에 방향을 하나로 좁혀 두면 가을에 성과가 확실히 보여요.' },
+          { when: '앞으로 3년 포인트', text: '2028년은 ‘해낸 일을 정리해 이름을 붙이는 해’, 2029년은 ‘새 분야로 한 칸 넓히는 해’예요. 2027년에 만든 결과물 한두 개가 3년 뒤의 간판이 돼요.' }
         ],
-        tips: ['새 일은 첫 주에 전체 그림 한 장 그리기', '고민은 세 가지로 적어 비교', '집중 시간엔 알림 한 시간 끄기']
+        strengths: [
+          { t: '계획을 쪼개는 능력', d: '큰일을 ‘오늘 할 수 있는 것’으로 나눠 순서대로 해내는 데 남들보다 강해요.' },
+          { t: '결정이 빠르고 정확해요', d: '논리와 현실을 함께 보기 때문에, 한번 정하면 뒤를 돌아보지 않고 밀고 나가요.' },
+          { t: '두 가지 일을 번갈아도 집중이 살아나요', d: '한 가지에만 매달리면 지칠 때, 다른 일로 잠깐 옮기면 오히려 생각이 정리돼요.' }
+        ],
+        traps: [
+          { when: '밤늦게 혼자 생각이 길어질 때', t: '생각이 꼬리에 꼬리를 물어요', d: '낮에 미뤄 둔 고민이 밤에 커져서 잠을 늦추는 패턴이에요. 생각이 시작되면 종이에 세 가지만 적고 접어 두세요.' },
+          { when: '새 일을 동시에 두 가지 이상 맡았을 때', t: '‘이것도 해야지’ 하고 다 벌려요', d: '벌려 놓은 일이 세 개를 넘으면 어느 것도 끝나지 않아요. 새로 시작하기 전에 진행 중인 일 하나를 먼저 닫아 보세요.' }
+        ],
+        checklist: [
+          { t: '새 일은 첫 주에 전체 그림 한 장 그리기', d: '맡은 일의 순서를 종이 한 장에 정리해 보세요. 첫 주에 그리면 이후가 훨씬 수월해요.' },
+          { t: '고민은 세 가지로 적어 비교', d: '머릿속 고민을 세 줄로 적어 놓고 장단점을 비교하면, 답이 금방 좁혀져요.' },
+          { t: '집중 시간엔 알림 한 시간 끄기', d: '책상은 비우고, 메모와 물은 한쪽에만 두세요. 알림을 한 시간만 꺼도 몰입이 달라져요.' }
+        ],
+        next: { key: 'heart', line: '머리로 답을 찾아도, 마음이 지치면 그 답을 밀고 나갈 힘이 흔들려요.' }
       },
       heart: {
         key: 'heart', emoji: '💗', name: '감정선 심층', desc: '연애·관계 패턴·반복 갈등·잘 맞는 상대 결',
         price: '⭐ 별 1개 · 990원', stars: 1, won: 990,
         cardNotice: '',
         notice: '',
+        hook: [
+          '이런 분께 딱 맞아요 — 남의 기분은 먼저 알아채는데 정작 내 속마음은 끝까지 참는 사람, 한 번 서운하면 그 장면을 오래 곱씹는 사람.',
+          '한 줄 요약: 당신의 감정선은 ‘깊이 읽는 마음’이 무기예요. 서운함을 작게, 자주 말로 꺼내는 연습 하나로 관계가 훨씬 편해져요.'
+        ],
         preview: [
           '감정선이 손금 위쪽을 길고 부드럽게 휘어요. 상대의 기분을 먼저 읽는 다정한 사람이라, 곁에 사람이 오래 남아요.',
           '선 끝이 잔잔하게 갈라지는 자리가 보여요. 괜찮지 않은데도 괜찮다고 말하다가, 나중에 한 번에 서운함이 터지는 패턴이 있어요.'
         ],
-        more: [
-          '연애·관계 패턴: 상대를 챙기는 만큼 내 마음을 표현하는 연습이 필요해요. 하루에 한 번, 작은 부탁을 말로 꺼내 보세요.',
-          '반복 갈등: 연락이 늦거나 말수가 적어질 때 혼자 서운함을 키우기 쉬워요. "나는 이런 점이 서운했어"처럼 사실과 마음을 나눠 말하면 훨씬 부드러워져요.',
-          '잘 맞는 상대 결: 표현이 잦고 다정한 사람, 그리고 내 침묵을 기다려 주는 차분한 사람이 잘 맞아요. 서두르지 않고 천천히 쌓이는 인연이 오래가요.'
+        flow: [
+          { when: '2027 정미년 상반기', text: '새 인연이 들어오기보다, 오래된 인연이 다시 따뜻해지는 때예요. 봄에 연락이 뜸했던 사람에게 안부 한 통 보내 보세요.' },
+          { when: '2027 정미년 하반기', text: '9~10월에 관계의 결실이 보이는 흐름이에요. 그전에 미뤄 둔 화해나 고마움의 말을 꺼내 두면 가을이 한결 가벼워요.' },
+          { when: '앞으로 3년 포인트', text: '2028년은 ‘내 마음을 표현하는 법을 익히는 해’, 2029년은 ‘편한 사람과 오래 가는 관계가 맺어지는 해’예요. 급하게 넓히기보다 한두 사람을 깊게 챙기는 쪽이 잘 맞아요.' }
         ],
-        tips: ['하루 한 번 작은 부탁 말로 하기', '서운함은 사실과 마음 나눠 말하기', '표현 많은 사람·기다려 주는 사람과 잘 맞아요']
+        strengths: [
+          { t: '상대의 마음을 먼저 읽어요', d: '말이 다 끝나기 전에 기분을 알아채서, 곁에 있는 사람이 편안함을 느껴요.' },
+          { t: '한번 정한 인연을 오래 지켜요', d: '사람을 쉽게 놓지 않아서, 오래된 친구가 곁에 남아요.' },
+          { t: '공감의 폭이 넓어요', d: '웃긴 날도 슬픈 날도 함께 느껴 줄 수 있어서, 사람들이 힘들 때 먼저 찾아요.' }
+        ],
+        traps: [
+          { when: '연락이 늦거나 말수가 적어질 때', t: '혼자 서운함을 키워요', d: '상대는 별일 아닌데, 혼자 상상하며 서운함이 커지는 패턴이에요. 먼저 ‘나 지금 좀 서운했어’라고 한 줄만 보내 보세요.' },
+          { when: '괜찮지 않은데 괜찮다고 말한 날', t: '나중에 한 번에 터져요', d: '그날 그냥 넘기면 며칠 뒤 작은 일에 크게 화가 나요. 그 자리에서 작은 부탁 하나로 바꿔 말해 보세요.' }
+        ],
+        checklist: [
+          { t: '하루 한 번 작은 부탁 말로 하기', d: '‘이거 좀 도와줘’, ‘같이 가 줘’처럼 작은 부탁을 하나 말해 보세요.' },
+          { t: '서운함은 사실과 마음 나눠 말하기', d: '‘어제 연락이 없어서(사실) 나 좀 서운했어(마음)’처럼 두 문장으로 나눠 말해요.' },
+          { t: '표현 많은 사람·기다려 주는 사람과 잘 맞아요', d: '표현이 잦고 다정한 사람, 내 침묵을 기다려 주는 차분한 사람. 천천히 쌓이는 인연이 오래가요.' }
+        ],
+        next: { key: 'money', line: '마음이 편해야 돈도 사람도 여유롭게 챙길 수 있어요.' }
       }
     },
     en: {
@@ -855,64 +951,136 @@
         price: '⭐ 1 Star · ₩990', stars: 1, won: 990,
         cardNotice: 'Not medical advice',
         notice: 'This reading is a reference based on traditional palm interpretation, not a medical diagnosis or treatment. If you feel unwell, please see a doctor.',
+        hook: [
+          'Perfect for you if — you can run through a packed week and still get up after one good night’s sleep, and you feel uneasy unless rest is on the plan too.',
+          'In one line: your life line is built on recovery even more than endurance. Learn to rest well and your energy comes back twice over.'
+        ],
         preview: [
           'Your life line begins deep and strong between your thumb and index finger. Your base energy is solid, so you tend to recover quickly even after a packed schedule.',
           'Yet a small branch splits off near the middle. When you rush back into things without enough rest, fatigue follows you into the next week.'
         ],
-        more: [
-          'Recovery pattern: Going to bed before about 10 p.m. makes your next morning noticeably better. Thirty minutes of rest on a weekday suits you far better than cramming it all in on the weekend.',
-          'Energy routine: A glass of water in the morning → three minutes of stretching by the window → a 10-minute walk after lunch. Even two of the three will feel different in a month.',
-          'Wobbly seasons: The first two weeks of a season change, and right after a big event. That is the best time to say no to one extra plan.'
+        flow: [
+          { when: 'First half of 2027 (Jeongmi year)', text: 'Do not drag what you started in spring into summer — block one recharge week before July. In this stretch, set your body’s rhythm before starting anything new.' },
+          { when: 'Second half of 2027', text: 'Your energy rises again through September–October. Early autumn is the season for that check-up or exercise you kept putting off. Keep one day free before November fills up and it carries into winter.' },
+          { when: 'Next three years', text: '2028 is the year to reset your daily rhythm; 2029 is the year to add new work on stronger energy. The single biggest difference comes from keeping the sleep time you set in 2027 for all three years.' }
         ],
-        tips: ['Morning water + 3 min stretch', '10-minute walk after lunch', 'Keep one slot free the day after a big event']
+        strengths: [
+          { t: 'You recover fast', d: 'Even when worn out, you are back up in a day or two. Rest works harder for you than for most.' },
+          { t: 'Your base energy is solid', d: 'When big plans pile up you do not cave — you carry through to the end.' },
+          { t: 'You notice body signals early', d: 'Your body warns you before tiredness builds, and you are good at catching that signal.' }
+        ],
+        traps: [
+          { when: 'The day right after a big event', t: 'Cramming all your rest at once', d: 'You stay in bed all weekend and Monday feels even heavier. Even on a rest day, keep your wake-up time and recovery comes twice as fast.' },
+          { when: 'When you are in a good mood and plans overlap', t: 'Saying “I’m fine” and taking on more', d: 'You get through today, then drag the tiredness through the whole week. Tell new invitations, “I’ll answer next week,” and wait one day.' }
+        ],
+        checklist: [
+          { t: 'A glass of water + 3 minutes of stretching', d: 'Drink a glass of water the moment you wake, then reach both arms up by the window. Three minutes is enough.' },
+          { t: 'A 10-minute walk after lunch', d: 'Do not sit right after eating — walk for ten minutes, even nearby. Afternoon drowsiness drops noticeably.' },
+          { t: 'Leave one slot empty the day after a big event', d: 'Clear one appointment the day after a packed one. That one slot protects the whole week.' }
+        ],
+        next: { key: 'head', line: 'Your energy is solid — now you wonder where to put that strength.' }
       },
       money: {
         key: 'money', emoji: '💰', name: 'Wealth Line Deep Dive', desc: 'Money patterns · spending traps · timing',
         price: '⭐ 1 Star · ₩990', stars: 1, won: 990,
-        cardNotice: '',
-        notice: '',
+        cardNotice: 'Not investment advice',
+        notice: 'This reading is reference content based on traditional palm interpretation — not investment advice or a guarantee of returns.',
+        hook: [
+          'Perfect for you if — you feel calmer when the balance is visible, and every so often you think “this much is fine” and make one oversized purchase.',
+          'In one line: your wealth line grows money through small habits, not one big windfall. The numbers change the moment you set money aside first.'
+        ],
         preview: [
           'Your wealth line rises neatly above the center of your palm. You gain strength by saving steadily as you earn, rather than chasing one big windfall.',
           'A fine line runs alongside it. Saving what is left at the end of the month suits you less than setting money aside the moment it arrives.'
         ],
-        more: [
-          'Money pattern: Open one more account and move 10–20% of your income the day it comes in. Money you cannot see saves itself best.',
-          'Spending trap: When you are low or tired, several small payments slip out. Anything over ₩30,000 — let it sit in the cart overnight.',
-          'Timing to grow income: Spring and autumn 2027 are good currents for starting new work or deals. Prepare one small side project or proposal before then.'
+        flow: [
+          { when: 'First half of 2027 (Jeongmi year)', text: 'A good time to review where your income comes from. In March–April, tidy your fixed costs and raise your payday transfer from 10% to 15%.' },
+          { when: 'Second half of 2027', text: 'September–October is a current where new clients or side offers arrive easily. Prepare a one-page proposal before summer and you can use it right away in autumn.' },
+          { when: 'Next three years', text: '2028 teaches you how to protect what you saved; 2029 brings a second stream of small income. Put three months of emergency savings in place during 2027 and the road behind you gets solid.' }
         ],
-        tips: ['Move 10–20% on payday', 'Let payments over ₩30,000 wait overnight', 'Prepare one new proposal for spring or autumn 2027']
+        strengths: [
+          { t: 'A nose for leaks', d: 'Look once at your spending list and you spot exactly what can be cut.' },
+          { t: 'Steady saving compounds', d: 'You are built to stack steadily rather than chase one windfall, so the gap widens with time.' },
+          { t: 'You know where to spend and where not to', d: 'You are not only frugal — you spend boldly where it truly matters. You keep the spending that brings people joy and trim only the habit payments.' }
+        ],
+        traps: [
+          { when: 'When you are low or tired', t: 'Several small payments slip out', d: 'You never make one big purchase, but mood-lifting small charges pile up and surprise you at month’s end. Before paying, ask once: is this comfort or need?' },
+          { when: 'Right after income arrives', t: '“This much is fine” — the wallet opens', d: 'Buy something the day money comes in and that month’s saving nearly always fails. On payday, set money aside first and look at the shopping three days later.' }
+        ],
+        checklist: [
+          { t: 'Move 10–20% aside on the day income arrives', d: 'On payday, transfer 10–20% to another account automatically. Out of sight saves best.' },
+          { t: 'Let payments over ₩30,000 wait overnight', d: 'Put it in the cart and wait one day. If you still want it tomorrow, buying then is not too late.' },
+          { t: 'Prepare one new proposal for spring or autumn 2027', d: 'Write one side project or one-page proposal before spring. Autumn’s chance comes to people who prepared.' }
+        ],
+        next: { key: 'life', line: 'Money flows in well only when your energy holds out to keep it.' }
       },
       head: {
         key: 'head', emoji: '🧭', name: 'Head Line Deep Dive', desc: 'Work & career · decisions · focus',
         price: '⭐ 1 Star · ₩990', stars: 1, won: 990,
         cardNotice: '',
         notice: '',
+        hook: [
+          'Perfect for you if — once you decide, you see it through to the end, and yet late at night your thoughts chase each other and sleep comes late.',
+          'In one line: your head line turns plans into reality. When your head is full, writing just three lines speeds up the answer.'
+        ],
         preview: [
           'Your head line runs straight across the center of the palm, then lifts slightly at the end. You see logic and possibility together, so you carry work through to the finish.',
           'A small fork sits in the middle. Rather than holding one task for hours, your focus comes alive when you alternate between two.'
         ],
-        more: [
-          'Work strengths: You are excellent at planning and breaking things into practical steps. When you take on something new, draw the whole picture on one page in the first week.',
-          'Decision style: When worries drag on, answers blur. Write down just three options and decide — it gets fast and accurate.',
-          'Focus setting: Keep the visible part of your desk clear, with notes and water in one corner only. Turn notifications off for one hour and deep focus changes.'
+        flow: [
+          { when: 'First half of 2027 (Jeongmi year)', text: 'A season to learn something new or earn a qualification. Invest in learning in spring, and before June write down “one big picture for this year.”' },
+          { when: 'Second half of 2027', text: 'Early autumn, September–October, brings the work you took on into visible results. Narrow your direction to one before then and the harvest shows clearly.' },
+          { when: 'Next three years', text: '2028 is the year to tidy up what you finished and give it a name; 2029 is the year to step one field wider. One or two pieces of work from 2027 become your signboard three years later.' }
         ],
-        tips: ['Draw the whole picture in week one', 'Compare just three options', 'Mute notifications for a focus hour']
+        strengths: [
+          { t: 'Breaking plans down', d: 'You are stronger than most at splitting a big job into “what I can do today” and doing it in order.' },
+          { t: 'Fast, accurate decisions', d: 'You see logic and reality together, so once you decide you push ahead without looking back.' },
+          { t: 'Focus survives switching between two tasks', d: 'When sticking to one thing drains you, shifting briefly to another actually clears your head.' }
+        ],
+        traps: [
+          { when: 'When thoughts run long at night alone', t: 'One thought chases another', d: 'Worries put off during the day grow at night and push back your sleep. When the loop starts, write just three points on paper and close the notebook.' },
+          { when: 'When two or more new tasks land at once', t: 'You say “I’ll do that too” and open everything', d: 'With more than three things open, none of them finishes. Before starting something new, close one you already have in progress.' }
+        ],
+        checklist: [
+          { t: 'Draw the whole picture in week one', d: 'Put the order of the work on one sheet of paper. Drawing it in the first week makes everything after easier.' },
+          { t: 'Compare just three options', d: 'Write the worry in three lines and weigh the pros and cons — the answer narrows fast.' },
+          { t: 'Mute notifications for a focus hour', d: 'Clear the desk, keep notes and water in one corner only. Mute for an hour and focus changes.' }
+        ],
+        next: { key: 'heart', line: 'Even when your head finds the answer, a tired heart shakes your grip on it.' }
       },
       heart: {
         key: 'heart', emoji: '💗', name: 'Heart Line Deep Dive', desc: 'Love & bonds · conflict loops · best match',
         price: '⭐ 1 Star · ₩990', stars: 1, won: 990,
         cardNotice: '',
         notice: '',
+        hook: [
+          'Perfect for you if — you notice other people’s moods first, yet swallow your own feelings to the end, and one hurt stays with you for a long time.',
+          'In one line: your heart line’s gift is reading deeply. One habit — naming small hurts early and often — makes relationships far easier.'
+        ],
         preview: [
           'Your heart line curves long and soft across the top of your palm. You read other people’s moods first, so people stay by your side for a long time.',
           'The end splits gently. You say “it’s fine” when it is not, and then a small resentment bursts out all at once later.'
         ],
-        more: [
-          'Relationship pattern: As much as you care for others, practice voicing your own heart. Make one small request out loud each day.',
-          'Repeated conflict: When replies come late or words get sparse, you tend to grow hurt alone. Say “this is what hurt me” — facts and feelings apart — and it softens quickly.',
-          'Best match: Someone expressive and warm, and someone calm who waits out your silences. A bond that builds slowly, without hurry, lasts long.'
+        flow: [
+          { when: 'First half of 2027 (Jeongmi year)', text: 'This is less about new people and more about old bonds growing warm again. In spring, send one hello to someone you have not talked to in a while.' },
+          { when: 'Second half of 2027', text: 'September–October brings the harvest of relationships. Say the reconciliation or the thank-you you delayed before then, and autumn feels much lighter.' },
+          { when: 'Next three years', text: '2028 is the year to learn to express your heart; 2029 is the year a comfortable bond turns into a lasting one. Caring deeply for one or two people suits you more than widening fast.' }
         ],
-        tips: ['One small request out loud a day', 'Name the fact and the feeling apart', 'Expressive, patient people suit you best']
+        strengths: [
+          { t: 'You read hearts first', d: 'You sense a mood before the sentence ends, and people beside you feel at ease.' },
+          { t: 'You keep a bond for a long time', d: 'You do not let go of people easily, so old friends stay by your side.' },
+          { t: 'Your empathy runs wide', d: 'You can feel a laugh and a sadness with someone, so people come to you first when it is hard.' }
+        ],
+        traps: [
+          { when: 'When replies are late or words get sparse', t: 'You grow the hurt alone', d: 'Nothing much happened on their side, but imagining alone makes the hurt grow. Send one line first: “I felt a little hurt just now.”' },
+          { when: 'The day you said “it’s fine” when it was not', t: 'It all bursts out later', d: 'Let it pass that day and days later you flare up over something small. Turn it into one small request on the spot instead.' }
+        ],
+        checklist: [
+          { t: 'One small request out loud a day', d: 'Say one small thing — “could you help with this,” “come with me.”' },
+          { t: 'Name the fact and the feeling apart', d: 'Two sentences: “You didn’t reply yesterday (fact) — I felt a bit hurt (feeling).”' },
+          { t: 'Expressive, patient people suit you best', d: 'Someone warm who expresses a lot, and someone calm who waits out your silences. A bond that builds slowly lasts long.' }
+        ],
+        next: { key: 'money', line: 'When your heart is at ease, you can tend money and people with room to spare.' }
       }
     }
   };
@@ -1928,6 +2096,75 @@
     });
   }
 
+  function deepHookHtml(it, d) {
+    return '<div class="ds-hook">' +
+      '<span class="ds-hook-label"><span aria-hidden="true">💛</span> ' + esc(d.hookLabel) + '</span>' +
+      it.hook.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+    '</div>';
+  }
+
+  function deepSectionsHtml(it, d) {
+    return '<section class="ds-sec ds-sec-flow">' +
+        '<h4 class="ds-sec-title"><span aria-hidden="true">⏳</span> ' + esc(d.flowLabel) + '</h4>' +
+        '<ul class="ds-flow">' +
+          it.flow.map(function (f) {
+            return '<li><span class="ds-when">' + esc(f.when) + '</span><p>' + esc(f.text) + '</p></li>';
+          }).join('') +
+        '</ul>' +
+      '</section>' +
+      '<section class="ds-sec ds-sec-strengths">' +
+        '<h4 class="ds-sec-title"><span aria-hidden="true">💪</span> ' + esc(d.strengthsLabel) + '</h4>' +
+        '<ol class="ds-strengths">' +
+          it.strengths.map(function (st, i) {
+            return '<li><span class="ds-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+              '<div><strong>' + esc(st.t) + '</strong><p>' + esc(st.d) + '</p></div></li>';
+          }).join('') +
+        '</ol>' +
+      '</section>' +
+      '<section class="ds-sec ds-sec-traps">' +
+        '<h4 class="ds-sec-title"><span aria-hidden="true">⚠️</span> ' + esc(d.trapsLabel) + '</h4>' +
+        '<p class="ds-sec-sub">' + esc(d.trapsSub) + '</p>' +
+        '<ul class="ds-traps">' +
+          it.traps.map(function (x) {
+            return '<li><span class="ds-when warn">' + esc(x.when) + '</span>' +
+              '<strong>' + esc(x.t) + '</strong><p>' + esc(x.d) + '</p></li>';
+          }).join('') +
+        '</ul>' +
+      '</section>' +
+      '<section class="ds-sec ds-sec-check">' +
+        '<h4 class="ds-sec-title"><span aria-hidden="true">✅</span> ' + esc(d.checklistLabel) + '</h4>' +
+        '<p class="ds-sec-sub">' + esc(d.checklistSub) + '</p>' +
+        '<ul class="ds-check">' +
+          it.checklist.map(function (c) {
+            return '<li><span class="ds-check-box" aria-hidden="true">☐</span>' +
+              '<div><strong>' + esc(c.t) + '</strong><p>' + esc(c.d) + '</p></div></li>';
+          }).join('') +
+        '</ul>' +
+      '</section>';
+  }
+
+  function deepNextHtml(it, d, data) {
+    var nx = it.next;
+    var tgt = nx && data[nx.key];
+    if (!tgt) return '';
+    return '<section class="ds-next" id="dsNext" aria-label="' + esc(d.nextLabel) + '">' +
+      '<p class="ds-next-eyebrow"><span aria-hidden="true">🔥</span> ' + esc(d.nextLabel) + '</p>' +
+      '<p class="ds-next-line">' + esc(nx.line) + '</p>' +
+      '<button class="ds-next-btn" type="button" data-deep-next="' + esc(nx.key) + '">' +
+        '<span class="ds-next-ico" aria-hidden="true">' + tgt.emoji + '</span>' +
+        '<span class="ds-next-copy">' +
+          '<strong>' + esc(d.nextBtn(tgt.name)) + '</strong>' +
+          '<small>' + esc(tgt.price) + '</small>' +
+        '</span>' +
+        '<span class="ds-next-go" aria-hidden="true">›</span>' +
+      '</button>' +
+      '<button class="ds-next-bundle" type="button" data-deep-next="bundle">' +
+        '<strong>' + esc(d.nextBundleLabel) + '</strong>' +
+        '<small>' + esc(d.bundleStrike) + ' → ' + esc(d.bundlePrice) + '</small>' +
+      '</button>' +
+    '</section>';
+  }
+
   function openDeepSheet(key) {
     var t = T[state.lang];
     var d = t.deep;
@@ -1953,25 +2190,25 @@
           '<div class="ds-item-title"><strong>' + esc(it.name) + '</strong><small>' + esc(it.desc) + '</small></div>' +
           (isBundle ? '' : '<span class="ds-price">' + esc(it.price) + '</span>') +
         '</div>' +
-        '<div class="ds-preview">' + it.preview.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        deepHookHtml(it, d) +
+        '<div class="ds-preview">' +
+          '<p class="ds-preview-label">' + esc(d.previewLabel) + '</p>' +
+          it.preview.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+        '</div>' +
         '<div class="ds-locked">' +
-          '<div class="ds-lock-inner">' +
-            '<p class="ds-more-label">' + esc(d.moreLabel) + '</p>' +
-            it.more.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
-            '<p class="ds-tips-label">' + esc(d.tipsLabel) + '</p>' +
-            '<ul class="ds-tips">' + it.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-          '</div>' +
+          '<div class="ds-lock-inner">' + deepSectionsHtml(it, d) + '</div>' +
           '<div class="ds-lock-overlay">' +
             '<span class="ds-lock-ico" aria-hidden="true">🔒</span>' +
             '<strong>' + esc(d.locked(isBundle ? 2 : it.stars)) + '</strong>' +
-            (isBundle ? '' : '<button class="btn gold ds-reveal-btn" type="button" data-ds-reveal="' + k + '">' + esc(d.sampleBtn) + '</button>') +
+            '<button class="btn gold ds-reveal-btn" type="button" data-ds-reveal="' + (isBundle ? 'bundle' : k) + '">' + esc(isBundle ? d.sampleBtnAll : d.sampleBtn) + '</button>' +
           '</div>' +
         '</div>' +
         (it.notice ? '<p class="ds-notice">※ ' + esc(it.notice) + '</p>' : '') +
+        (isBundle ? '' : deepNextHtml(it, d, data)) +
       '</div>';
     });
     if (isBundle) {
-      html += '<div class="ds-reveal-all"><button class="btn gold ds-reveal-btn" type="button" data-ds-reveal="bundle" id="dsRevealAllBtn">' + esc(d.sampleBtn) + '</button></div>';
+      html += '<div class="ds-reveal-all"><button class="btn gold ds-reveal-btn" type="button" data-ds-reveal="bundle" id="dsRevealAllBtn">' + esc(d.sampleBtnAll) + '</button></div>';
     }
     html += '<div class="ds-foot">' +
       '<p class="sheet-small" id="dsFootNote" style="text-align:center">' + esc(d.sheetFoot) + '</p>' +
@@ -1986,6 +2223,9 @@
         var note = document.getElementById('dsFootNote');
         if (note) note.textContent = '✅ ' + d.sampleBtnOpened + ' · ' + d.sheetFoot;
       });
+    });
+    $$('[data-deep-next]', sheetBody).forEach(function (b) {
+      b.addEventListener('click', function () { openDeepSheet(b.getAttribute('data-deep-next')); });
     });
     var cl = document.getElementById('dsCloseBtn');
     if (cl) cl.addEventListener('click', closeSheet);
