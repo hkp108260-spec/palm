@@ -1261,8 +1261,9 @@
     $('#brandName').textContent = t.sib3;
     $('#langBtn').innerHTML = esc(t.langBtn) + ' <span class="lang-globe" aria-hidden="true">🌐</span>';
     $('#loginBtn').textContent = t.login;
-    $('#sib1').textContent = t.sib1;
-    $('#sib2').textContent = t.sib2;
+    var sib1Lbl = $('#sib1Label'), sib2Lbl = $('#sib2Label');
+    if (sib1Lbl) sib1Lbl.textContent = t.sib1;
+    if (sib2Lbl) sib2Lbl.textContent = t.sib2;
     var bigIco = $('#topBigIco'); if (bigIco) bigIco.textContent = state.lang === 'en' ? 'A+' : '가+';
     var bigLbl = $('#topBigLabel'); if (bigLbl) bigLbl.textContent = t.bigTitle;
     document.title = t.docTitle;

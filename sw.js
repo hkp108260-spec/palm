@@ -5,8 +5,9 @@
  * - 다른 출처(외부) 요청은 가로채지 않습니다.
  * - v6: 4선 심층 분석 6섹션 고도화(v4 · 훅·시기별 흐름·강점 TOP 3·함정 2·실천 체크리스트 3·다음 선 연결 카드) 반영분이 오프라인 캐시에도 바로 담기도록 갱신.
  * - v7: 3개 앱 통일 2줄 헤더(1줄 사주·타로·손금 3탭 / 2줄 가+ 큰 글씨·언어·로그인) 반영분이 오프라인 캐시에도 바로 담기도록 갱신.
+ * - v8: 1줄 3탭 브랜드 아이콘 복원(icons/tab-saju.png·tab-tarot.png·tab-palm.png 로컬 아이콘 20×20) 반영분을 오프라인 캐시에도 담기도록 갱신.
  */
-var CACHE = 'bbsongeum-shell-v7';
+var CACHE = 'bbsongeum-shell-v8';
 var SHELL = [
   './',
   './index.html',
@@ -16,7 +17,10 @@ var SHELL = [
   './favicon.png',
   './icons/icon-192-v2.png',
   './icons/icon-512-v2.png',
-  './icons/apple-touch-icon-v2.png'
+  './icons/apple-touch-icon-v2.png',
+  './icons/tab-saju.png',
+  './icons/tab-tarot.png',
+  './icons/tab-palm.png'
 ];
 var NETWORK_TIMEOUT_MS = 4000;
 var TIMEOUT = '__BBS_TIMEOUT__';
