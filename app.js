@@ -12,7 +12,8 @@
     large: 'bbsongeum_large_text',
     lang: 'bbsongeum_lang',
     archive: 'bbsongeum_archive_v1',
-    notify: 'bbsongeum_daily_notify'
+    notify: 'bbsongeum_daily_notify',
+    type: 'bbsongeum_daily_type'
   };
 
   /* 매일 아침 손금 운세 알림 시간 선택지 (기본 08:00) */
@@ -94,8 +95,8 @@
       menuHeadSub: '오늘도 가볍게 ✦',
       palmTitle: '내 손금 정밀 풀이',
       palmDesc: '생명선·재물선·두뇌선·감정선 4선 정밀 풀이',
-      dailyTitle: '오늘의 손금 운세',
-      dailyDesc: '날짜 따라 매일 바뀌는 오늘의 기운·행운·추천 색',
+      dailyTitle: '오늘의 손금 기운',
+      dailyDesc: '타고난 손금 × 오늘의 날씨 · 유형별 한 줄 + 빛나는 구역',
       compatTitle: '손금 궁합',
       compatDesc: '두 사람의 손금으로 보는 케미',
       y2027Title: '2027 정미년\n운 흐름',
@@ -270,7 +271,7 @@
       sheetLoginTitle: '로그인',
       sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>정식 오픈 시 연결 예정이에요</h3><p>별별사주·별별타로와 같은 <strong>별별 계정</strong> 하나로 로그인할 수 있어요. 지금은 시안 체험이라 로그인 없이도 모든 메뉴를 눌러볼 수 있어요.</p></div><div class="auth-chips"><span>G Google</span><span>💬 카카오</span><span>✉️ 이메일</span></div><p class="sheet-small">정식 오픈 시 Supabase 인증으로 연결되고, ⭐ 별 지갑도 세 앱이 함께 써요.</p>',
       sheetTermsTitle: '이용약관',
-      sheetTermsBody: '<h3>1. 서비스 성격</h3><p>별별손금은 AI가 전통 해석을 바탕으로 풀이하는 재미와 자기 성찰용 콘텐츠예요. 의학적·과학적 진단이나 법률·투자 조언이 아니에요.</p><h3>2. 이용과 요금</h3><p>만 14세 이상 누구나 오늘의 손금 운세(무료)와 체험용 샘플을 이용할 수 있어요. 내 손금 정밀 풀이는 ⭐ 별 1개(990원)로 열려요(정식 오픈 시). 4선 심층 분석은 선별 각 ⭐ 별 1개(990원), 4선 전체 묶음은 ⭐ 별 2개(1,900원)예요. 손금 궁합은 두 사람 손금 2장 비교로 ⭐ 별 2개(1,900원)예요. 별은 10+1개 9,900원으로 충전해요.</p><h3>3. 손금 사진 이용</h3><p>본인의 손금(손바닥) 사진만 올려 주세요. 얼굴 사진 안 받음. 손금 사진은 분석 후 바로 삭제합니다.</p><h3>4. 책임의 한계</h3><p>풀이 결과를 참고한 결정과 그 결과는 이용자 본인의 몫이에요.</p><h3>5. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 약관 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
+      sheetTermsBody: '<h3>1. 서비스 성격</h3><p>별별손금은 AI가 전통 해석을 바탕으로 풀이하는 재미와 자기 성찰용 콘텐츠예요. 의학적·과학적 진단이나 법률·투자 조언이 아니에요.</p><h3>2. 이용과 요금</h3><p>만 14세 이상 누구나 오늘의 손금 기운(무료)와 체험용 샘플을 이용할 수 있어요. 내 손금 정밀 풀이는 ⭐ 별 1개(990원)로 열려요(정식 오픈 시). 4선 심층 분석은 선별 각 ⭐ 별 1개(990원), 4선 전체 묶음은 ⭐ 별 2개(1,900원)예요. 손금 궁합은 두 사람 손금 2장 비교로 ⭐ 별 2개(1,900원)예요. 별은 10+1개 9,900원으로 충전해요.</p><h3>3. 손금 사진 이용</h3><p>본인의 손금(손바닥) 사진만 올려 주세요. 얼굴 사진 안 받음. 손금 사진은 분석 후 바로 삭제합니다.</p><h3>4. 책임의 한계</h3><p>풀이 결과를 참고한 결정과 그 결과는 이용자 본인의 몫이에요.</p><h3>5. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 약관 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
       sheetPrivacyTitle: '개인정보처리방침',
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>얼굴 사진 안 받음 · 손금 사진 저장 0</strong><p>손금 사진은 서버에 저장하지 않습니다. 분석이 끝나는 순간 바로 사라져요. 결과 카드와 보관함에도 사진은 담기지 않아요.</p></div></div><h3>1. 손금 사진 처리</h3><ul><li>얼굴 사진 안 받음 — 손금(손바닥) 사진만 받아요.</li><li>선택한 손금 사진은 내 브라우저 안에서만 미리 보여요.</li><li>현재 시안 단계에서는 사진 파일이 서버로 전송·저장되지 않아요.</li><li>분석 직후와 페이지를 나가는 즉시 메모리에서 삭제돼요.</li><li>결과 카드(1080×1350)에는 풀이 결과만 담기고 사진은 들어가지 않아요.</li></ul><h3>2. 보관함</h3><ul><li>보관함에는 풀이 글자만 내 기기(localStorage)에 최대 50건 저장돼요.</li><li>사진은 보관함에 절대 저장되지 않아요.</li></ul><h3>3. 정식 오픈 시</h3><ul><li>실제 손금 사진 분석은 Google Gemini Vision API에 위탁하며, 전송한 손금 사진은 분석 직후 파기해요.</li><li>로그인 시 이메일 등 계정 정보를 Supabase에 안전하게 보관해요.</li></ul><h3>4. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
       sheetInviteTitle: '별 나눠주기',
@@ -310,9 +311,9 @@
         nextBundleLabel: '4선 전체 묶음 보기'
       },
       daily: {
-        eyebrow: '✨ 오늘의 손금 운세',
-        title: '오늘의 손금 운세',
-        sub: '날짜에 따라 매일 새로 바뀌어요 · 무료',
+        eyebrow: '✨ 오늘의 손금 기운',
+        title: '오늘의 손금 기운',
+        sub: '타고난 손금 × 오늘의 날씨가 만나는 포인트 · 무료',
         free: '무료',
         kwLabel: '오늘의 기운 키워드',
         luckLabel: '행운 행동',
@@ -331,6 +332,18 @@
           toastOff: '아침 알림을 껐어요',
           toastTime: '알림 시간 저장됨 · {time}'
         },
+
+        typeHead: "내 손금 유형",
+        typeSub: "손금은 고정된 지도, 오늘의 기운(일진)은 매일 달라지는 날씨예요. 내 손금 유형을 고르면 오늘의 한 줄이 바로 바뀌어요.",
+        typeLineLabel: "오늘의 한 줄",
+        typeToast: "내 손금 유형을 저장했어요",
+        types: [ {id:"life",emoji:"🌿",name:"생명선 진한 형",desc:"체력·생활 에너지"}, {id:"wealth",emoji:"🪙",name:"재물선 곧은 형",desc:"실속·재물 감각"}, {id:"head",emoji:"🧭",name:"두뇌선 직선 형",desc:"집중·분석력"}, {id:"heart",emoji:"💗",name:"감정선 부드러운 형",desc:"공감·인연"} ],
+        typeLines: { life:"생명선이 진한 당신, 오늘은 ‘{kw}’ 기운이에요. 무리하기보다 물 한 잔과 10분 산책으로 체력을 채우면 하루가 잘 굴러가요.", wealth:"재물선이 곧은 당신, 오늘은 ‘{kw}’ 기운이에요. 작은 지출 하나만 점검해도 실속이 차곡차곡 쌓이는 날이에요.", head:"두뇌선이 직선인 당신, 오늘은 ‘{kw}’ 기운이에요. 할 일 하나만 골라 25분 집중하면 막혔던 일이 술술 풀려요.", heart:"감정선이 부드러운 당신, 오늘은 ‘{kw}’ 기운이에요. 먼저 건네는 안부 한 마디가 좋은 인연을 이어 줘요." },
+        mountTitle: "오늘 빛나는 손바닥 구역",
+        mountWhereLabel: "위치",
+        mountMeaningLabel: "뜻",
+        mountRoutineLabel: "오늘의 10초 지압·행동",
+        mounts: [ {name:"목성구",where:"검지 아래 도톰한 곳",meaning:"리더십·자신감",routine:"엄지로 검지 아래를 10초 천천히 눌러요. 오늘은 먼저 제안하는 쪽이 잘 맞아요."}, {name:"태양구",where:"약지 아래 도톰한 곳",meaning:"인정·표현",routine:"약지 아래를 10초 지그시 누르고, 고마웠던 일 한 가지를 소리 내어 말해 보세요."}, {name:"수성구",where:"새끼손가락 아래 도톰한 곳",meaning:"대화·재치",routine:"새끼손가락 아래를 10초 눌러요. 오늘은 그냥 넘길 말을 한 번 더 다정하게 꺼내 보세요."}, {name:"금성구",where:"엄지 아래 도톰한 곳",meaning:"인연·따뜻함",routine:"엄지 아래를 손바닥으로 10초 감싸요. 소중한 사람에게 안부 한 마디를 보내 보세요."}, {name:"월구",where:"손바닥 바깥쪽 아래",meaning:"감성·상상",routine:"손바닥 바깥쪽을 10초 쓸어 주세요. 떠오른 좋은 생각 하나를 메모해 둬요."} ],
         keywords: [
           { emoji: '🌿', word: '고요한 추진력', line: '오늘은 서두르지 않아도 일이 제 속도로 굴러가요. 한 가지에 집중하면 생각보다 멀리 가요.' },
           { emoji: '✨', word: '반짝이는 결단', line: '망설이던 작은 결정 하나를 오늘 정하면 마음이 한결 가벼워져요.' },
@@ -495,8 +508,8 @@
       menuHeadSub: 'Light and easy ✦',
       palmTitle: 'My Precision Palm Reading',
       palmDesc: 'Life · Wealth · Head · Heart lines in detail',
-      dailyTitle: 'Today’s Palm Fortune',
-      dailyDesc: 'A fresh daily vibe, lucky act & color by date',
+      dailyTitle: 'Today’s Palm Energy',
+      dailyDesc: 'Your palm × today’s weather · a type line + shining zone',
       compatTitle: 'Palm Match',
       compatDesc: 'Chemistry read from two palms',
       y2027Title: '2027 Flow',
@@ -663,7 +676,7 @@
       sheetLoginTitle: 'Sign in',
       sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>Connected at official launch</h3><p>One <strong>Byeolbyeol account</strong> signs you in to Byeolbyeol Saju, Byeolbyeol Tarot and Byeolbyeol Palm. This is a draft, so every menu works without signing in.</p></div><div class="auth-chips"><span>G Google</span><span>💬 Kakao</span><span>✉️ Email</span></div><p class="sheet-small">At launch this connects through Supabase auth, and the ⭐ Star wallet is shared by all three apps.</p>',
       sheetTermsTitle: 'Terms of Use',
-      sheetTermsBody: '<h3>1. Nature of the service</h3><p>Byeolbyeol Palm is AI-based content for fun and self-reflection, grounded in traditional interpretation. It is not medical, scientific, legal or investment advice.</p><h3>2. Use and pricing</h3><p>Anyone aged 14 or older can use Today’s Palm Fortune (free) and the trial samples. My Precision Palm Reading opens with ⭐ 1 Star (₩990) at launch. Deep dives are ⭐ 1 Star (₩990) per line, or ⭐ 2 Stars (₩1,900) for all four in one bundle. Palm Match compares two palms for ⭐ 2 Stars (₩1,900). Stars top up at 10+1 for ₩9,900.</p><h3>3. Palm photos</h3><p>Please upload only your own palm photo. No face photos accepted. Palm photos are deleted immediately after analysis.</p><h3>4. Limitation of liability</h3><p>Decisions made with the reading and their outcomes are the user’s own.</p><h3>5. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft terms for this prototype; final wording will be reviewed before launch.</p>',
+      sheetTermsBody: '<h3>1. Nature of the service</h3><p>Byeolbyeol Palm is AI-based content for fun and self-reflection, grounded in traditional interpretation. It is not medical, scientific, legal or investment advice.</p><h3>2. Use and pricing</h3><p>Anyone aged 14 or older can use Today’s Palm Energy (free) and the trial samples. My Precision Palm Reading opens with ⭐ 1 Star (₩990) at launch. Deep dives are ⭐ 1 Star (₩990) per line, or ⭐ 2 Stars (₩1,900) for all four in one bundle. Palm Match compares two palms for ⭐ 2 Stars (₩1,900). Stars top up at 10+1 for ₩9,900.</p><h3>3. Palm photos</h3><p>Please upload only your own palm photo. No face photos accepted. Palm photos are deleted immediately after analysis.</p><h3>4. Limitation of liability</h3><p>Decisions made with the reading and their outcomes are the user’s own.</p><h3>5. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft terms for this prototype; final wording will be reviewed before launch.</p>',
       sheetPrivacyTitle: 'Privacy Policy',
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>No face photos · 0 palm photos stored</strong><p>Palm photos are never stored on a server. They vanish the moment the reading ends. Neither the result card nor the archive holds a photo.</p></div></div><h3>1. Palm photo handling</h3><ul><li>No face photos — we only accept palm (hand) photos.</li><li>Your selected palm photo is previewed inside your browser only.</li><li>In this draft, the photo file is never sent to or stored on a server.</li><li>It is removed from memory right after the reading and as soon as you leave the page.</li><li>The result card (1080×1350) contains only the reading, never the photo.</li></ul><h3>2. Archive</h3><ul><li>The archive stores reading text only, on your device (localStorage), up to 50 items.</li><li>Photos are never saved in the archive.</li></ul><h3>3. At official launch</h3><ul><li>Real palm photo analysis will be entrusted to the Google Gemini Vision API, and photos sent are discarded right after analysis.</li><li>On sign-in, account details such as email are kept securely in Supabase.</li></ul><h3>4. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft policy for this prototype; final wording will be reviewed before launch.</p>',
       sheetInviteTitle: 'Share a Star',
@@ -703,9 +716,9 @@
         nextBundleLabel: 'See all four deep dives in one bundle'
       },
       daily: {
-        eyebrow: '✨ Today’s Palm Fortune',
-        title: 'Today’s Palm Fortune',
-        sub: 'A fresh reading every day by date · Free',
+        eyebrow: '✨ Today’s Palm Energy',
+        title: 'Today’s Palm Energy',
+        sub: 'Your innate palm × today’s weather — free daily points',
         free: 'Free',
         kwLabel: 'Today’s vibe keyword',
         luckLabel: 'Lucky action',
@@ -724,6 +737,18 @@
           toastOff: 'Morning alert turned off',
           toastTime: 'Alert time saved · {time}'
         },
+
+        typeHead: "My Palm Type",
+        typeSub: "Your palm is a fixed map; today’s energy (iljin) is the weather that changes daily. Pick your palm type and today’s line updates right away.",
+        typeLineLabel: "Today’s line",
+        typeToast: "Saved your palm type",
+        types: [ {id:"life",emoji:"🌿",name:"Deep Life Line",desc:"Stamina · daily energy"}, {id:"wealth",emoji:"🪙",name:"Straight Wealth Line",desc:"Practical · money sense"}, {id:"head",emoji:"🧭",name:"Straight Head Line",desc:"Focus · analysis"}, {id:"heart",emoji:"💗",name:"Soft Heart Line",desc:"Empathy · connection"} ],
+        typeLines: { life:"With your deep Life Line, today’s energy is “{kw}”. Keep a steady pace — a glass of water and a 10-minute walk will keep your energy up.", wealth:"With your straight Wealth Line, today’s energy is “{kw}”. Check one small expense and your practical side pays off today.", head:"With your straight Head Line, today’s energy is “{kw}”. Pick one task and focus for 25 minutes — the block will clear.", heart:"With your soft Heart Line, today’s energy is “{kw}”. A warm first hello keeps a good connection close today." },
+        mountTitle: "Today’s Shining Palm Zone",
+        mountWhereLabel: "Where",
+        mountMeaningLabel: "Meaning",
+        mountRoutineLabel: "Today’s 10-second routine",
+        mounts: [ {name:"Mount of Jupiter",where:"the padded spot below the index finger",meaning:"Leadership · confidence",routine:"Press below your index finger with your thumb for 10 seconds. Speaking up first works in your favour today."}, {name:"Mount of Sun",where:"the padded spot below the ring finger",meaning:"Recognition · expression",routine:"Press gently below your ring finger for 10 seconds, then say one thing you are grateful for out loud."}, {name:"Mount of Mercury",where:"the padded spot below the little finger",meaning:"Conversation · wit",routine:"Press below your little finger for 10 seconds. Say the line you would normally skip, a little more warmly."}, {name:"Mount of Venus",where:"the padded base of the thumb",meaning:"Connection · warmth",routine:"Cup the base of your thumb for 10 seconds, then send a short hello to someone you care about."}, {name:"Mount of Moon",where:"the outer lower edge of the palm",meaning:"Sensibility · imagination",routine:"Stroke the outer edge of your palm for 10 seconds and jot down one good idea that comes up."} ],
         keywords: [
           { emoji: '🌿', word: 'Quiet Momentum', line: 'You do not have to rush today; things move at their own pace. Focus on one thing and you will go further than you think.' },
           { emoji: '✨', word: 'Bright Decision', line: 'Settle one small choice you have been putting off, and your mind will feel lighter today.' },
@@ -888,8 +913,8 @@
       "menuHeadSub": "今日も気軽に ✦",
       "palmTitle": "自分の手相を精密鑑定",
       "palmDesc": "生命線・財運線・頭脳線・感情線の4本を精密に",
-      "dailyTitle": "今日の手相運勢",
-      "dailyDesc": "日付で毎日変わる今日の気・ラッキー行動・おすすめの色",
+      "dailyTitle": "今日の手相エネルギー",
+      "dailyDesc": "生まれ持った手相 × 今日の天気 · タイプ別のひと言＋輝くゾーン",
       "compatTitle": "手相相性",
       "compatDesc": "二人の手相で見る相性",
       "y2027Title": "2027 丁未年\n運の流れ",
@@ -1082,7 +1107,7 @@
       "sheetLoginTitle": "ログイン",
       "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式オープン時に連携予定です</h3><p>星々四柱・星々タロットと同じ<strong>星々アカウント</strong>ひとつでログインできます。いまは試作体験なので、ログインなしでもすべてのメニューを試せます。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ メール</span></div><p class=\"sheet-small\">正式オープン時はSupabase認証で連携し、⭐ 星ウォレットも3つのアプリで共通です。</p>",
       "sheetTermsTitle": "利用規約",
-      "sheetTermsBody": "<h3>1. サービスの性質</h3><p>星々手相はAIを活用し、伝統的な解釈に基づいて鑑定する楽しみと自己省察のためのコンテンツです。医学的・科学的な診断や法律・投資の助言ではありません。</p><h3>2. 利用と料金</h3><p>満14歳以上の方ならどなたでも、今日の手相運勢（無料）とお試しサンプルを利用できます。自分の手相精密鑑定は ⭐ 星1個（990ウォン）でひらきます（正式オープン時）。4本の深掘り分析は線ごとに各 ⭐ 星1個（990ウォン）、4本まとめると ⭐ 星2個（1,900ウォン）です。手相相性は二人の手相2枚の比較で ⭐ 星2個（1,900ウォン）です。星は10+1個9,900ウォンでチャージします。</p><h3>3. 手相写真の利用</h3><p>ご本人の手相（手のひら）写真のみアップロードしてください。顔写真は不要です。手相写真は分析後すぐに削除します。</p><h3>4. 責任の限界</h3><p>鑑定結果を参考にした決定とその結果はご利用者ご本人の責任です。</p><h3>5. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の規約例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
+      "sheetTermsBody": "<h3>1. サービスの性質</h3><p>星々手相はAIを活用し、伝統的な解釈に基づいて鑑定する楽しみと自己省察のためのコンテンツです。医学的・科学的な診断や法律・投資の助言ではありません。</p><h3>2. 利用と料金</h3><p>満14歳以上の方ならどなたでも、今日の手相エネルギー（無料）とお試しサンプルを利用できます。自分の手相精密鑑定は ⭐ 星1個（990ウォン）でひらきます（正式オープン時）。4本の深掘り分析は線ごとに各 ⭐ 星1個（990ウォン）、4本まとめると ⭐ 星2個（1,900ウォン）です。手相相性は二人の手相2枚の比較で ⭐ 星2個（1,900ウォン）です。星は10+1個9,900ウォンでチャージします。</p><h3>3. 手相写真の利用</h3><p>ご本人の手相（手のひら）写真のみアップロードしてください。顔写真は不要です。手相写真は分析後すぐに削除します。</p><h3>4. 責任の限界</h3><p>鑑定結果を参考にした決定とその結果はご利用者ご本人の責任です。</p><h3>5. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の規約例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
       "sheetPrivacyTitle": "プライバシーポリシー",
       "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>顔写真は不要 · 手相写真の保存は0</strong><p>手相写真はサーバーに保存しません。分析が終わる瞬間にすぐ消えます。結果カードや保存ボックスにも写真は入りません。</p></div></div><h3>1. 手相写真の扱い</h3><ul><li>顔写真は不要 — 手相（手のひら）写真だけを受け付けます。</li><li>選んだ手相写真はご自身のブラウザの中だけでプレビューされます。</li><li>現在の試作段階では、写真ファイルがサーバーに送信・保存されることはありません。</li><li>分析直後、ページを離れた瞬間にメモリから削除されます。</li><li>結果カード（1080×1350）に入るのは鑑定結果だけで、写真は入りません。</li></ul><h3>2. 保存ボックス</h3><ul><li>保存ボックスには鑑定の文字だけを端末（localStorage）に最大50件保存します。</li><li>写真が保存ボックスに保存されることは決してありません。</li></ul><h3>3. 正式オープン時</h3><ul><li>実際の手相写真の分析はGoogle Gemini Vision APIに委託し、送信した手相写真は分析直後に破棄します。</li><li>ログイン時はメールなどのアカウント情報をSupabaseに安全に保管します。</li></ul><h3>4. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
       "sheetInviteTitle": "星をシェア",
@@ -1122,9 +1147,9 @@
         "nextBundleLabel": "4本まとめて深掘りを見る"
       },
       "daily": {
-        "eyebrow": "✨ 今日の手相運勢",
-        "title": "今日の手相運勢",
-        "sub": "日付に合わせて毎日新しく変わります · 無料",
+        "eyebrow": "✨ 今日の手相エネルギー",
+        "title": "今日の手相エネルギー",
+        "sub": "生まれ持った手相 × 今日の天気が出会うポイント · 無料",
         "free": "無料",
         "kwLabel": "今日の気のキーワード",
         "luckLabel": "ラッキー行動",
@@ -1143,6 +1168,18 @@
           "toastOff": "朝のお知らせをオフにしました",
           "toastTime": "お知らせ時間を保存しました · {time}"
         },
+
+        typeHead: "自分の手相タイプ",
+        typeSub: "手相は変わらない地図、今日の気（日辰）は毎日変わる天気。タイプを選ぶと今日のひとことがすぐに変わります。",
+        typeLineLabel: "今日のひとこと",
+        typeToast: "手相タイプを保存しました",
+        types: [ {id:"life",emoji:"🌿",name:"生命線 濃いタイプ",desc:"体力・生活エネルギー"}, {id:"wealth",emoji:"🪙",name:"財運線 まっすぐタイプ",desc:"堅実・お金の感覚"}, {id:"head",emoji:"🧭",name:"頭脳線 直線タイプ",desc:"集中・分析力"}, {id:"heart",emoji:"💗",name:"感情線 やわらかタイプ",desc:"共感・ご縁"} ],
+        typeLines: { life:"生命線が濃いあなた、今日は「{kw}」の気。無理をせず、水を一杯と10分の散歩で体力を満たすと一日がうまく回ります。", wealth:"財運線がまっすぐなあなた、今日は「{kw}」の気。小さな出費を一つ見直すだけで堅実な貯まりが出る日です。", head:"頭脳線が直線のあなた、今日は「{kw}」の気。やることを一つ選んで25分集中すると、詰まっていたことがほどけます。", heart:"感情線がやわらかなあなた、今日は「{kw}」の気。先にひと声かける一言が、良いご縁をつなぎます。" },
+        mountTitle: "今日輝く手のひらゾーン",
+        mountWhereLabel: "場所",
+        mountMeaningLabel: "意味",
+        mountRoutineLabel: "今日の10秒ルーティン",
+        mounts: [ {name:"木星丘",where:"人差し指の下のぷっくりした所",meaning:"リーダーシップ・自信",routine:"親指で人差し指の下を10秒ゆっくり押します。今日は先に提案する側がよく回ります。"}, {name:"太陽丘",where:"薬指の下のぷっくりした所",meaning:"承認・表現",routine:"薬指の下を10秒そっと押して、感謝したいことを一つ声に出してみましょう。"}, {name:"水星丘",where:"小指の下のぷっくりした所",meaning:"会話・機知",routine:"小指の下を10秒押します。言いかけて飲み込む言葉を一つ、やさしく伝えてみて。"}, {name:"金星丘",where:"親指の下のぷっくりした所",meaning:"ご縁・あたたかさ",routine:"親指の下を手のひらで10秒包み、大切な人にひと言だけ安否を送りましょう。"}, {name:"月丘",where:"手のひらの外側の下",meaning:"感性・想像",routine:"手のひらの外側を10秒なでて、浮かんだ良い考えを一つメモしておきましょう。"} ],
         "keywords": [
             {
   "emoji": "🌿",
@@ -1458,8 +1495,8 @@
       "menuHeadSub": "今天也輕鬆一點 ✦",
       "palmTitle": "我的精密手相解讀",
       "palmDesc": "生命線・財運線・頭腦線・感情線 4 線精密解讀",
-      "dailyTitle": "今日手相運勢",
-      "dailyDesc": "依日期每天變化的今日能量・幸運行動・推薦顏色",
+      "dailyTitle": "今日手相能量",
+      "dailyDesc": "天生手相 × 今日天氣 · 類型一句話＋今日發亮區域",
       "compatTitle": "手相速配",
       "compatDesc": "從兩個人的手相看默契",
       "y2027Title": "2027 丁未年\n運勢走向",
@@ -1652,7 +1689,7 @@
       "sheetLoginTitle": "登入",
       "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式上線時將開放連結</h3><p>用與星辰八字・星辰塔羅相同的<strong>星辰帳號</strong>一個就能登入。目前是試作體驗，不用登入也能點開所有選單。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ 電子郵件</span></div><p class=\"sheet-small\">正式上線時會以 Supabase 驗證連結，⭐ 星星錢包也由三個 App 共用。</p>",
       "sheetTermsTitle": "服務條款",
-      "sheetTermsBody": "<h3>1. 服務性質</h3><p>星辰手相是運用 AI、依據傳統解讀的娛樂與自我省思內容。並非醫學或科學診斷，也不是法律或投資建議。</p><h3>2. 使用與費用</h3><p>年滿 14 歲者皆可使用今日手相運勢（免費）與體驗用樣本。我的精密手相解讀以 ⭐ 星星 1 顆（990 韓元）開啟（正式上線時）。4 線深度分析每線各 ⭐ 星星 1 顆（990 韓元），4 線全部合購為 ⭐ 星星 2 顆（1,900 韓元）。手相速配以兩個人的手相 2 張比較，為 ⭐ 星星 2 顆（1,900 韓元）。星星以 10+1 顆 9,900 韓元儲值。</p><h3>3. 手相照片使用</h3><p>請僅上傳您本人的手相（手掌）照片。不收人臉照片。手相照片於分析後立即刪除。</p><h3>4. 責任限制</h3><p>參考解讀結果所做的決定及其後果，由使用者本人承擔。</p><h3>5. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作條款範例，正式上線前將經專家審閱後確定。</p>",
+      "sheetTermsBody": "<h3>1. 服務性質</h3><p>星辰手相是運用 AI、依據傳統解讀的娛樂與自我省思內容。並非醫學或科學診斷，也不是法律或投資建議。</p><h3>2. 使用與費用</h3><p>年滿 14 歲者皆可使用今日手相能量（免費）與體驗用樣本。我的精密手相解讀以 ⭐ 星星 1 顆（990 韓元）開啟（正式上線時）。4 線深度分析每線各 ⭐ 星星 1 顆（990 韓元），4 線全部合購為 ⭐ 星星 2 顆（1,900 韓元）。手相速配以兩個人的手相 2 張比較，為 ⭐ 星星 2 顆（1,900 韓元）。星星以 10+1 顆 9,900 韓元儲值。</p><h3>3. 手相照片使用</h3><p>請僅上傳您本人的手相（手掌）照片。不收人臉照片。手相照片於分析後立即刪除。</p><h3>4. 責任限制</h3><p>參考解讀結果所做的決定及其後果，由使用者本人承擔。</p><h3>5. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作條款範例，正式上線前將經專家審閱後確定。</p>",
       "sheetPrivacyTitle": "隱私權政策",
       "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>不收人臉照片 · 手相照片儲存 0</strong><p>手相照片不會存到伺服器。分析結束的瞬間就立即消失。結果卡片與收藏庫也不會放入照片。</p></div></div><h3>1. 手相照片處理</h3><ul><li>不收人臉照片——只接受手相（手心）照片。</li><li>所選的手相照片只會在自己的瀏覽器內預覽。</li><li>目前試作階段不會把照片檔傳送或儲存到伺服器。</li><li>分析後與離開頁面的瞬間，就會從記憶體中刪除。</li><li>結果卡片（1080×1350）只包含解讀結果，不會放入照片。</li></ul><h3>2. 收藏庫</h3><ul><li>收藏庫只把解讀文字存在自己的裝置（localStorage），最多 50 則。</li><li>照片絕對不會儲存在收藏庫。</li></ul><h3>3. 正式上線時</h3><ul><li>實際的手相照片分析會委託 Google Gemini Vision API，傳送的手相照片會在分析後立即銷毀。</li><li>登入時，電子郵件等帳號資訊會安全地保存在 Supabase。</li></ul><h3>4. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作範例，正式上線前將經專家審閱後確定。</p>",
       "sheetInviteTitle": "分享星星",
@@ -1692,9 +1729,9 @@
         "nextBundleLabel": "看 4 線完整深度合購"
       },
       "daily": {
-        "eyebrow": "✨ 今日手相運勢",
-        "title": "今日手相運勢",
-        "sub": "依日期每天更新 · 免費",
+        "eyebrow": "✨ 今日手相能量",
+        "title": "今日手相能量",
+        "sub": "天生手相 × 今日天氣交會的焦點 · 免費",
         "free": "免費",
         "kwLabel": "今日能量關鍵字",
         "luckLabel": "幸運行動",
@@ -1713,6 +1750,18 @@
           "toastOff": "已關閉早晨提醒",
           "toastTime": "提醒時間已儲存 · {time}"
         },
+
+        typeHead: "我的手相類型",
+        typeSub: "手相是不變的地圖，今日能量（日辰）是每天變化的天氣。選好類型，今天的一句話馬上更新。",
+        typeLineLabel: "今天一句話",
+        typeToast: "已存下手相類型",
+        types: [ {id:"life",emoji:"🌿",name:"生命線 深長型",desc:"體力・生活能量"}, {id:"wealth",emoji:"🪙",name:"財運線 筆直型",desc:"務實・金錢嗅覺"}, {id:"head",emoji:"🧭",name:"頭腦線 直線型",desc:"專注・分析力"}, {id:"heart",emoji:"💗",name:"感情線 柔和型",desc:"共感・緣分"} ],
+        typeLines: { life:"生命線深長的你，今日是「{kw}」能量。別硬撐，一杯水加10分鐘散步補滿體力，一天就會順順走。", wealth:"財運線筆直的你，今日是「{kw}」能量。只檢查一筆小開銷，務實的一面今天就派上用場。", head:"頭腦線直線的你，今日是「{kw}」能量。挑一件事專注25分鐘，卡住的地方就會鬆開。", heart:"感情線柔和的你，今日是「{kw}」能量。先開口的一句問候，能把好緣分牽緊。" },
+        mountTitle: "今日發亮的手掌區域",
+        mountWhereLabel: "位置",
+        mountMeaningLabel: "含義",
+        mountRoutineLabel: "今日10秒小動作",
+        mounts: [ {name:"木星丘",where:"食指下方的隆起處",meaning:"領導力・自信",routine:"用拇指慢慢按住食指下方10秒。今天先開口提出想法的一方很吃香。"}, {name:"太陽丘",where:"無名指下方的隆起處",meaning:"被肯定・表達",routine:"無名指下方輕壓10秒，再說一件今天想感謝的事。"}, {name:"水星丘",where:"小指下方的隆起處",meaning:"對話・機智",routine:"小指下方按10秒。今天把平常會吞回去的一句話，柔和一點說出來。"}, {name:"金星丘",where:"拇指根部的隆起處",meaning:"緣分・溫暖",routine:"用手心包住拇指根部10秒，再傳一句問候給在意的人。"}, {name:"月丘",where:"手掌外側下方",meaning:"感性・想像",routine:"輕撫手掌外側10秒，把浮現的好點子記下來。"} ],
         "keywords": [
             {
   "emoji": "🌿",
@@ -2026,7 +2075,8 @@
       kw: d.keywords[mod(n, d.keywords.length)],
       luck: d.luck[mod(n * 5 + 3, d.luck.length)],
       caution: d.caution[mod(n * 7 + 1, d.caution.length)],
-      color: d.colors[mod(n * 11 + 4, d.colors.length)]
+      color: d.colors[mod(n * 11 + 4, d.colors.length)],
+      mount: d.mounts[mod(n * 13 + 2, d.mounts.length)]
     };
   }
   function weekdayName(iso) {
@@ -4021,10 +4071,69 @@
   /* =========================================================
      DAILY VIEW — free ‘오늘의 손금 운세’ (v3)
      ========================================================= */
+  var DAILY_TYPES = ['life', 'wealth', 'head', 'heart'];
+  function loadDailyType() {
+    var v = '';
+    try { v = localStorage.getItem(LS.type) || ''; } catch (e) {}
+    return DAILY_TYPES.indexOf(v) !== -1 ? v : DAILY_TYPES[0];
+  }
+  function saveDailyType(id) { try { localStorage.setItem(LS.type, id); } catch (e) {} }
+  function dailyTypeLine(d, typeId, kwWord) {
+    var tpl = (d.typeLines && d.typeLines[typeId]) || d.typeLines.life;
+    return String(tpl).replace(/\{kw\}/g, kwWord);
+  }
+  function dailyTypeHtml(d, cur, kwWord) {
+    var chips = d.types.map(function (ty) {
+      var on = ty.id === cur;
+      return '<button class="dt-chip' + (on ? ' is-on' : '') + '" type="button" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" data-daily-type="' + ty.id + '">' +
+        '<span class="dt-emoji" aria-hidden="true">' + ty.emoji + '</span>' +
+        '<strong class="dt-name">' + esc(ty.name) + '</strong>' +
+        '<small class="dt-desc">' + esc(ty.desc) + '</small>' +
+      '</button>';
+    }).join('');
+    return '<section class="daily-type" id="dailyTypeBox" aria-labelledby="dailyTypeHead">' +
+      '<div class="dt-head">' +
+        '<h3 id="dailyTypeHead"><span class="dt-ico" aria-hidden="true">🖐️</span>' + esc(d.typeHead) + '</h3>' +
+        '<p class="dt-sub">' + esc(d.typeSub) + '</p>' +
+      '</div>' +
+      '<div class="dt-chips" role="radiogroup" aria-label="' + esc(d.typeHead) + '">' + chips + '</div>' +
+      '<p class="dt-line" id="dcTypeLine"><span class="dt-line-tag">' + esc(d.typeLineLabel) + '</span> ' + esc(dailyTypeLine(d, cur, kwWord)) + '</p>' +
+    '</section>';
+  }
+  function dailyMountHtml(d, f) {
+    var m = f.mount;
+    return '<section class="daily-mount" id="dailyMountCard" aria-labelledby="dailyMountHead">' +
+      '<div class="dm-head"><h3 id="dailyMountHead"><span class="dm-ico" aria-hidden="true">✨</span>' + esc(d.mountTitle) + '</h3></div>' +
+      '<strong class="dm-name"><span class="dm-dot" aria-hidden="true">🖐️</span>' + esc(m.name) + '</strong>' +
+      '<div class="dm-row"><small>' + esc(d.mountWhereLabel) + '</small><p>' + esc(m.where) + '</p></div>' +
+      '<div class="dm-row"><small>' + esc(d.mountMeaningLabel) + '</small><p>' + esc(m.meaning) + '</p></div>' +
+      '<div class="dm-row routine"><small>' + esc(d.mountRoutineLabel) + '</small><p>' + esc(m.routine) + '</p></div>' +
+    '</section>';
+  }
+  function bindDailyType(d, f) {
+    var box = document.getElementById('dailyTypeBox');
+    if (!box) return;
+    var chips = $$('#dailyTypeBox .dt-chip');
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-daily-type');
+        saveDailyType(id);
+        chips.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        var line = document.getElementById('dcTypeLine');
+        if (line) line.innerHTML = '<span class="dt-line-tag">' + esc(d.typeLineLabel) + '</span> ' + esc(dailyTypeLine(d, id, f.kw.word));
+        toast(d.typeToast);
+      });
+    });
+  }
   function renderDaily() {
     var t = T[state.lang];
     var d = t.daily;
     var f = dailyFortuneFor(todayISO());
+    var dt = loadDailyType();
     var dateLabel = formatDailyDate(f.date);
     $('#view-daily').innerHTML =
       '<button class="back-link" type="button" data-go="home">← ' + esc(t.backHome) + '</button>' +
@@ -4050,7 +4159,10 @@
           '<a class="btn primary" href="#palm" id="dailyPalmBtn">' + esc(d.ctaBtn) + '</a>' +
         '</div>' +
       '</article>' +
+      dailyTypeHtml(d, dt, f.kw.word) +
+      dailyMountHtml(d, f) +
       '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
+    bindDailyType(d, f);
   }
 
   /* 매일 아침 손금 운세 알림 — localStorage(bbsongeum_daily_notify)에만 저장, 외부 요청 없음 */
@@ -5255,6 +5367,8 @@
     analyzePixels: analyzePixels,
     setEnhanceMode: setEnhanceMode,
     dailyFortuneFor: dailyFortuneFor,
+    loadDailyType: loadDailyType,
+    dailyTypeLine: dailyTypeLine,
     openDeepSheet: openDeepSheet,
     openPaySheet: openPaySheet,
     installSheetHtml: installSheetHtml,

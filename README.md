@@ -25,7 +25,7 @@ python3 -m http.server 8765
 | `app.js` (v4) | 4선 심층 분석 6섹션(핵심 훅 2줄 · 시기별 흐름 3 · 강점 TOP 3 · 함정 패턴 2 · 실전 체크리스트 3 · 다음 선 연결 카드) + `styles.css` v4 (`.ds-hook`·`.ds-sec`·`.ds-next`·잠금 320px 미리보기) |
 | `app.js` | 해시 라우터(`#home #palm #daily #result #archive #compat #2027`), **4개 국어(KO·EN·JA·ZH)**, 데모 콘텐츠, localStorage 보관함, 1080×1350 캔버스 결과 카드, **사진 품질 체크·선명도 보정·손금 유형 직접 고르기(v2)**, **오늘의 손금 운세·결제 예정 시트·4선 심층 분석 업셀(v3)** |
 | `manifest.webmanifest` | PWA 매니페스트 (theme `#0B3B36`, standalone, 아이콘 4종) — 이름 `별별손금 — 정밀 손금 풀이` |
-| `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v14`, https에서만 등록) |
+| `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v15`, https에서만 등록) |
 | `icons/icon-192-v2.png` · `icon-512-v2.png` | 앱 아이콘 v2 (딥 에메랄드 → 틸 그라디언트 + 황금 열린 손바닥 + 별 스파클) |
 | `icons/apple-touch-icon-v2.png` · `favicon.png` | 180×180 터치 아이콘, 192×192 파비콘 |
 | `icons/icon-maskable-192-v2.png` · `icon-maskable-512-v2.png` | 마스커블용(안전 영역 확보된 풀블리드) |
@@ -101,6 +101,9 @@ python3 -m http.server 8765
 
 ## 검증 (Playwright · 390×844 모바일)
 
+- **v15 (`#daily` → `오늘의 손금 기운` 업그레이드 · 내 손금 유형 4종 · 오늘 빛나는 손바닥 구역 5대 언덕 · `sw` 캐시 v15) — 전 항목 통과**:
+  - 타이틀 `오늘의 손금 기운`(타고난 손금 × 오늘의 날씨가 만나는 포인트) · 홈 2×2 타일도 같은 이름으로 갱신 · `오늘의 손금 유형` 칩 4종(생명선 진한 형·재물선 곧은 형·두뇌선 직선 형·감정선 부드러운 형) — `bbsongeum_daily_type` 저장·새로고침 복원, 선택 즉시 `오늘의 한 줄` 교체(4유형 × 12키워드)
+  - `오늘 빛나는 손바닥 구역` 카드 — 목성구·태양구·수성구·금성구·월구 중 날짜 순환 1곳, 위치·뜻·오늘의 10초 지압/행동 루틴
 - **v14 (홈 하단 `매일 아침 손금 운세 알림` 이동 · PWA 홈 화면 추가 개선 · manifest 절대 경로 · `sw` 캐시 v14) — 전 항목 통과**:
   - `매일 아침 손금 운세 알림` 카드가 `#daily` → 홈(`view-home`) `내 보관함 → 별 나눠주기 → 매일 아침 손금 운세 알림 → 홈 화면에 추가 → 푸터` 순서(사주·타로와 동일), `bbsongeum_daily_notify` 저장/복원·시간 선택 유지
   - PWA: manifest `start_url` `/`·`scope` `/`·`id` `/`·아이콘 절대 경로, `<link rel="manifest">` `/manifest.webmanifest`, `beforeinstallprompt` 원탭 설치 버튼, Android 인앱/타 앱 미리보기 창은 `Chrome에서 열기`(intent) 안내
