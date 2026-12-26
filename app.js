@@ -164,6 +164,7 @@
       saveCard: '결과 카드 저장',
       saveArchive: '보관함에 저장',
       savedArchive: '보관함에 저장됨',
+      deepQuickTitle: "4선 심층 바로가기", deepQuickSub: "보고 싶은 선을 바로 열어요", deepQuickBadge: "⭐ 별 1개 · 990원", deepQuickNames: {life:"생명선", money:"재물선", head:"두뇌선", heart:"감정선"},
       goDeep: '4선 심층 분석',
       goDeepSub: '선별 별 1개 · 990원부터',
       retakePalm: '다른 손 다시 보기',
@@ -574,6 +575,7 @@
       saveCard: 'Save result card',
       saveArchive: 'Save to Archive',
       savedArchive: 'Saved to Archive',
+      deepQuickTitle: "Jump to a deep dive", deepQuickSub: "Tap a line to open it right away", deepQuickBadge: "⭐ 1 Star · ₩990", deepQuickNames: {life:"Life Line", money:"Wealth Line", head:"Head Line", heart:"Heart Line"},
       goDeep: 'Four-Line Deep Analysis',
       goDeepSub: '⭐ 1 Star · from ₩990',
       retakePalm: 'Retake the other hand',
@@ -984,6 +986,7 @@
       "saveCard": "結果カードを保存",
       "saveArchive": "保存ボックスに保存",
       "savedArchive": "保存ボックスに保存済み",
+      "deepQuickTitle": "4線の深掘りへすぐ", "deepQuickSub": "見たい線をすぐ開けます", "deepQuickBadge": "⭐ 星1個 · 990ウォン", "deepQuickNames": {"life":"生命線", "money":"財運線", "head":"頭脳線", "heart":"感情線"},
       "goDeep": "4本の深掘り分析",
       "goDeepSub": "線ごとに星1個 · 990ウォンから",
       "retakePalm": "別の手をもう一度見る",
@@ -1566,6 +1569,7 @@
       "saveCard": "儲存結果卡片",
       "saveArchive": "存到收藏庫",
       "savedArchive": "已存到收藏庫",
+      "deepQuickTitle": "4線深度快速打開", "deepQuickSub": "點一下就能直接打開想看的線", "deepQuickBadge": "⭐ 星星 1 顆 · 990 韓元", "deepQuickNames": {"life":"生命線", "money":"財運線", "head":"頭腦線", "heart":"感情線"},
       "goDeep": "4 線深度分析",
       "goDeepSub": "每線星星 1 顆 · 990 韓元起",
       "retakePalm": "重新看另一隻手",
@@ -2146,9 +2150,9 @@
           '선 옆에 가는 금이 나란히 가는 자리가 보여요. 다 쓰고 남는 돈을 모으는 방식보다, 들어오는 순간 먼저 떼어 두는 방식이 잘 맞아요.'
         ],
         flow: [
-          { when: '2027 정미년 상반기', text: '수입이 들어오는 경로를 한 번 점검하기 좋은 때예요. 3~4월에 고정 지출을 정리하고, 수입일 자동이체 비율을 10%에서 15%로 한 칸 올려 보세요.' },
+          { when: '2027 정미년 상반기', text: '수입 흐름을 재정비하기 좋은 시기예요. 3~4월에 매달 나가는 고정 지출(구독·통신비 등)을 먼저 점검하고, 월급이나 수입이 들어오는 날 저축으로 먼저 떼어 두는 ‘선저축’ 비율을 지금보다 조금(예: 10% → 15%) 올려 보세요.' },
           { when: '2027 정미년 하반기', text: '9~10월에 새 거래처나 부업 제안이 들어오기 쉬운 흐름이에요. 여름 전에 제안서 한 장을 준비해 두면 가을에 바로 쓸 수 있어요.' },
-          { when: '앞으로 3년 포인트', text: '2028년은 ‘모은 돈을 지키는 법을 배우는 해’, 2029년은 ‘작은 수입이 두 갈래로 늘어나는 해’예요. 비상금 3개월 치를 2027년 안에 마련해 두면 뒤가 든든해요.' }
+          { when: '앞으로 3년 포인트', text: '2028년은 ‘모은 돈을 지키는 법을 배우는 해’, 2029년은 ‘작은 수입이 두 갈래로 늘어나는 해’예요. 비상자금(갑작스러운 지출에 대비한 3개월 치 생활비)을 2027년 안에 마련해 두면 뒤가 든든해요.' }
         ],
         strengths: [
           { t: '새는 돈을 잡는 감각', d: '지출 내역을 한번 들여다보면 ‘이건 빠져도 되겠다’ 싶은 곳을 정확히 찾아내요.' },
@@ -2160,7 +2164,7 @@
           { when: '수입이 들어온 직후', t: '‘이 정도는 써도 되지’ 하고 지갑이 열려요', d: '들어온 날 바로 물건을 사면 그달 저축은 거의 늘 실패해요. 수입일에는 먼저 떼어 두고, 쇼핑은 사흘 뒤에 보세요.' }
         ],
         checklist: [
-          { t: '수입일 바로 10~20% 떼어 두기', d: '월급이나 수입이 들어오는 날, 다른 통장으로 자동이체 10~20%를 옮겨요. 눈에 안 보이면 잘 모여요.' },
+          { t: '수입일 ‘선저축’ 10~20% 먼저 떼어 두기', d: '월급이나 수입이 들어오는 날, 저축으로 먼저 떼어 두는 ‘선저축’ 10~20%를 다른 통장으로 자동이체해 두세요. 눈에 안 보이면 잘 모여요.' },
           { t: '3만 원 이상 결제는 하룻밤 묵히기', d: '장바구니에 담고 하루만 기다려 보세요. 다음 날에도 갖고 싶으면 그때 사도 늦지 않아요.' },
           { t: '2027 봄·가을 새 제안 준비', d: '작은 부업이나 제안서 한 장을 봄 전에 써 두세요. 가을의 기회는 준비된 사람에게 먼저 와요.' }
         ],
@@ -2284,9 +2288,9 @@
           'A fine line runs alongside it. Saving what is left at the end of the month suits you less than setting money aside the moment it arrives.'
         ],
         flow: [
-          { when: 'First half of 2027 (Jeongmi year)', text: 'A good time to review where your income comes from. In March–April, tidy your fixed costs and raise your payday transfer from 10% to 15%.' },
+          { when: 'First half of 2027 (Jeongmi year)', text: 'A good time to put your income flow back in order. In March–April, review your fixed monthly costs (subscriptions, phone bills and the like) first, then raise your pay-yourself-first saving (money moved to savings on the day income arrives) just a little — for example, from 10% to 15%.' },
           { when: 'Second half of 2027', text: 'September–October is a current where new clients or side offers arrive easily. Prepare a one-page proposal before summer and you can use it right away in autumn.' },
-          { when: 'Next three years', text: '2028 teaches you how to protect what you saved; 2029 brings a second stream of small income. Put three months of emergency savings in place during 2027 and the road behind you gets solid.' }
+          { when: 'Next three years', text: '2028 teaches you how to protect what you saved; 2029 brings a second stream of small income. Build an emergency fund (three months of living costs set aside for surprise expenses) during 2027 and the road behind you gets solid.' }
         ],
         strengths: [
           { t: 'A nose for leaks', d: 'Look once at your spending list and you spot exactly what can be cut.' },
@@ -2298,7 +2302,7 @@
           { when: 'Right after income arrives', t: '“This much is fine” — the wallet opens', d: 'Buy something the day money comes in and that month’s saving nearly always fails. On payday, set money aside first and look at the shopping three days later.' }
         ],
         checklist: [
-          { t: 'Move 10–20% aside on the day income arrives', d: 'On payday, transfer 10–20% to another account automatically. Out of sight saves best.' },
+          { t: 'Move 10–20% to savings on payday — pay yourself first', d: 'On the day your salary or income arrives, automatically transfer 10–20% to a savings account first (pay-yourself-first saving). Out of sight saves best.' },
           { t: 'Let payments over ₩30,000 wait overnight', d: 'Put it in the cart and wait one day. If you still want it tomorrow, buying then is not too late.' },
           { t: 'Prepare one new proposal for spring or autumn 2027', d: 'Write one side project or one-page proposal before spring. Autumn’s chance comes to people who prepared.' }
         ],
@@ -2473,7 +2477,7 @@
         "flow": [
             {
   "when": "2027 丁未年 上半期",
-  "text": "収入の入り口を見直すのにいい時です。3〜4月に固定費を整理し、収入日の自動振替を10%から15%へ一段上げてみましょう。"
+  "text": "収入の流れを立て直すのにいい時期です。3〜4月に毎月の固定費（サブスク・通信費など）を先に見直し、給料や収入が入る日に先に貯金へ分ける「先取り貯蓄」の割合を今より少しだけ（例：10%→15%）上げてみましょう。"
 },
             {
   "when": "2027 丁未年 下半期",
@@ -2481,7 +2485,7 @@
 },
             {
   "when": "これから3年のポイント",
-  "text": "2028年は「貯めたお金を守る法を学ぶ年」、2029年は「小さな収入が二筋に増える年」です。生活費3か月分の非常用資金を2027年のうちに用意しておくと、後ろ盾がしっかりします。"
+  "text": "2028年は「貯めたお金を守る法を学ぶ年」、2029年は「小さな収入が二筋に増える年」です。生活防衛資金（急な出費に備える生活費3か月分）を2027年のうちに用意しておくと、後ろ盾がしっかりします。"
 }
         ],
         "strengths": [
@@ -2512,8 +2516,8 @@
         ],
         "checklist": [
             {
-  "t": "収入日にすぐ10〜20%を取り分ける",
-  "d": "給料や収入が入る日、別の口座へ10〜20%を自動振替します。見えなければよく貯まります。"
+  "t": "収入日に「先取り貯蓄」10〜20%を先に分ける",
+  "d": "給料や収入が入る日、先に貯金へ分ける「先取り貯蓄」10〜20%を別の口座へ自動振替しておきましょう。見えなければよく貯まります。"
 },
             {
   "t": "3万ウォン以上の決済は一晩寝かせる",
@@ -2784,7 +2788,7 @@
         "flow": [
             {
   "when": "2027 丁未年 上半年",
-  "text": "很適合檢視一下收入進來的路徑。3～4 月整理固定支出，把發薪日自動轉帳比例從 10% 調高一格到 15% 吧。"
+  "text": "很適合把收入流重新整理好的時機。3～4 月先檢查一次每月固定開銷（訂閱、電信費等），再把發薪或收入進帳當天先存起來的「先儲蓄」比例，比現在稍微調高一點（例如從 10% 調到 15%）。"
 },
             {
   "when": "2027 丁未年 下半年",
@@ -2792,7 +2796,7 @@
 },
             {
   "when": "未來 3 年重點",
-  "text": "2028 年是「學會守住存下來的錢的一年」，2029 年是「小收入分成兩路增加的一年」。2027 年內先備好 3 個月生活費的緊急預備金，後面就會踏實。"
+  "text": "2028 年是「學會守住存下來的錢的一年」，2029 年是「小收入分成兩路增加的一年」。2027 年內先備好緊急預備金（為突然支出準備的 3 個月生活費），後面就會踏實。"
 }
         ],
         "strengths": [
@@ -2823,8 +2827,8 @@
         ],
         "checklist": [
             {
-  "t": "收入日馬上扣下 10～20%",
-  "d": "薪水或收入入帳那天，自動轉帳 10～20% 到另一個帳戶。看不到就存得住。"
+  "t": "收入日先扣下「先儲蓄」10～20%",
+  "d": "發薪或收入入帳那天，先把要存起來的「先儲蓄」10～20% 自動轉帳到另一個帳戶。看不到就存得住。"
 },
             {
   "t": "3 萬韓元以上消費先放一晚",
@@ -4295,6 +4299,33 @@
     '</section>';
   }
 
+  function deepQuickHtml() {
+    var t = T[state.lang];
+    var data = DEEP[state.lang];
+    var names = t.deepQuickNames || {};
+    var cards = DEEP_KEYS.map(function (k) {
+      var it = data[k];
+      return '<button class="dq-btn dq-' + k + '" type="button" data-deep-quick="' + k + '">' +
+        '<span class="dq-ico" aria-hidden="true">' + it.emoji + '</span>' +
+        '<strong class="dq-name">' + esc(names[k] || it.name) + '</strong>' +
+        '<span class="dq-desc">' + esc(it.desc) + '</span>' +
+        '<span class="dq-badge">' + esc(t.deepQuickBadge) + '</span>' +
+      '</button>';
+    }).join('');
+    return '<section class="deep-quick" id="deepQuick" aria-labelledby="deepQuickTitle">' +
+      '<div class="dq-head">' +
+        '<h2 class="dq-title" id="deepQuickTitle">' + esc(t.deepQuickTitle) + '</h2>' +
+        '<span class="dq-sub">' + esc(t.deepQuickSub) + '</span>' +
+      '</div>' +
+      '<div class="dq-grid">' + cards + '</div>' +
+    '</section>';
+  }
+  function bindDeepQuick() {
+    $$('#deepQuick [data-deep-quick]').forEach(function (b) {
+      b.addEventListener('click', function () { openDeepSheet(b.getAttribute('data-deep-quick')); });
+    });
+  }
+
   function bindDeepUpsell() {
     $$('#deepUpsell [data-deep]').forEach(function (b) {
       b.addEventListener('click', function () { openDeepSheet(b.getAttribute('data-deep')); });
@@ -4473,6 +4504,7 @@
         '<p class="res-summary">“' + esc(r.summary) + '”</p>' +
         (isManual && r.manual ? manualPickedHtml(r) : '') +
       '</article>' +
+      deepQuickHtml() +
       '<div class="sec-head"><h2>' + esc(t.palmBreakTitle) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
       '<div class="breakdown">' +
         r.lines.map(function (ln) {
@@ -4508,6 +4540,7 @@
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     bindDeepUpsell();
+    bindDeepQuick();
   }
 
   function saveResultToArchive() {
