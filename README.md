@@ -25,7 +25,7 @@ python3 -m http.server 8765
 | `app.js` (v4) | 4선 심층 분석 6섹션(핵심 훅 2줄 · 시기별 흐름 3 · 강점 TOP 3 · 함정 패턴 2 · 실전 체크리스트 3 · 다음 선 연결 카드) + `styles.css` v4 (`.ds-hook`·`.ds-sec`·`.ds-next`·잠금 320px 미리보기) |
 | `app.js` | 해시 라우터(`#home #palm #daily #result #archive #compat #2027`), **4개 국어(KO·EN·JA·ZH)**, 데모 콘텐츠, localStorage 보관함, 1080×1350 캔버스 결과 카드, **사진 품질 체크·선명도 보정·손금 유형 직접 고르기(v2)**, **오늘의 손금 운세·결제 예정 시트·4선 심층 분석 업셀(v3)** |
 | `manifest.webmanifest` | PWA 매니페스트 (theme `#0B3B36`, standalone, 아이콘 4종) — 이름 `별별손금 — 정밀 손금 풀이` |
-| `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v11`, https에서만 등록) |
+| `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v12`, https에서만 등록) |
 | `icons/icon-192-v2.png` · `icon-512-v2.png` | 앱 아이콘 v2 (딥 에메랄드 → 틸 그라디언트 + 황금 열린 손바닥 + 별 스파클) |
 | `icons/apple-touch-icon-v2.png` · `favicon.png` | 180×180 터치 아이콘, 192×192 파비콘 |
 | `icons/icon-maskable-192-v2.png` · `icon-maskable-512-v2.png` | 마스커블용(안전 영역 확보된 풀블리드) |
@@ -101,6 +101,9 @@ python3 -m http.server 8765
 
 ## 검증 (Playwright · 390×844 모바일)
 
+- **v12 (이용약관 `3. 손금 사진 이용` 문구 정리 4개 국어 · `sw` 캐시 v12) — 전 항목 통과**:
+  - KO `본인의 손금(손바닥) 사진만 올려 주세요. 얼굴 사진 안 받음. 손금 사진은 분석 후 바로 삭제합니다.` / EN `Please upload only your own palm photo. No face photos accepted. Palm photos are deleted immediately after analysis.` / JA `ご本人の手相（手のひら）写真のみアップロードしてください。顔写真は不要です。手相写真は分析後すぐに削除します。` / ZH `請僅上傳您本人的手相（手掌）照片。不收人臉照片。手相照片於分析後立即刪除。`
+  - 기존 타인 사진 업로드 책임 문구·`손금 사진만 받아요` 등 중복 문구 제거, EN/JA/ZH 한글 잔여 0
 - **v11 (홈 히어로 슬림화 · 2×2 순서 교체 · 2027 타일 파스텔 · 2027 제목 2줄 · `#daily` 매일 아침 손금 운세 알림 · `sw` 캐시 v11) — 전 항목 통과** (`/workspace/tmp_palm_slim/verify_v11.py`, `local_v11.json` · 라이브 `live_v11.json`):
   - **홈 히어로**: `.hero-eyebrow`·`.hero-sub` DOM에서 제거, 메인 헤드라인 유지, 안심 알약 4개 국어(`사진 저장 안 함` · `No photos saved` · `写真は保存しません` · `不儲存照片`), 히어로 높이 236→137px
   - **2×2 첫 화면**: 390×844·360×800 × KO/EN/JA/ZH 첫 줄 `오늘의 손금 운세(무료)` 왼쪽 → `내 손금 정밀 풀이` 오른쪽, 둘째 줄 `손금 궁합`·`2027 정미년 / 운 흐름`(연한 세이지/민트 파스텔 타일) — 4장 모두 첫 화면 안(하단 666~704px), `2027 정미년`/`운 흐름` 2줄(JA `2027 丁未年`/`運の流れ`, ZH `2027 丁未年`/`運勢走向`, EN `2027 Flow`)
