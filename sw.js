@@ -1,5 +1,11 @@
-/* 별별손금 prototype service worker — offline app-shell cache */
-var CACHE = 'bbsongeum-shell-v2';
+/* 별별손금 service worker — network-first app shell with offline cache fallback
+ * - HTML(내비게이션) 및 같은 출처 앱 셸 요청은 항상 네트워크 우선으로 받아
+ *   수정본이 캐시 때문에 가려지지 않게 합니다. 오프라인(또는 네트워크 오류)일
+ *   때만 마지막으로 받아 둔 캐시로 폴백합니다.
+ * - 다른 출처(외부) 요청은 가로채지 않습니다.
+ * - v3: network-first 전환 + CSP/보안 메타 반영분이 즉시 보이도록 캐시 갱신.
+ */
+var CACHE = 'bbsongeum-shell-v3';
 var SHELL = [
   './',
   './index.html',
@@ -11,6 +17,8 @@ var SHELL = [
   './icons/icon-512-v2.png',
   './icons/apple-touch-icon-v2.png'
 ];
+var NETWORK_TIMEOUT_MS = 4000;
+var TIMEOUT = '__BBS_TIMEOUT__';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -28,31 +36,64 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function fromCache(req, isNavigate) {
+  return caches.open(CACHE).then(function (cache) {
+    /* 내비게이션 요청은 index.html 셸과 같은 내용이므로 쿼리스트링을 무시하고 찾습니다. */
+    return cache.match(req, { ignoreSearch: isNavigate }).then(function (hit) {
+      if (hit) return hit;
+      if (isNavigate) {
+        return cache.match('./index.html').then(function (idx) { return idx || cache.match('./'); });
+      }
+      return undefined;
+    });
+  }).catch(function () { return undefined; });
+}
+
+function storeOk(req, res, isNavigate) {
+  if (res && res.ok && res.type === 'basic') {
+    var copy = res.clone();
+    /* 내비게이션 응답은 해시(#home 등)가 붙은 요청 키를 남기지 않도록 항상 index.html 셸에 보관 */
+    var key = isNavigate ? './index.html' : req;
+    caches.open(CACHE).then(function (cache) { return cache.put(key, copy); }).catch(function () {});
+  }
+  return res;
+}
+
+function offlineResponse() {
+  return new Response(
+    '<!doctype html><html lang="ko"><meta charset="utf-8"><title>별별손금</title>' +
+    '<body style="font-family:sans-serif;text-align:center;padding:40px">오프라인 상태예요. 연결 후 다시 열어 주세요 ✋</body></html>',
+    { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+  );
+}
+
+function networkFirst(req, isNavigate) {
+  var network = fetch(req).then(function (res) { return storeOk(req, res, isNavigate); });
+  network.catch(function () {}); /* 타임아웃으로 캐시를 먼저 돌려준 뒤 생길 수 있는 unhandled rejection 방지 */
+
+  var timeout = new Promise(function (resolve) {
+    setTimeout(function () { resolve(TIMEOUT); }, NETWORK_TIMEOUT_MS);
+  });
+
+  return Promise.race([network, timeout]).then(function (winner) {
+    if (winner !== TIMEOUT) return winner;
+    /* 네트워크가 아주 느릴 때만 캐시로 먼저 응답 */
+    return fromCache(req, isNavigate).then(function (cached) { return cached || network; });
+  }).catch(function () {
+    return fromCache(req, isNavigate).then(function (cached) {
+      if (cached) return cached;
+      return offlineResponse();
+    });
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
-  var url = new URL(req.url);
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      caches.match('./index.html').then(function (cached) {
-        return cached || fetch(req);
-      })
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then(function (cached) {
-      if (cached) return cached;
-      return fetch(req).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
-        }
-        return res;
-      });
-    })
-  );
+  var isNavigate = req.mode === 'navigate';
+  event.respondWith(networkFirst(req, isNavigate));
 });
