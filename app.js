@@ -928,11 +928,19 @@
     if (bigBtn) bigBtn.addEventListener('click', toggleLargeText);
   }
 
+  function syncTopBigBtn() {
+    var topBtn = $('#topBigBtn');
+    if (topBtn) {
+      topBtn.setAttribute('aria-pressed', state.large ? 'true' : 'false');
+      topBtn.setAttribute('aria-label', T[state.lang].bigAria);
+    }
+  }
   function toggleLargeText() {
     var t = T[state.lang];
     state.large = !state.large;
     try { localStorage.setItem(LS.large, state.large ? '1' : '0'); } catch (e) {}
     document.documentElement.classList.toggle('large-text', state.large);
+    syncTopBigBtn();
     var btn = $('#bigTextBtn');
     if (btn) {
       btn.setAttribute('aria-checked', state.large ? 'true' : 'false');
@@ -2176,6 +2184,9 @@
     document.documentElement.lang = state.lang;
 
     $('#brandBtn').addEventListener('click', function () { go('home'); });
+    var topBig = $('#topBigBtn');
+    if (topBig) topBig.addEventListener('click', toggleLargeText);
+    syncTopBigBtn();
     $('#langBtn').addEventListener('click', toggleLang);
     $('#loginBtn').addEventListener('click', function () { openSheet('login'); });
     $('#sheetClose').addEventListener('click', closeSheet);
@@ -2198,10 +2209,24 @@
     });
 
     window.addEventListener('hashchange', applyView);
+    window.addEventListener('popstate', function () {
+      if (!$('#sheetBackdrop').hidden) {
+        closeSheet();
+        return;
+      }
+      var h = (location.hash || '').replace('#', '');
+      if (!h || VIEWS.indexOf(h) === -1) {
+        if (state.view && state.view !== 'home') go('home');
+        return;
+      }
+      applyView();
+    });
 
-    if (!location.hash || VIEWS.indexOf(location.hash.replace('#', '')) === -1) {
-      history.replaceState(null, '', '#home');
-    }
+    try {
+      if (!location.hash || VIEWS.indexOf(location.hash.replace('#', '')) === -1) {
+        history.replaceState({ view: 'home' }, '', '#home');
+      }
+    } catch (e) {}
     applyView();
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {

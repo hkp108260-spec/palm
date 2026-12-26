@@ -524,6 +524,12 @@ img { max-width: 100%; }
 .tag.soft { background: rgba(255, 255, 255, 0.13); color: #FFE3A8; border: 1px solid rgba(249, 207, 105, 0.3); }
 
 /* large text mode : 1-column extra-large cards */
+.bigtext-pill { font-weight: 800; letter-spacing: -0.02em; }
+.bigtext-pill[aria-pressed="true"] {
+  background: var(--emerald, #0B3B36);
+  color: #FFFDF7;
+  border-color: var(--emerald, #0B3B36);
+}
 html.large-text .menu-card {
   min-height: 140px;
   padding: 20px 18px 18px;
