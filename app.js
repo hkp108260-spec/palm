@@ -33,7 +33,8 @@
     manualPicks: { life: null, head: null, heart: null },
     result: null,
     saved: false,
-    lastCard: null
+    lastCard: null,
+    compat: { me: null, other: null } // 두 사람 손금 궁합 미리보기 — 메모리 전용, 저장 안 함
   };
 
   /* ---------------- tiny helpers ---------------- */
@@ -98,7 +99,7 @@
       y2027Desc: '손금으로 보는 새해 강점·주의점',
       tagFree: '무료',
       tagStar1: '⭐ 별 1개 · 990원',
-      tagCompat: '⭐ 별 1개 · 체험 가능',
+      tagCompat: '⭐ 별 2개 · 1,900원',
       tagY2027: '⭐ 별 1개 · 체험 가능',
       archiveTitle: '내 보관함',
       archiveDesc: function (n) { return n > 0 ? '저장한 풀이 ' + n + '개 · 사진은 저장 안 해요' : '저장한 풀이를 여기서 다시 볼 수 있어요'; },
@@ -197,6 +198,29 @@
         chip: '체험용 샘플',
         heading: '두 사람의 손금으로 보는 케미',
         sub: '한 사람은 먼저 웃고, 한 사람은 한 박자 늦게 웃는 조합',
+        priceBadge: '⭐ 별 2개 · 1,900원',
+        priceSub: '두 사람 손금 2장 비교 · 정식 오픈 시 결제 · 사진 저장 0',
+        slotsTitle: '두 사람 손금 2장',
+        slotMe: '내 손금',
+        slotMeSub: '먼저 내 손바닥 사진',
+        slotOther: '상대 손금',
+        slotOtherSub: '궁합 볼 상대의 손바닥 사진',
+        slotEmpty: '사진을 올리면 여기에 보여요',
+        cam: '촬영',
+        album: '앨범',
+        remove: '지우기',
+        photoAlt: '선택한 손금 사진 미리보기 (서버 전송 없음)',
+        previewChip: '내 기기에서만 미리 보기',
+        privacyLine: '손금 사진은 핸드폰 안에서만 미리 보기 · 분석이 끝나거나 페이지를 나가면 바로 삭제',
+        compare: '두 사람 궁합 비교하기',
+        compareSub: '⭐ 별 2개 · 1,900원 · 정식 오픈 시 결제',
+        comparedToast: '체험용 샘플로 두 사람 궁합을 풀었어요',
+        needBoth: '두 사람 손금 사진을 올리면 비교를 시작해요',
+        otherGuide: '상대 손금 사진을 올려 주세요',
+        payTitle: '⭐ 손금 궁합 · 결제 예정 안내',
+        payHeroPrice: '⭐ 별 2개 <small>(1,900원)</small>',
+        payHeroText: '정식 오픈 시 ⭐ 별 2개(1,900원)로 두 사람 손금 궁합이 열려요.',
+        payItems: ['내 손금 + 상대 손금 2장 비교', '손금 사진은 핸드폰 안에서만 미리 보기 · 저장 안 해요', '별별사주·별별타로와 같은 ⭐ 별 지갑을 함께 써요'],
         score: 87,
         summary: '손금은 서로 다른 리듬을 갖고 있어요. 한 사람이 챙기면 다른 사람이 편해지는 — 함께할수록 편안해지는 인연이에요.',
         bars: [
@@ -209,7 +233,8 @@
         cautionTitle: '조심할 것',
         cautionText: '피곤할 때 말이 짧아져요. 한 박자 쉬고 말해요',
         note: '정식 오픈 시 두 사람의 손금 사진으로 풀어드려요. 사진은 저장되지 않아요.',
-        btnPalm: '내 손금 먼저 보기'
+        btnPalm: '내 손금 먼저 보기',
+        btnOther: '다른 손금 보기'
       },
       /* 2027 */
       y2027: {
@@ -242,7 +267,7 @@
       sheetLoginTitle: '로그인',
       sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>정식 오픈 시 연결 예정이에요</h3><p>별별사주·별별타로와 같은 <strong>별별 계정</strong> 하나로 로그인할 수 있어요. 지금은 시안 체험이라 로그인 없이도 모든 메뉴를 눌러볼 수 있어요.</p></div><div class="auth-chips"><span>G Google</span><span>💬 카카오</span><span>✉️ 이메일</span></div><p class="sheet-small">정식 오픈 시 Supabase 인증으로 연결되고, ⭐ 별 지갑도 세 앱이 함께 써요.</p>',
       sheetTermsTitle: '이용약관',
-      sheetTermsBody: '<h3>1. 서비스 성격</h3><p>별별손금은 전통 해석에 기반한 재미와 자기 성찰용 콘텐츠예요. 의학적·과학적 진단이나 법률·투자 조언이 아니에요.</p><h3>2. 이용과 요금</h3><p>만 14세 이상 누구나 오늘의 손금 운세(무료)와 체험용 샘플을 이용할 수 있어요. 내 손금 정밀 풀이는 ⭐ 별 1개(990원)로 열려요(정식 오픈 시). 4선 심층 분석은 선별 각 ⭐ 별 1개(990원), 4선 전체 묶음은 ⭐ 별 2개(1,900원)예요. 별은 10+1개 9,900원으로 충전해요.</p><h3>3. 손금 사진 이용</h3><p>본인의 손금(손바닥) 사진만 올려 주세요. 얼굴 사진 안 받음 — 손금 사진만 받아요. 타인의 사진을 무단으로 올리면 책임은 올린 사람에게 있어요.</p><h3>4. 책임의 한계</h3><p>풀이 결과를 참고한 결정과 그 결과는 이용자 본인의 몫이에요.</p><h3>5. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 약관 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
+      sheetTermsBody: '<h3>1. 서비스 성격</h3><p>별별손금은 전통 해석에 기반한 재미와 자기 성찰용 콘텐츠예요. 의학적·과학적 진단이나 법률·투자 조언이 아니에요.</p><h3>2. 이용과 요금</h3><p>만 14세 이상 누구나 오늘의 손금 운세(무료)와 체험용 샘플을 이용할 수 있어요. 내 손금 정밀 풀이는 ⭐ 별 1개(990원)로 열려요(정식 오픈 시). 4선 심층 분석은 선별 각 ⭐ 별 1개(990원), 4선 전체 묶음은 ⭐ 별 2개(1,900원)예요. 손금 궁합은 두 사람 손금 2장 비교로 ⭐ 별 2개(1,900원)예요. 별은 10+1개 9,900원으로 충전해요.</p><h3>3. 손금 사진 이용</h3><p>본인의 손금(손바닥) 사진만 올려 주세요. 얼굴 사진 안 받음 — 손금 사진만 받아요. 타인의 사진을 무단으로 올리면 책임은 올린 사람에게 있어요.</p><h3>4. 책임의 한계</h3><p>풀이 결과를 참고한 결정과 그 결과는 이용자 본인의 몫이에요.</p><h3>5. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 약관 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
       sheetPrivacyTitle: '개인정보처리방침',
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>얼굴 사진 안 받음 · 손금 사진 저장 0</strong><p>손금 사진은 서버에 저장하지 않습니다. 분석이 끝나는 순간 바로 사라져요. 결과 카드와 보관함에도 사진은 담기지 않아요.</p></div></div><h3>1. 손금 사진 처리</h3><ul><li>얼굴 사진 안 받음 — 손금(손바닥) 사진만 받아요.</li><li>선택한 손금 사진은 내 브라우저 안에서만 미리 보여요.</li><li>현재 시안 단계에서는 사진 파일이 서버로 전송·저장되지 않아요.</li><li>분석 직후와 페이지를 나가는 즉시 메모리에서 삭제돼요.</li><li>결과 카드(1080×1350)에는 풀이 결과만 담기고 사진은 들어가지 않아요.</li></ul><h3>2. 보관함</h3><ul><li>보관함에는 풀이 글자만 내 기기(localStorage)에 최대 50건 저장돼요.</li><li>사진은 보관함에 절대 저장되지 않아요.</li></ul><h3>3. 정식 오픈 시</h3><ul><li>실제 손금 사진 분석은 Google Gemini Vision API에 위탁하며, 전송한 손금 사진은 분석 직후 파기해요.</li><li>로그인 시 이메일 등 계정 정보를 Supabase에 안전하게 보관해요.</li></ul><h3>4. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
       sheetInviteTitle: '별 나눠주기',
@@ -465,7 +490,7 @@
       y2027Desc: 'Your year ahead: strengths & care points',
       tagFree: 'Free',
       tagStar1: '⭐ 1 Star · ₩990',
-      tagCompat: '⭐ 1 Star · Trial',
+      tagCompat: '⭐ 2 Stars · ₩1,900',
       tagY2027: '⭐ 1 Star · Trial',
       archiveTitle: 'My Archive',
       archiveDesc: function (n) { return n > 0 ? n + ' saved reading' + (n > 1 ? 's' : '') + ' · no photos' : 'Your saved readings come back here'; },
@@ -558,6 +583,29 @@
         chip: 'Sample preview',
         heading: 'Chemistry read from two palms',
         sub: 'One smiles first, the other follows a beat later',
+        priceBadge: '⭐ 2 Stars · ₩1,900',
+        priceSub: 'Two palm photos compared · paid at launch · photos never stored',
+        slotsTitle: 'Two palms, two photos',
+        slotMe: 'My palm',
+        slotMeSub: 'Your own palm photo first',
+        slotOther: 'Their palm',
+        slotOtherSub: 'The other person’s palm photo',
+        slotEmpty: 'Your photo shows up here',
+        cam: 'Camera',
+        album: 'Album',
+        remove: 'Remove',
+        photoAlt: 'Preview of the chosen palm photo (never uploaded)',
+        previewChip: 'Preview on this device only',
+        privacyLine: 'Palm photos are previewed on your phone only · deleted right after analysis or when you leave the page',
+        compare: 'Compare two palms',
+        compareSub: '⭐ 2 Stars · ₩1,900 · paid at launch',
+        comparedToast: 'Read your palm match with the sample preview',
+        needBoth: 'Add both palm photos to start the comparison',
+        otherGuide: 'Add the other person’s palm photo',
+        payTitle: '⭐ Palm Match · Planned payment notice',
+        payHeroPrice: '⭐ 2 Stars <small>(₩1,900)</small>',
+        payHeroText: 'At launch, the two-palm match opens for ⭐ 2 Stars (₩1,900).',
+        payItems: ['My palm + their palm, two photos compared', 'Palm photos preview on your phone only · never stored', 'Shares the same ⭐ Star wallet as Byeolbyeol Saju and Tarot'],
         score: 87,
         summary: 'Your palms keep different rhythms. When one takes care, the other relaxes — a bond that gets more comfortable with time.',
         bars: [
@@ -570,7 +618,8 @@
         cautionTitle: 'Mind this',
         cautionText: 'Words get short when tired. Pause a beat before speaking',
         note: 'At launch, read it with both people’s palm photos. Photos are never stored.',
-        btnPalm: 'My palm reading first'
+        btnPalm: 'My palm reading first',
+        btnOther: 'See another palm'
       },
       y2027: {
         eyebrow: '🐑 2027 Flow · Year of the Goat',
@@ -601,7 +650,7 @@
       sheetLoginTitle: 'Sign in',
       sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>Connected at official launch</h3><p>One <strong>Byeolbyeol account</strong> signs you in to Byeolbyeol Saju, Byeolbyeol Tarot and Byeolbyeol Palm. This is a draft, so every menu works without signing in.</p></div><div class="auth-chips"><span>G Google</span><span>💬 Kakao</span><span>✉️ Email</span></div><p class="sheet-small">At launch this connects through Supabase auth, and the ⭐ Star wallet is shared by all three apps.</p>',
       sheetTermsTitle: 'Terms of Use',
-      sheetTermsBody: '<h3>1. Nature of the service</h3><p>Byeolbyeol Palm is fun, self-reflective content based on traditional interpretation. It is not medical, scientific, legal or investment advice.</p><h3>2. Use and pricing</h3><p>Anyone aged 14 or older can use Today’s Palm Fortune (free) and the trial samples. My Precision Palm Reading opens with ⭐ 1 Star (₩990) at launch. Deep dives are ⭐ 1 Star (₩990) per line, or ⭐ 2 Stars (₩1,900) for all four in one bundle. Stars top up at 10+1 for ₩9,900.</p><h3>3. Palm photos</h3><p>Upload only your own palm photo. No face photos — we only accept palm photos. You are responsible for photos of others you upload without permission.</p><h3>4. Limitation of liability</h3><p>Decisions made with the reading and their outcomes are the user’s own.</p><h3>5. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft terms for this prototype; final wording will be reviewed before launch.</p>',
+      sheetTermsBody: '<h3>1. Nature of the service</h3><p>Byeolbyeol Palm is fun, self-reflective content based on traditional interpretation. It is not medical, scientific, legal or investment advice.</p><h3>2. Use and pricing</h3><p>Anyone aged 14 or older can use Today’s Palm Fortune (free) and the trial samples. My Precision Palm Reading opens with ⭐ 1 Star (₩990) at launch. Deep dives are ⭐ 1 Star (₩990) per line, or ⭐ 2 Stars (₩1,900) for all four in one bundle. Palm Match compares two palms for ⭐ 2 Stars (₩1,900). Stars top up at 10+1 for ₩9,900.</p><h3>3. Palm photos</h3><p>Upload only your own palm photo. No face photos — we only accept palm photos. You are responsible for photos of others you upload without permission.</p><h3>4. Limitation of liability</h3><p>Decisions made with the reading and their outcomes are the user’s own.</p><h3>5. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft terms for this prototype; final wording will be reviewed before launch.</p>',
       sheetPrivacyTitle: 'Privacy Policy',
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>No face photos · 0 palm photos stored</strong><p>Palm photos are never stored on a server. They vanish the moment the reading ends. Neither the result card nor the archive holds a photo.</p></div></div><h3>1. Palm photo handling</h3><ul><li>No face photos — we only accept palm (hand) photos.</li><li>Your selected palm photo is previewed inside your browser only.</li><li>In this draft, the photo file is never sent to or stored on a server.</li><li>It is removed from memory right after the reading and as soon as you leave the page.</li><li>The result card (1080×1350) contains only the reading, never the photo.</li></ul><h3>2. Archive</h3><ul><li>The archive stores reading text only, on your device (localStorage), up to 50 items.</li><li>Photos are never saved in the archive.</li></ul><h3>3. At official launch</h3><ul><li>Real palm photo analysis will be entrusted to the Google Gemini Vision API, and photos sent are discarded right after analysis.</li><li>On sign-in, account details such as email are kept securely in Supabase.</li></ul><h3>4. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft policy for this prototype; final wording will be reviewed before launch.</p>',
       sheetInviteTitle: 'Share a Star',
@@ -824,7 +873,7 @@
       "y2027Desc": "手相で見る新年の強み・注意点",
       "tagFree": "無料",
       "tagStar1": "⭐ 星1個 · 990ウォン",
-      "tagCompat": "⭐ 星1個 · 体験可",
+      "tagCompat": "⭐ 星2個 · 1,900ウォン",
       "tagY2027": "⭐ 星1個 · 体験可",
       "archiveTitle": "保存ボックス",
       "archiveDesc": function (n) { return n > 0 ? '保存した鑑定 ' + n + '件 · 写真は保存しません' : '保存した鑑定はここでいつでも読み返せます'; },
@@ -922,6 +971,29 @@
         "chip": "お試しサンプル",
         "heading": "二人の手相で見る相性",
         "sub": "一人は先に笑い、一人はワンテンポ遅れて笑う組み合わせ",
+        "priceBadge": "⭐ 星2個 · 1,900ウォン",
+        "priceSub": "二人の手相2枚を比較 · 正式オープン時に決済 · 写真保存0",
+        "slotsTitle": "二人の手相2枚",
+        "slotMe": "自分の手相",
+        "slotMeSub": "まず自分の手のひら写真",
+        "slotOther": "相手の手相",
+        "slotOtherSub": "相性を見る相手の手のひら写真",
+        "slotEmpty": "写真を追加するとここに表示されます",
+        "cam": "撮影",
+        "album": "アルバム",
+        "remove": "削除",
+        "photoAlt": "選んだ手相写真のプレビュー（サーバー送信なし）",
+        "previewChip": "この端末だけのプレビュー",
+        "privacyLine": "手相写真はスマホの中だけでプレビュー · 分析後またはページを離れるとすぐ削除",
+        "compare": "二人の相性を比較する",
+        "compareSub": "⭐ 星2個 · 1,900ウォン · 正式オープン時に決済",
+        "comparedToast": "お試しサンプルで二人の手相相性を読み解きました",
+        "needBoth": "二人の手相写真を追加すると比較を始めます",
+        "otherGuide": "相手の手相写真を追加してください",
+        "payTitle": "⭐ 手相相性 · 決済予定のご案内",
+        "payHeroPrice": "⭐ 星2個 <small>(1,900ウォン)</small>",
+        "payHeroText": "正式オープン時は ⭐ 星2個（1,900ウォン）で二人の手相相性がひらきます。",
+        "payItems": ["自分の手相＋相手の手相、2枚を比較", "手相写真はスマホの中だけでプレビュー · 保存しません", "星々四柱・星々タロットと同じ ⭐ 星ウォレットを共有"],
         "score": 87,
         "summary": "手相はお互いに違うリズムを持っています。片方が気づかうともう片方が楽になる — 一緒にいるほど心地よくなる縁です。",
         "bars": [
@@ -946,7 +1018,8 @@
         "cautionTitle": "気をつけること",
         "cautionText": "疲れていると言葉が短くなります。ワンテンポおいてから話しましょう",
         "note": "正式オープン時は二人の手相写真で読み解きます。写真は保存されません。",
-        "btnPalm": "自分の手相を先に見る"
+        "btnPalm": "自分の手相を先に見る",
+        "btnOther": "別の手相を見る"
       },
       "y2027": {
         "eyebrow": "🐑 2027 丁未年の運の流れ",
@@ -986,7 +1059,7 @@
       "sheetLoginTitle": "ログイン",
       "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式オープン時に連携予定です</h3><p>星々四柱・星々タロットと同じ<strong>星々アカウント</strong>ひとつでログインできます。いまは試作体験なので、ログインなしでもすべてのメニューを試せます。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ メール</span></div><p class=\"sheet-small\">正式オープン時はSupabase認証で連携し、⭐ 星ウォレットも3つのアプリで共通です。</p>",
       "sheetTermsTitle": "利用規約",
-      "sheetTermsBody": "<h3>1. サービスの性質</h3><p>星々手相は伝統的な解釈に基づく楽しみと自己省察のためのコンテンツです。医学的・科学的な診断や法律・投資の助言ではありません。</p><h3>2. 利用と料金</h3><p>満14歳以上の方ならどなたでも、今日の手相運勢（無料）とお試しサンプルを利用できます。自分の手相精密鑑定は ⭐ 星1個（990ウォン）でひらきます（正式オープン時）。4本の深掘り分析は線ごとに各 ⭐ 星1個（990ウォン）、4本まとめると ⭐ 星2個（1,900ウォン）です。星は10+1個9,900ウォンでチャージします。</p><h3>3. 手相写真の利用</h3><p>ご本人の手相（手のひら）写真だけをアップロードしてください。顔写真は不要 — 手相写真だけを受け付けます。他人の写真を無断でアップロードした場合の責任はアップロードした方にあります。</p><h3>4. 責任の限界</h3><p>鑑定結果を参考にした決定とその結果はご利用者ご本人の責任です。</p><h3>5. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の規約例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
+      "sheetTermsBody": "<h3>1. サービスの性質</h3><p>星々手相は伝統的な解釈に基づく楽しみと自己省察のためのコンテンツです。医学的・科学的な診断や法律・投資の助言ではありません。</p><h3>2. 利用と料金</h3><p>満14歳以上の方ならどなたでも、今日の手相運勢（無料）とお試しサンプルを利用できます。自分の手相精密鑑定は ⭐ 星1個（990ウォン）でひらきます（正式オープン時）。4本の深掘り分析は線ごとに各 ⭐ 星1個（990ウォン）、4本まとめると ⭐ 星2個（1,900ウォン）です。手相相性は二人の手相2枚の比較で ⭐ 星2個（1,900ウォン）です。星は10+1個9,900ウォンでチャージします。</p><h3>3. 手相写真の利用</h3><p>ご本人の手相（手のひら）写真だけをアップロードしてください。顔写真は不要 — 手相写真だけを受け付けます。他人の写真を無断でアップロードした場合の責任はアップロードした方にあります。</p><h3>4. 責任の限界</h3><p>鑑定結果を参考にした決定とその結果はご利用者ご本人の責任です。</p><h3>5. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の規約例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
       "sheetPrivacyTitle": "プライバシーポリシー",
       "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>顔写真は不要 · 手相写真の保存は0</strong><p>手相写真はサーバーに保存しません。分析が終わる瞬間にすぐ消えます。結果カードや保存ボックスにも写真は入りません。</p></div></div><h3>1. 手相写真の扱い</h3><ul><li>顔写真は不要 — 手相（手のひら）写真だけを受け付けます。</li><li>選んだ手相写真はご自身のブラウザの中だけでプレビューされます。</li><li>現在の試作段階では、写真ファイルがサーバーに送信・保存されることはありません。</li><li>分析直後、ページを離れた瞬間にメモリから削除されます。</li><li>結果カード（1080×1350）に入るのは鑑定結果だけで、写真は入りません。</li></ul><h3>2. 保存ボックス</h3><ul><li>保存ボックスには鑑定の文字だけを端末（localStorage）に最大50件保存します。</li><li>写真が保存ボックスに保存されることは決してありません。</li></ul><h3>3. 正式オープン時</h3><ul><li>実際の手相写真の分析はGoogle Gemini Vision APIに委託し、送信した手相写真は分析直後に破棄します。</li><li>ログイン時はメールなどのアカウント情報をSupabaseに安全に保管します。</li></ul><h3>4. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
       "sheetInviteTitle": "星をシェア",
@@ -1360,7 +1433,7 @@
       "y2027Desc": "從手相看新一年的強項與留意處",
       "tagFree": "免費",
       "tagStar1": "⭐ 星星 1 顆 · 990 韓元",
-      "tagCompat": "⭐ 星星 1 顆 · 可體驗",
+      "tagCompat": "⭐ 星星 2 顆 · 1,900 韓元",
       "tagY2027": "⭐ 星星 1 顆 · 可體驗",
       "archiveTitle": "我的收藏庫",
       "archiveDesc": function (n) { return n > 0 ? '已儲存的解讀 ' + n + ' 則 · 不儲存照片' : '已儲存的解讀可以在這裡再看一次'; },
@@ -1458,6 +1531,29 @@
         "chip": "體驗用樣本",
         "heading": "從兩個人的手相看默契",
         "sub": "一個人先笑，另一個人慢半拍跟著笑的組合",
+        "priceBadge": "⭐ 星星 2 顆 · 1,900 韓元",
+        "priceSub": "兩個人的手相 2 張比較 · 正式上線時付費 · 照片儲存 0",
+        "slotsTitle": "兩個人的手相 2 張",
+        "slotMe": "我的手相",
+        "slotMeSub": "先放自己的手心照片",
+        "slotOther": "對方的手相",
+        "slotOtherSub": "要看速配的對方手心照片",
+        "slotEmpty": "加上照片就會顯示在這裡",
+        "cam": "拍照",
+        "album": "相簿",
+        "remove": "移除",
+        "photoAlt": "所選手相照片預覽（不會上傳伺服器）",
+        "previewChip": "只在自己裝置上預覽",
+        "privacyLine": "手相照片只在自己手機上預覽 · 分析結束或離開頁面就立即刪除",
+        "compare": "比較兩人的速配",
+        "compareSub": "⭐ 星星 2 顆 · 1,900 韓元 · 正式上線時付費",
+        "comparedToast": "已用體驗樣本解讀兩人的手相速配",
+        "needBoth": "加上兩個人的手相照片就能開始比較",
+        "otherGuide": "請加上對方的手相照片",
+        "payTitle": "⭐ 手相速配 · 付款預告",
+        "payHeroPrice": "⭐ 星星 2 顆 <small>(1,900 韓元)</small>",
+        "payHeroText": "正式上線時以 ⭐ 星星 2 顆（1,900 韓元）開啟兩個人的手相速配。",
+        "payItems": ["我的手相＋對方的手相，2 張比較", "手相照片只在自己手機上預覽 · 不會儲存", "與星辰八字、星辰塔羅共用同一個 ⭐ 星星錢包"],
         "score": 87,
         "summary": "兩人的手相有著不同的節奏。一方多照顧一點，另一方就輕鬆一些——是越相處越自在的緣分。",
         "bars": [
@@ -1482,7 +1578,8 @@
         "cautionTitle": "要留意的事",
         "cautionText": "累的時候話會變短。先停半拍再開口",
         "note": "正式上線時將用兩個人的手相照片解讀。照片不會被儲存。",
-        "btnPalm": "先看我的手相"
+        "btnPalm": "先看我的手相",
+        "btnOther": "看另一個人的手相"
       },
       "y2027": {
         "eyebrow": "🐑 2027 丁未年運勢走向",
@@ -1522,7 +1619,7 @@
       "sheetLoginTitle": "登入",
       "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式上線時將開放連結</h3><p>用與星辰八字・星辰塔羅相同的<strong>星辰帳號</strong>一個就能登入。目前是試作體驗，不用登入也能點開所有選單。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ 電子郵件</span></div><p class=\"sheet-small\">正式上線時會以 Supabase 驗證連結，⭐ 星星錢包也由三個 App 共用。</p>",
       "sheetTermsTitle": "服務條款",
-      "sheetTermsBody": "<h3>1. 服務性質</h3><p>星辰手相是依據傳統解讀、供娛樂與自我省思的內容。並非醫學或科學診斷，也不是法律或投資建議。</p><h3>2. 使用與費用</h3><p>年滿 14 歲者皆可使用今日手相運勢（免費）與體驗用樣本。我的精密手相解讀以 ⭐ 星星 1 顆（990 韓元）開啟（正式上線時）。4 線深度分析每線各 ⭐ 星星 1 顆（990 韓元），4 線全部合購為 ⭐ 星星 2 顆（1,900 韓元）。星星以 10+1 顆 9,900 韓元儲值。</p><h3>3. 手相照片使用</h3><p>請只上傳本人的手相（手心）照片。不收人臉照片——只接受手相照片。未經同意上傳他人照片的責任由上傳者自行承擔。</p><h3>4. 責任限制</h3><p>參考解讀結果所做的決定及其後果，由使用者本人承擔。</p><h3>5. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作條款範例，正式上線前將經專家審閱後確定。</p>",
+      "sheetTermsBody": "<h3>1. 服務性質</h3><p>星辰手相是依據傳統解讀、供娛樂與自我省思的內容。並非醫學或科學診斷，也不是法律或投資建議。</p><h3>2. 使用與費用</h3><p>年滿 14 歲者皆可使用今日手相運勢（免費）與體驗用樣本。我的精密手相解讀以 ⭐ 星星 1 顆（990 韓元）開啟（正式上線時）。4 線深度分析每線各 ⭐ 星星 1 顆（990 韓元），4 線全部合購為 ⭐ 星星 2 顆（1,900 韓元）。手相速配以兩個人的手相 2 張比較，為 ⭐ 星星 2 顆（1,900 韓元）。星星以 10+1 顆 9,900 韓元儲值。</p><h3>3. 手相照片使用</h3><p>請只上傳本人的手相（手心）照片。不收人臉照片——只接受手相照片。未經同意上傳他人照片的責任由上傳者自行承擔。</p><h3>4. 責任限制</h3><p>參考解讀結果所做的決定及其後果，由使用者本人承擔。</p><h3>5. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作條款範例，正式上線前將經專家審閱後確定。</p>",
       "sheetPrivacyTitle": "隱私權政策",
       "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>不收人臉照片 · 手相照片儲存 0</strong><p>手相照片不會存到伺服器。分析結束的瞬間就立即消失。結果卡片與收藏庫也不會放入照片。</p></div></div><h3>1. 手相照片處理</h3><ul><li>不收人臉照片——只接受手相（手心）照片。</li><li>所選的手相照片只會在自己的瀏覽器內預覽。</li><li>目前試作階段不會把照片檔傳送或儲存到伺服器。</li><li>分析後與離開頁面的瞬間，就會從記憶體中刪除。</li><li>結果卡片（1080×1350）只包含解讀結果，不會放入照片。</li></ul><h3>2. 收藏庫</h3><ul><li>收藏庫只把解讀文字存在自己的裝置（localStorage），最多 50 則。</li><li>照片絕對不會儲存在收藏庫。</li></ul><h3>3. 正式上線時</h3><ul><li>實際的手相照片分析會委託 Google Gemini Vision API，傳送的手相照片會在分析後立即銷毀。</li><li>登入時，電子郵件等帳號資訊會安全地保存在 Supabase。</li></ul><h3>4. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作範例，正式上線前將經專家審閱後確定。</p>",
       "sheetInviteTitle": "分享星星",
@@ -3906,7 +4003,7 @@
         '</div>' +
         '<div class="dc-cta">' +
           '<p>' + esc(d.ctaLead) + '</p>' +
-          '<button class="btn primary" type="button" data-go="palm" id="dailyPalmBtn">' + esc(d.ctaBtn) + '</button>' +
+          '<a class="btn primary" href="#palm" id="dailyPalmBtn">' + esc(d.ctaBtn) + '</a>' +
         '</div>' +
       '</article>' +
       '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
@@ -4511,7 +4608,7 @@
     var list = loadArchive();
     var body;
     if (!list.length) {
-      body = '<div class="empty-state"><span class="es-emoji" aria-hidden="true">🗂️</span><strong>' + esc(t.archiveEmpty) + '</strong><p>' + esc(t.archiveEmptySub) + '</p><button class="btn primary" type="button" data-go="palm">✋ ' + esc(t.archiveEmptyBtn) + '</button></div>';
+      body = '<div class="empty-state"><span class="es-emoji" aria-hidden="true">🗂️</span><strong>' + esc(t.archiveEmpty) + '</strong><p>' + esc(t.archiveEmptySub) + '</p><a class="btn primary" href="#palm">✋ ' + esc(t.archiveEmptyBtn) + '</a></div>';
     } else {
       body = '<div class="archive-list">' + list.map(function (src, idx) {
         var it = localizeStoredResult(src);
@@ -4560,6 +4657,64 @@
   /* =========================================================
      COMPAT VIEW
      ========================================================= */
+  function compatSlotHtml(key, title, sub, c) {
+    var ph = state.compat ? state.compat[key] : null;
+    return '<div class="compat-slot' + (ph ? ' has-photo' : '') + '" id="compatSlot-' + key + '" data-compat-slot="' + key + '">' +
+      '<div class="cs-head"><strong>' + esc(title) + '</strong><small>' + esc(sub) + '</small></div>' +
+      '<div class="cs-frame' + (ph ? ' has-photo' : '') + '">' +
+        (ph
+          ? '<img class="photo-img" src="' + ph.url + '" alt="' + esc(c.photoAlt) + '"><span class="photo-chip">' + esc(c.previewChip) + '</span>'
+          : '<span class="cs-placeholder" aria-hidden="true">' + (key === 'me' ? '✋' : '🤚') + '</span><span class="cs-empty">' + esc(c.slotEmpty) + '</span>') +
+      '</div>' +
+      '<div class="row2 cs-btns">' +
+        '<button class="btn soft" type="button" data-compat-pick="cam" data-slot="' + key + '">📷 ' + esc(c.cam) + '</button>' +
+        '<button class="btn soft" type="button" data-compat-pick="album" data-slot="' + key + '">🖼️ ' + esc(c.album) + '</button>' +
+      '</div>' +
+      (ph ? '<button class="btn ghost danger cs-rm" type="button" data-compat-remove="' + key + '">🗑 ' + esc(c.remove) + '</button>' : '') +
+    '</div>';
+  }
+
+  function setCompatPhoto(key, file) {
+    if (key !== 'me' && key !== 'other') return;
+    clearCompatPhoto(key);
+    state.compat[key] = { url: URL.createObjectURL(file), name: file.name || 'photo' };
+  }
+  function clearCompatPhoto(key) {
+    var p = state.compat && state.compat[key];
+    if (p && p.url) { try { URL.revokeObjectURL(p.url); } catch (e) {} }
+    if (state.compat) state.compat[key] = null;
+  }
+  function clearCompatPhotos() { clearCompatPhoto('me'); clearCompatPhoto('other'); }
+
+  function focusCompatSlot(key) {
+    var el = document.getElementById('compatSlot-' + (key === 'other' ? 'other' : 'me'));
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { el.scrollIntoView(); }
+    el.classList.remove('pulse');
+    void el.offsetWidth;
+    el.classList.add('pulse');
+    window.setTimeout(function () { el.classList.remove('pulse'); }, 1500);
+  }
+
+  function openCompatPaySheet(afterFn) {
+    var t = T[state.lang];
+    var c = t.compat;
+    var html =
+      '<div class="pay-hero"><span class="pay-emoji" aria-hidden="true">⭐</span><strong>' + c.payHeroPrice + '</strong><p>' + esc(c.payHeroText) + '</p></div>' +
+      '<p>' + t.payDraftNote + '</p>' +
+      '<ul class="pay-list">' + c.payItems.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<p class="sheet-small">' + esc(t.paySmall) + '</p>' +
+      '<div class="sheet-actions">' +
+        (afterFn ? '<button class="btn primary" type="button" id="compatPayContinueBtn">' + esc(t.payContinue) + '</button>' : '') +
+        '<button class="btn ghost" type="button" id="compatPayCloseBtn">' + esc(afterFn ? t.close : t.sheetOk) + '</button>' +
+      '</div>';
+    openSheetContent(c.payTitle, html);
+    var cont = document.getElementById('compatPayContinueBtn');
+    if (cont) cont.addEventListener('click', function () { closeSheet(); afterFn(); });
+    var cl = document.getElementById('compatPayCloseBtn');
+    if (cl) cl.addEventListener('click', closeSheet);
+  }
+
   function renderCompat() {
     var t = T[state.lang];
     var c = t.compat;
@@ -4570,36 +4725,107 @@
         '<h2 class="view-title">' + esc(c.heading) + '</h2>' +
         '<p class="view-sub">' + esc(c.sub) + '</p>' +
       '</div>' +
-      '<article class="res-hero">' +
-        '<div class="row" style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
-          '<span class="res-eyebrow">' + esc(c.chip) + '</span>' +
-          '<div class="score-ring" style="--p:' + c.score + ';width:78px;height:78px" role="img" aria-label="' + c.score + ' / 100"><div class="score-inner" style="width:62px;height:62px"><strong style="font-size:1.34rem">' + c.score + '</strong><small>' + esc(t.scoreSmall) + '</small></div></div>' +
+      '<button class="price-bar" id="compatPriceBar" type="button" aria-label="' + esc(c.priceBadge + ' · ' + c.priceSub) + '">' +
+        '<span class="price-pill">' + esc(c.priceBadge) + '</span>' +
+        '<span class="price-note">' + esc(c.priceSub) + '</span>' +
+        '<span class="price-arrow" aria-hidden="true">›</span>' +
+      '</button>' +
+      '<section class="compat-slots" id="compatSlots" aria-labelledby="compatSlotsTitle">' +
+        '<div class="sec-head"><h2 id="compatSlotsTitle">' + esc(c.slotsTitle) + '</h2><span>' + esc(c.priceBadge) + '</span></div>' +
+        '<div class="compat-grid">' +
+          compatSlotHtml('me', c.slotMe, c.slotMeSub, c) +
+          compatSlotHtml('other', c.slotOther, c.slotOtherSub, c) +
         '</div>' +
-        '<div class="duo-card" aria-hidden="true"><span class="duo-avatar">✋</span><span class="duo-heart">♥</span><span class="duo-avatar b">🤚</span></div>' +
-        '<p class="res-summary" style="border-top:1px solid rgba(249,207,105,0.22)">' + esc(c.summary) + '</p>' +
-      '</article>' +
-      '<div class="sec-head"><h2>' + esc(t.resCompatBars) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
-      '<div class="breakdown">' +
-        c.bars.map(function (b) {
-          return '<div class="line-card">' +
-            '<div class="line-head"><div class="line-name"><h3>' + esc(b.name) + '</h3></div><strong class="line-score">' + b.score + '</strong></div>' +
-            '<div class="bar"><span style="width:' + b.score + '%"></span></div>' +
-            '<p class="line-text">' + esc(b.text) + '</p>' +
-          '</div>';
-        }).join('') +
-      '</div>' +
-      '<div class="sec-list">' +
-        '<div class="strength-card"><span class="sc-mark" aria-hidden="true">✦</span><span><strong>' + esc(c.goodTitle) + '</strong><br>' + esc(c.goodText) + '</span></div>' +
-        '<div class="strength-card caution"><span class="sc-mark" aria-hidden="true">✦</span><span><strong>' + esc(c.cautionTitle) + '</strong><br>' + esc(c.cautionText) + '</span></div>' +
-      '</div>' +
-      '<div class="card-note">' + esc(c.note) + '</div>' +
+        '<p class="compat-privacy">🔒 ' + esc(c.privacyLine) + '</p>' +
+        '<button class="btn primary lg col" id="compatCompareBtn" type="button"><span>💞 ' + esc(c.compare) + '</span><small>' + esc(c.compareSub) + '</small></button>' +
+      '</section>' +
+      '<section id="compatResult" aria-label="' + esc(c.chip) + '">' +
+        '<article class="res-hero">' +
+          '<div class="row" style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+            '<span class="res-eyebrow">' + esc(c.chip) + '</span>' +
+            '<div class="score-ring" style="--p:' + c.score + ';width:78px;height:78px" role="img" aria-label="' + c.score + ' / 100"><div class="score-inner" style="width:62px;height:62px"><strong style="font-size:1.34rem">' + c.score + '</strong><small>' + esc(t.scoreSmall) + '</small></div></div>' +
+          '</div>' +
+          '<div class="duo-card" aria-hidden="true"><span class="duo-avatar">✋</span><span class="duo-heart">♥</span><span class="duo-avatar b">🤚</span></div>' +
+          '<p class="res-summary" style="border-top:1px solid rgba(249,207,105,0.22)">' + esc(c.summary) + '</p>' +
+        '</article>' +
+        '<div class="sec-head"><h2>' + esc(t.resCompatBars) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
+        '<div class="breakdown">' +
+          c.bars.map(function (b) {
+            return '<div class="line-card">' +
+              '<div class="line-head"><div class="line-name"><h3>' + esc(b.name) + '</h3></div><strong class="line-score">' + b.score + '</strong></div>' +
+              '<div class="bar"><span style="width:' + b.score + '%"></span></div>' +
+              '<p class="line-text">' + esc(b.text) + '</p>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+        '<div class="sec-list">' +
+          '<div class="strength-card"><span class="sc-mark" aria-hidden="true">✦</span><span><strong>' + esc(c.goodTitle) + '</strong><br>' + esc(c.goodText) + '</span></div>' +
+          '<div class="strength-card caution"><span class="sc-mark" aria-hidden="true">✦</span><span><strong>' + esc(c.cautionTitle) + '</strong><br>' + esc(c.cautionText) + '</span></div>' +
+        '</div>' +
+        '<div class="card-note">' + esc(c.note) + '</div>' +
+      '</section>' +
       '<div class="res-actions">' +
         '<div class="row2">' +
-          '<button class="btn soft" type="button" data-go="palm">✋ ' + esc(c.btnPalm) + '</button>' +
-          '<button class="btn soft" type="button" data-go="daily">✨ ' + esc(t.dailyTitle) + '</button>' +
+          '<a class="btn soft" href="#palm" id="compatPalmLink">✋ ' + esc(c.btnPalm) + '</a>' +
+          '<button class="btn soft" type="button" id="compatOtherBtn">💞 ' + esc(c.btnOther) + '</button>' +
         '</div>' +
       '</div>' +
-      '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
+      '<p class="disclaimer">' + esc(t.disclaimer) + '</p>' +
+      '<input type="file" id="compatCamInput" accept="image/*" capture="environment" hidden>' +
+      '<input type="file" id="compatAlbumInput" accept="image/*" hidden>';
+    bindCompat();
+  }
+
+  function bindCompat() {
+    var t = T[state.lang];
+    var c = t.compat;
+    var view = $('#view-compat');
+    if (!view) return;
+    var cam = $('#compatCamInput'), alb = $('#compatAlbumInput');
+    var pending = null;
+    $$('[data-compat-pick]', view).forEach(function (b) {
+      b.addEventListener('click', function () {
+        pending = b.getAttribute('data-slot') === 'other' ? 'other' : 'me';
+        var inp = b.getAttribute('data-compat-pick') === 'cam' ? cam : alb;
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+    });
+    var onFile = function (e) {
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!f || !pending) return;
+      if (f.type && f.type.indexOf('image/') !== 0) { toast(t.toastNotImage); return; }
+      setCompatPhoto(pending, f);
+      renderCompat();
+    };
+    if (cam) cam.addEventListener('change', onFile);
+    if (alb) alb.addEventListener('change', onFile);
+    $$('[data-compat-remove]', view).forEach(function (b) {
+      b.addEventListener('click', function () {
+        clearCompatPhoto(b.getAttribute('data-compat-remove') === 'other' ? 'other' : 'me');
+        renderCompat();
+      });
+    });
+    var priceBar = $('#compatPriceBar');
+    if (priceBar) priceBar.addEventListener('click', function () { openCompatPaySheet(null); });
+    var cmp = $('#compatCompareBtn');
+    if (cmp) cmp.addEventListener('click', function () {
+      if (!state.compat.me || !state.compat.other) {
+        toast(c.needBoth);
+        focusCompatSlot(!state.compat.me ? 'me' : 'other');
+        return;
+      }
+      openCompatPaySheet(function () {
+        var res = document.getElementById('compatResult');
+        if (res && res.scrollIntoView) { try { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { res.scrollIntoView(); } }
+        toast(c.comparedToast);
+      });
+    });
+    var otherBtn = $('#compatOtherBtn');
+    if (otherBtn) otherBtn.addEventListener('click', function () {
+      focusCompatSlot('other');
+      toast(c.otherGuide);
+    });
   }
 
   /* =========================================================
@@ -4643,8 +4869,8 @@
       '<div class="card-note">' + esc(y.note) + '</div>' +
       '<div class="res-actions">' +
         '<div class="row2">' +
-          '<button class="btn soft" type="button" data-go="palm">✋ ' + esc(y.btnPalm) + '</button>' +
-          '<button class="btn soft" type="button" data-go="daily">✨ ' + esc(t.dailyTitle) + '</button>' +
+          '<a class="btn soft" href="#palm" id="y2027PalmLink">✋ ' + esc(y.btnPalm) + '</a>' +
+          '<a class="btn soft" href="#daily" id="y2027DailyLink">✨ ' + esc(t.dailyTitle) + '</a>' +
         '</div>' +
       '</div>' +
       '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
@@ -4699,6 +4925,7 @@
     }
     var prev = state.view;
     if (prev && prev !== v && state.photo) clearPhoto();
+    if (prev && prev !== v) clearCompatPhotos();
     state.view = v;
 
     $$('#main > .view').forEach(function (el) { el.hidden = true; });
