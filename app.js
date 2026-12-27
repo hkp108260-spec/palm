@@ -493,6 +493,20 @@
           {"emoji": "🪐", "name": "토성구", "where": "중지 바로 아래", "meaning": "집중 · 정리 · 신중함", "variants": [{"kw": {"emoji": "🪐", "word": "한 우물 파기", "line": "여러 일을 벌이기보다 하나에 집중할 때 빛나는 날이에요. 방해되는 알림부터 잠깐 꺼 두세요."}, "action": "중지 아래 토성구를 엄지로 10초 지그시 눌러요. 숨을 고르고 오늘의 일 하나만 정해요.", "caution": "완벽하려다 시작도 못 하면 아까워요. 80%만 해도 충분해요.", "color": {"name": "웜 그레이", "hex": "#8C8375"}}, {"kw": {"emoji": "🗂️", "word": "깔끔한 정리", "line": "미뤄 둔 서류, 쌓인 메시지, 책상 위 작은 것들이 잘 정리되는 날이에요. 10분만 정리해도 속이 뻥 뚫려요."}, "action": "토성구를 10초 눌러 주고, 책상 위 한 곳만 3분 동안 정리해요.", "caution": "정리하다 추억에 빠지면 시간이 금방 가요. 타이머 10분을 맞춰요.", "color": {"name": "세이지 그레이", "hex": "#6B705C"}}, {"kw": {"emoji": "🧱", "word": "신중한 한 걸음", "line": "큰 결정보다 확인할 일이 많아질 수 있어요. 서두르지 않고 하나씩 점검하면 오히려 안정돼요."}, "action": "토성구를 10초 눌러 주고, 결정 전에 확인할 것 세 가지만 적어요.", "caution": "지나친 걱정은 오늘의 흐름을 막아요. 걱정은 적어 두고 잠깐 쉬어요.", "color": {"name": "차콜 그레이", "hex": "#4B5563"}}, {"kw": {"emoji": "⏳", "word": "차분한 마무리", "line": "시작보다 마무리가 잘 되는 날이에요. 미뤄 둔 일 하나를 오늘 끝내면 마음이 한결 편해져요."}, "action": "토성구를 10초 눌러 주고, 미뤄 둔 일 중 하나를 골라 15분만 해요.", "caution": "혼자 다 하려고 하지 말고, 막히면 주변에 한 번만 물어보세요.", "color": {"name": "올리브 그린", "hex": "#8CA86B"}}, {"kw": {"emoji": "📚", "word": "깊이 파기", "line": "겉핥기보다 한 주제를 깊이 들어가면 머리에 오래 남아요. 오늘 30분만 몰입해 보세요."}, "action": "토성구를 10초 눌러 주고, 집중할 일 하나와 시간 30분을 정해요.", "caution": "완벽한 준비만 하다 지치지 말고, 20분 뒤 일단 해 봐요.", "color": {"name": "어스 브라운", "hex": "#8C7A65"}}, {"kw": {"emoji": "🧹", "word": "비우는 정리", "line": "안 쓰는 물건 하나를 버리면 기분까지 정리돼요. 서랍 하나만 열어 봐요."}, "action": "토성구를 10초 누른 뒤, 서랍 하나를 열어 안 쓰는 것 하나를 골라요.", "caution": "버린다고 아쉬워하지 말고, 비운 자리에 무엇이 들어올지 상상해요.", "color": {"name": "스톤 그레이", "hex": "#7F8A8F"}}, {"kw": {"emoji": "🕰️", "word": "시간 지키기", "line": "시간 약속을 지키면 오늘 유난히 신뢰를 얻어요. 5분 일찍 나서 보세요."}, "action": "토성구를 10초 누르고, 오늘 약속 시간을 5분 앞당겨 알람을 맞춰요.", "caution": "늦어질 것 같으면 미리 한 줄만 알려 주세요. 그것만으로 충분해요.", "color": {"name": "딥 슬레이트", "hex": "#566370"}}, {"kw": {"emoji": "🔒", "word": "단단한 신뢰", "line": "말과 행동이 일치하면 사람들의 믿음이 쌓이는 날이에요. 작은 약속 하나를 꼭 지켜요."}, "action": "토성구를 10초 눌러 주고, 오늘 지킬 작은 약속 하나를 적어요.", "caution": "약속을 많이 잡으면 못 지켜요. 딱 하나만 골라요.", "color": {"name": "올리브 스톤", "hex": "#9AA37C"}}]}
         ],
         "cycleTag": "매주 같은 언덕 · 8주 순환 리딩",
+        "months": [
+          {"label": "1월", "emoji": "❄️", "line": "새해 첫 달 1월에는 작은 습관 하나를 손바닥에 새기듯 시작해 보세요."},
+          {"label": "2월", "emoji": "🌱", "line": "2월에는 겨우내 움츠렸던 마음을 풀고, 설레는 첫 계획을 한 줄 적어 보세요."},
+          {"label": "3월", "emoji": "🌸", "line": "3월에는 꽃이 피듯 미뤄 둔 인연과 약속에 먼저 봄 인사를 건네 보세요."},
+          {"label": "4월", "emoji": "🌿", "line": "4월에는 새로 자라는 풀처럼 작은 도전 하나를 천천히 키워 보세요."},
+          {"label": "5월", "emoji": "☀️", "line": "5월에는 환해진 햇살만큼 마음의 여유도 한 칸 넓혀 보세요."},
+          {"label": "6월", "emoji": "🏖️", "line": "6월에는 바쁜 일정 사이에 물가의 바람처럼 시원한 한숨을 넣어 두세요."},
+          {"label": "7월", "emoji": "🍉", "line": "7월에는 여름의 단물처럼 나를 달래 줄 작은 즐거움 하나를 챙겨 보세요."},
+          {"label": "8월", "emoji": "🌻", "line": "8월에는 해바라기처럼 한 방향을 바라보고 힘껏 피어나 보세요."},
+          {"label": "9월", "emoji": "🍂", "line": "9월에는 지나간 계절을 정리하듯, 손 안에 쌓인 일 하나를 가볍게 매듭지어 보세요."},
+          {"label": "10월", "emoji": "🍁", "line": "10월에는 단풍이 물들 듯 내 삶에 따뜻한 색을 한 가지 더해 보세요."},
+          {"label": "11월", "emoji": "🧣", "line": "11월에는 목도리처럼 포근한 말 한마디로 나와 곁을 감싸 주세요."},
+          {"label": "12월", "emoji": "🎄", "line": "한 해를 마무리하는 12월에는 빛났던 순간을 하나 더 챙겨 두세요."}
+        ],
         "evidenceTitle": "수상학 근거",
         "evidenceText": "동·서양 전통 수상학은 일주일 7요일을 손바닥의 7대 행성 언덕에 하나씩 짝지어요. 일요일=태양구(약지 아래), 월요일=월구(새끼손가락 아래 바깥쪽), 화요일=화성구(손바닥 안쪽), 수요일=수성구(새끼손가락 아래), 목요일=목성구(검지 아래), 금요일=금성구(엄지 아래), 토요일=토성구(중지 아래). 오늘 요일이 가리키는 언덕을 보면 그날 잘 흐르는 기운이 보인다고 해요.",
         mapHint: "손바닥의 7대 행성 언덕 · 눌러서 하나씩 살펴보기",
@@ -1052,6 +1066,20 @@
           {"emoji": "🪐", "name": "Mount of Saturn", "where": "Right below your middle finger", "meaning": "Focus · order · prudence", "variants": [{"kw": {"emoji": "🪐", "word": "Dig one well", "line": "The day shines when you focus on one thing instead of many. Turn off distracting notifications for now."}, "action": "Press the Saturn mount under your middle finger firmly with your thumb for 10 seconds. Breathe, then pick just one thing for today.", "caution": "Perfectionism can stop you from even starting. 80% is enough.", "color": {"name": "Warm Gray", "hex": "#8C8375"}}, {"kw": {"emoji": "🗂️", "word": "A clean sweep", "line": "Postponed paperwork, piled-up messages, small things on your desk sort out well today. Ten minutes of tidying clears your head."}, "action": "Press the Saturn mount for 10 seconds, then tidy one spot on your desk for three minutes.", "caution": "Nostalgia while tidying eats time. Set a 10-minute timer.", "color": {"name": "Sage Gray", "hex": "#6B705C"}}, {"kw": {"emoji": "🧱", "word": "One careful step", "line": "Things to double-check may multiply more than big decisions. Moving one at a time without rushing keeps you steady."}, "action": "Press the Saturn mount for 10 seconds and write up to three things to check before deciding.", "caution": "Excess worry blocks today’s flow. Note the worry, then rest a moment.", "color": {"name": "Charcoal Gray", "hex": "#4B5563"}}, {"kw": {"emoji": "⏳", "word": "A calm finish", "line": "Finishing works better than starting today. Complete one postponed task and your mind lightens."}, "action": "Press the Saturn mount for 10 seconds, pick one postponed task, and do just 15 minutes of it.", "caution": "Don’t try to do it all alone — ask around once if you get stuck.", "color": {"name": "Olive Green", "hex": "#8CA86B"}}, {"kw": {"emoji": "📚", "word": "Dig deep", "line": "Going deep on one topic sticks better than skimming. Immerse for just 30 minutes today."}, "action": "Press the Saturn mount for 10 seconds and pick one thing to focus on for 30 minutes.", "caution": "Don’t tire over perfect preparation — after 20 minutes, just try.", "color": {"name": "Earth Brown", "hex": "#8C7A65"}}, {"kw": {"emoji": "🧹", "word": "Clear it out", "line": "Tossing one unused thing clears your mood too. Open just one drawer."}, "action": "Press the Saturn mount for 10 seconds, open one drawer, and pick one thing you don’t use.", "caution": "Don’t mourn what you let go — imagine what fills the empty space.", "color": {"name": "Stone Gray", "hex": "#7F8A8F"}}, {"kw": {"emoji": "🕰️", "word": "Keep time", "line": "Keeping your time earns trust more than usual today. Leave five minutes early."}, "action": "Press the Saturn mount for 10 seconds and set an alarm 5 minutes before today’s appointment.", "caution": "If you’ll be late, send one line ahead. That alone is enough.", "color": {"name": "Deep Slate", "hex": "#566370"}}, {"kw": {"emoji": "🔒", "word": "Solid trust", "line": "When words match actions, trust builds today. Keep one small promise for sure."}, "action": "Press the Saturn mount for 10 seconds and write one small promise you’ll keep today.", "caution": "Too many promises can’t all be kept. Pick exactly one.", "color": {"name": "Olive Stone", "hex": "#9AA37C"}}]}
         ],
         "cycleTag": "Same mount each week · 8-week rotating reading",
+        "months": [
+          {"label": "Jan", "emoji": "❄️", "line": "In this first month of the new year, start one small habit as if carving it into your palm."},
+          {"label": "Feb", "emoji": "🌱", "line": "In February, shake off the winter hush and write one line of a plan that makes your heart flutter."},
+          {"label": "Mar", "emoji": "🌸", "line": "In March, as blossoms open, send a first spring hello to a bond or promise left waiting."},
+          {"label": "Apr", "emoji": "🌿", "line": "In April, like fresh grass, tend one small challenge gently and let it grow."},
+          {"label": "May", "emoji": "☀️", "line": "In May, let the brighter sun widen the spare room in your heart by one more step."},
+          {"label": "Jun", "emoji": "🏖️", "line": "In June, slip a cool breath between busy days, like a breeze off the water."},
+          {"label": "Jul", "emoji": "🍉", "line": "In July, pick one small joy sweet enough to refresh you, like a slice of summer fruit."},
+          {"label": "Aug", "emoji": "🌻", "line": "In August, face one direction like a sunflower and bloom with everything you have."},
+          {"label": "Sep", "emoji": "🍂", "line": "In September, tidy the season behind you and tie a light knot on one thing you have carried."},
+          {"label": "Oct", "emoji": "🍁", "line": "In October, as the leaves turn, add one more warm color to your days."},
+          {"label": "Nov", "emoji": "🧣", "line": "In November, wrap yourself and those near you in one cozy, scarf-warm word."},
+          {"label": "Dec", "emoji": "🎄", "line": "As December closes the year, tuck away one more moment that made you shine."}
+        ],
         "evidenceTitle": "Palmistry basis",
         "evidenceText": "Traditional Eastern and Western palmistry pairs each of the seven days with one of the seven planetary mounts of the palm. Sunday = Mount of Sun (under the ring finger), Monday = Mount of Moon (outer edge below the pinky), Tuesday = Mount of Mars (inner palm), Wednesday = Mount of Mercury (below the pinky), Thursday = Mount of Jupiter (under the index finger), Friday = Mount of Venus (below the thumb), Saturday = Mount of Saturn (under the middle finger). Reading the mount for today’s weekday shows the energy that flows best for the day.",
         mapHint: "The 7 planetary mounts of the palm · tap one to explore",
@@ -1625,6 +1653,20 @@
           {"emoji": "🪐", "name": "土星丘", "where": "中指のすぐ下", "meaning": "集中・整理・慎重さ", "variants": [{"kw": {"emoji": "🪐", "word": "一つに集中", "line": "いろいろ手を広げるより、一つに集中すると光る日。邪魔な通知からしばらく切っておきましょう。"}, "action": "中指の下の土星丘を親指で10秒じっくり押します。息を整え、今日やることを一つだけ決めましょう。", "caution": "完璧を目指して始められないともったいない。80%で十分です。", "color": {"name": "ウォームグレー", "hex": "#8C8375"}}, {"kw": {"emoji": "🗂️", "word": "すっきり片付け", "line": "先延ばしの書類、たまったメッセージ、机の上の小さなものが片付く日。10分整えるだけで頭が晴れます。"}, "action": "土星丘を10秒押し、机の上一か所だけ3分で片付けましょう。", "caution": "片付けながら思い出に浸ると時間があっという間。10分のタイマーをセットして。", "color": {"name": "セージグレー", "hex": "#6B705C"}}, {"kw": {"emoji": "🧱", "word": "慎重な一歩", "line": "大きな決断より確認することが増えがち。急がず一つずつ点検すると、かえって安定します。"}, "action": "土星丘を10秒押し、決める前に確認することを三つだけ書きましょう。", "caution": "心配しすぎると今日の流れを止めます。心配は書き留めて少し休みましょう。", "color": {"name": "チャコールグレー", "hex": "#4B5563"}}, {"kw": {"emoji": "⏳", "word": "穏やかな締めくくり", "line": "始めるより終わらせるほうがうまくいく日。先延ばしの一つを今日終わらせると心が楽になります。"}, "action": "土星丘を10秒押し、先延ばしの一つを選んで15分だけやりましょう。", "caution": "一人で全部やろうとせず、詰まったら周りに一度だけ聞いてみて。", "color": {"name": "オリーブグリーン", "hex": "#8CA86B"}}, {"kw": {"emoji": "📚", "word": "深く掘る", "line": "表面をなぞるより一つのテーマを深く掘ると頭に長く残ります。今日30分だけ没頭してみましょう。"}, "action": "土星丘を10秒押し、集中すること一つと30分という時間を決めましょう。", "caution": "完璧な準備ばかりで疲れないで。20分過ぎたらとりあえずやってみて。", "color": {"name": "アースブラウン", "hex": "#8C7A65"}}, {"kw": {"emoji": "🧹", "word": "手放す整理", "line": "使っていない物を一つ手放すと気分まで片付きます。引き出しを一つだけ開けてみましょう。"}, "action": "土星丘を10秒押し、引き出しを一つ開けて使っていない物を一つ選びましょう。", "caution": "手放したことを惜しまず、空いた場所に何が入るか想像してみて。", "color": {"name": "ストーングレー", "hex": "#7F8A8F"}}, {"kw": {"emoji": "🕰️", "word": "時間を守る", "line": "時間の約束を守ると今日はとくに信頼を得ます。5分早めに出てみましょう。"}, "action": "土星丘を10秒押し、今日の約束の5分前にアラームを合わせましょう。", "caution": "遅れそうなら先に一行だけ知らせて。それだけで十分です。", "color": {"name": "ディープスレート", "hex": "#566370"}}, {"kw": {"emoji": "🔒", "word": "しっかりした信頼", "line": "言葉と行動が一致すると人からの信頼が積み上がる日。小さな約束を一つ必ず守りましょう。"}, "action": "土星丘を10秒押し、今日守る小さな約束を一つ書きましょう。", "caution": "約束をたくさん作ると守れません。ちょうど一つだけ選びましょう。", "color": {"name": "オリーブストーン", "hex": "#9AA37C"}}]}
         ],
         "cycleTag": "毎週同じ丘 · 8週間の循環リーディング",
+        "months": [
+          {"label": "1月", "emoji": "❄️", "line": "新しい年の最初の月、小さな習慣を一つ、手のひらに刻むように軽やかに始めてみましょう。"},
+          {"label": "2月", "emoji": "🌱", "line": "2月は、冬の間こわばっていた心をほぐし、ときめく最初の計画を一行だけ書いてみましょう。"},
+          {"label": "3月", "emoji": "🌸", "line": "3月は、花が開くように、先延ばしにしていた縁や約束に春のあいさつを先に届けてみて。"},
+          {"label": "4月", "emoji": "🌿", "line": "4月は、芽吹く草のように、小さな挑戦を一つゆっくり育ててみましょう。"},
+          {"label": "5月", "emoji": "☀️", "line": "5月は、明るくなった日差しのぶんだけ、心の余白も一歩広げてみましょう。"},
+          {"label": "6月", "emoji": "🏖️", "line": "6月は、忙しい予定の合間に、水辺の風のような涼しいひと息を入れておきましょう。"},
+          {"label": "7月", "emoji": "🍉", "line": "7月は、夏の実のように、自分をいたわる小さな楽しみを一つ味わってみて。"},
+          {"label": "8月", "emoji": "🌻", "line": "8月は、ひまわりのように一つの方向を見つめ、精いっぱい咲いてみましょう。"},
+          {"label": "9月", "emoji": "🍂", "line": "9月は、過ぎた季節を整えるように、持ち歩いていた用事を一つ軽く結んでみましょう。"},
+          {"label": "10月", "emoji": "🍁", "line": "10月は、紅葉が色づくように、日々に温かな色を一つ足してみましょう。"},
+          {"label": "11月", "emoji": "🧣", "line": "11月は、マフラーのようにぬくもりあるひと言で、自分と隣の人を包んであげて。"},
+          {"label": "12月", "emoji": "🎄", "line": "一年を締めくくる12月は、輝いた瞬間をもう一つだけ大切に拾っておきましょう。"}
+        ],
         "evidenceTitle": "手相学の根拠",
         "evidenceText": "東洋・西洋の伝統手相学では、一週間の7曜日を手のひらの7大惑星の丘に一つずつ対応させます。日曜日＝太陽丘（薬指の下）、月曜日＝月丘（小指の下の外側）、火曜日＝火星丘（手のひらの内側）、水曜日＝水星丘（小指のすぐ下）、木曜日＝木星丘（人差し指の下）、金曜日＝金星丘（親指の下）、土曜日＝土星丘（中指の下）。今日の曜日が指す丘を見ると、その日よく流れる気が見えると言われています。",
         mapHint: "手のひらの7大惑星の丘 · タップして見てみましょう",
@@ -2349,6 +2391,20 @@
           {"emoji": "🪐", "name": "土星丘", "where": "中指正下方", "meaning": "專注 · 整理 · 謹慎", "variants": [{"kw": {"emoji": "🪐", "word": "專挖一口井", "line": "今天不是樣樣都做，而是專注一件事時最發光。先把干擾的通知關掉一下。"}, "action": "用拇指在中指下方的土星丘穩穩按 10 秒。順好呼吸，只選今天要做的一件事。", "caution": "追求完美反而連開始都難。做到八成就夠。", "color": {"name": "暖灰", "hex": "#8C8375"}}, {"kw": {"emoji": "🗂️", "word": "清爽整理", "line": "拖延的文件、堆積的訊息、桌上的小東西今天都能整理好。花十分鐘清一清，腦袋就通了。"}, "action": "按壓土星丘 10 秒，再花三分鐘整理桌面一個角落。", "caution": "整理時掉進回憶，時間一下就過。設個十分鐘計時吧。", "color": {"name": "鼠尾草灰", "hex": "#6B705C"}}, {"kw": {"emoji": "🧱", "word": "謹慎的一步", "line": "比起大決定，需要確認的事會變多。不急，一項一項檢查反而更穩。"}, "action": "按壓土星丘 10 秒，把決定前要確認的三件事寫下來。", "caution": "擔心過頭會擋住今天的順流。把擔心寫下，先休息一下。", "color": {"name": "炭灰", "hex": "#4B5563"}}, {"kw": {"emoji": "⏳", "word": "平靜的收尾", "line": "今天比開始更適合收尾。把一件拖延的事做完，心就輕鬆了。"}, "action": "按壓土星丘 10 秒，挑一件拖延的事，只做 15 分鐘。", "caution": "別想一個人全做完，卡住時就問身邊的人一次。", "color": {"name": "橄欖綠", "hex": "#8CA86B"}}, {"kw": {"emoji": "📚", "word": "挖深一點", "line": "比起走馬看花，深入一個主題會記得更久。今天只專注 30 分鐘吧。"}, "action": "按壓土星丘 10 秒，定下一件要專注的事和 30 分鐘的時間。", "caution": "別在完美準備中累倒，過了 20 分鐘就先試試看。", "color": {"name": "大地棕", "hex": "#8C7A65"}}, {"kw": {"emoji": "🧹", "word": "清空整理", "line": "丟掉一件用不到的東西，心情也跟著整理。只打開一個抽屜吧。"}, "action": "按壓土星丘 10 秒，打開一個抽屜，挑出一件用不到的東西。", "caution": "別捨不得丟掉的東西，想像空出來的位置會放進什麼。", "color": {"name": "石灰灰", "hex": "#7F8A8F"}}, {"kw": {"emoji": "🕰️", "word": "守時", "line": "今天準時赴約特別能贏得信任。提早五分鐘出門吧。"}, "action": "按壓土星丘 10 秒，把今天的約定鬧鐘設早 5 分鐘。", "caution": "可能會遲到就先傳一行告知，這樣就夠了。", "color": {"name": "深板岩", "hex": "#566370"}}, {"kw": {"emoji": "🔒", "word": "穩固信任", "line": "言行一致，別人的信任今天會一點點累積。一個小約定一定守住。"}, "action": "按壓土星丘 10 秒，寫下今天要守住的一個小約定。", "caution": "約定太多會守不住，只挑剛好一個。", "color": {"name": "橄欖石", "hex": "#9AA37C"}}]}
         ],
         "cycleTag": "每週同一丘位 · 八週循環解讀",
+        "months": [
+          {"label": "1月", "emoji": "❄️", "line": "新年第一個月，像把習慣刻在掌心一樣，輕輕開始一件小事吧。"},
+          {"label": "2月", "emoji": "🌱", "line": "二月，把冬眠的心慢慢舒展開來，寫下一行讓人心動的小計畫。"},
+          {"label": "3月", "emoji": "🌸", "line": "三月，像花開一樣，先向久未問候的緣分或約定說一聲春天的你好。"},
+          {"label": "4月", "emoji": "🌿", "line": "四月，像新芽一樣，慢慢培育一個小小的挑戰吧。"},
+          {"label": "5月", "emoji": "☀️", "line": "五月，隨著更明亮的陽光，把心裡的餘裕再放寬一格。"},
+          {"label": "6月", "emoji": "🏖️", "line": "六月，在忙碌的行程之間，像水邊的風一樣，留一口清涼的深呼吸。"},
+          {"label": "7月", "emoji": "🍉", "line": "七月，像夏日果實般甘甜，給自己挑一個小小的享受吧。"},
+          {"label": "8月", "emoji": "🌻", "line": "八月，像向日葵一樣朝著一個方向，盡情綻放吧。"},
+          {"label": "9月", "emoji": "🍂", "line": "九月，像整理過往季節一樣，把手上的一件事輕輕收個尾。"},
+          {"label": "10月", "emoji": "🍁", "line": "十月，像楓葉轉紅一樣，為日子添上一抹溫暖的顏色。"},
+          {"label": "11月", "emoji": "🧣", "line": "十一月，像圍巾一樣，用一句暖心的話包住自己和身邊的人。"},
+          {"label": "12月", "emoji": "🎄", "line": "為一年收尾的十二月，再好好珍藏一個曾經閃耀的瞬間吧。"}
+        ],
         "evidenceTitle": "手相學依據",
         "evidenceText": "東西方傳統手相學把一週七天各對應手掌上的七大行星丘：週日＝太陽丘（無名指下方）、週一＝月丘（小指下方外側）、週二＝火星丘（手掌內側）、週三＝水星丘（小指正下方）、週四＝木星丘（食指下方）、週五＝金星丘（拇指下方）、週六＝土星丘（中指下方）。看今天星期所對應的丘位，就能看見當天最順的能量。",
         mapHint: "手掌七大行星丘 · 點一下逐一查看",
@@ -2674,12 +2730,20 @@
     var v = vars[weekIndex % vars.length] || vars[0];
     var wdays = d.weekdays || [];
     var wdInfo = wdays[wd] || { day: '', planet: '' };
+    /* v23 : 12개월 계절 한 줄 — 12 months × 7 mounts × 8 weeks = 1년 365일 고유 조합 */
+    var mo = parseInt(String(dISO).split('-')[1], 10) - 1;
+    if (isNaN(mo) || mo < 0) mo = 0;
+    if (mo > 11) mo = 11;
+    var mons = d.months || [];
+    var monthInfo = mons[mo] || mons[0] || { label: '', emoji: '', line: '' };
     return {
       date: dISO,
       weekday: wd,
       weekdayDay: wdInfo.day,
       weekdayPlanet: wdInfo.planet,
       weekIndex: weekIndex,
+      month: mo,
+      monthInfo: monthInfo,
       mount: mount,
       kw: v.kw,
       action: v.action,
@@ -4930,6 +4994,7 @@
     var m = f.mount;
     var ctaLead = String(d.ctaLead || '').replace('{mount}', m.name);
     var weekdayLabel = f.weekdayDay + ' · ' + f.weekdayPlanet;
+    var moInfo = f.monthInfo || { label: '', emoji: '', line: '' };
     state.dailyMountSel = f.weekday; /* 기본 선택 = 오늘 요일의 행성 언덕 */
     $('#view-daily').innerHTML =
       '<button class="back-link" type="button" data-go="home">← ' + esc(t.backHome) + '</button>' +
@@ -4938,7 +5003,7 @@
         '<h2 class="view-title">' + esc(d.title) + '</h2>' +
         '<p class="view-sub">' + esc(d.sub) + '</p>' +
       '</div>' +
-      '<article class="daily-card" id="dailyCard" data-date="' + esc(f.date) + '" data-weekday="' + f.weekday + '" data-mount="' + esc(m.name) + '" data-week="' + f.weekIndex + '">' +
+      '<article class="daily-card" id="dailyCard" data-date="' + esc(f.date) + '" data-weekday="' + f.weekday + '" data-mount="' + esc(m.name) + '" data-week="' + f.weekIndex + '" data-month="' + (f.month + 1) + '">' +
         '<div class="dc-top"><span class="dc-date" id="dcDate">' + esc(dateLabel) + '</span><span class="tag free">' + esc(d.free) + '</span></div>' +
         '<div class="dc-mount" id="dcMount">' +
           '<span class="dc-mount-emoji" aria-hidden="true">' + m.emoji + '</span>' +
@@ -4949,12 +5014,13 @@
             '<span class="dc-mount-meaning" id="dcMountMeaning">' + esc(m.meaning) + '</span>' +
           '</div>' +
         '</div>' +
-        '<div class="dc-cycle-row"><span class="dc-cycle" id="dcCycle">🔁 ' + esc(d.cycleTag) + '</span></div>' +
+        '<div class="dc-cycle-row"><span class="dc-cycle" id="dcCycle">🔁 ' + esc(moInfo.label) + ' · ' + esc(d.cycleTag) + '</span></div>' +
         '<div class="dc-keyword">' +
           '<span class="dc-emoji" aria-hidden="true">' + f.kw.emoji + '</span>' +
           '<div><small>' + esc(d.kwLabel) + '</small><strong id="dcKeyword">' + esc(f.kw.word) + '</strong></div>' +
         '</div>' +
         '<p class="dc-line" id="dcLine">' + esc(f.kw.line) + '</p>' +
+        '<p class="dc-season" id="dcSeason"><span class="dc-season-tag"><span class="dc-season-emoji" aria-hidden="true">' + moInfo.emoji + '</span>' + esc(moInfo.label) + '</span> ' + esc(moInfo.line) + '</p>' +
         '<div class="dc-rows">' +
           '<div class="dc-row action" id="dcAction"><span class="dc-ico" aria-hidden="true">👆</span><div><small>' + esc(d.mountRoutineLabel) + '</small><strong>' + esc(f.action) + '</strong></div></div>' +
           '<div class="dc-row caution" id="dcCaution"><span class="dc-ico" aria-hidden="true">🌤️</span><div><small>' + esc(d.cautionLabel) + '</small><strong>' + esc(f.caution) + '</strong></div></div>' +
@@ -4965,9 +5031,9 @@
           '<a class="btn primary" href="#palm" id="dailyPalmBtn">' + esc(d.ctaBtn) + '</a>' +
         '</div>' +
       '</article>' +
-      dailyEvidenceHtml(d, f) +
+      dailyEvidenceHtml(d, f);
       /* v22 : `✋ 내 손금 유형` 카드 삭제 — #daily는 `📜 수상학 근거` 카드로 끝남 */
-      '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
+      /* v23 : #daily 안 disclaimer 제거 — 전역 푸터(footerDisclaimer)에만 1회 표시 (4개 국어 중복 해소) */
     bindPalmMap(d, f);
   }
 

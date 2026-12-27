@@ -3435,3 +3435,36 @@ html.large-text .cx-flow { grid-template-columns: minmax(0, 1fr); }
 html.large-text .yr-hero { align-items: flex-start; }
 html.large-text .sheet-body { line-height: 1.72; }
 html.large-text .sheet-body .legal-updated { font-size: 0.66rem; }
+
+/* ================= v23 : #daily 12개월 계절 한 줄 (12 months × 7 mounts × 8 weeks) ================= */
+.dc-season {
+  margin: -4px 2px 12px;
+  padding: 8px 10px 8px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.055) 0%, rgba(247, 201, 92, 0.14) 100%);
+  border: 1px dashed rgba(15, 118, 110, 0.22);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  font-weight: 700;
+  color: #2F6659;
+  word-break: keep-all;
+  letter-spacing: -0.005em;
+}
+.dc-season-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 2px;
+  padding: 1px 7px 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--emerald-deep);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.dc-season-emoji { font-size: 0.72rem; line-height: 1; }
+html.large-text .dc-season { padding: 9px 10px 9px; }
