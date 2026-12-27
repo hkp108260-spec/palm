@@ -542,6 +542,7 @@ html[lang="zh-Hant"] body, html[lang="zh-Hant"] body * { word-break: normal; }
   line-height: 1.45;
   color: var(--muted);
 }
+.menu-card .m-desc .nb { white-space: nowrap; } /* v26 : `(火·土)` 같은 묶음은 줄바꿈을 막는다 */
 .menu-card .m-tags {
   display: flex;
   flex-wrap: wrap;
@@ -573,7 +574,7 @@ html[lang="zh-Hant"] body, html[lang="zh-Hant"] body * { word-break: normal; }
   color: var(--emerald-deep);
 }
 .menu-card.card-2027 .m-icon { background: rgba(255, 255, 255, 0.78); }
-.menu-card.card-2027 .m-desc { color: #4C6B5F; }
+.menu-card.card-2027 .m-desc { color: #4C6B5F; word-break: keep-all; } /* v26 : `내 손금 × 2027 정미년(火·土)` 괄호·연도 중간 줄바꿈 방지 */
 .menu-card.card-2027 .m-title { color: #0B3B36; }
 
 .tag {
@@ -708,6 +709,7 @@ html.large-text .bt-sub { font-size: 0.62rem; }
 .footer-links {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 6px;
   margin-bottom: 6px;
   flex-wrap: wrap;

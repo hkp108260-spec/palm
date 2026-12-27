@@ -394,6 +394,7 @@
         yearLabel: '{year} {stem}{branch}년({stemHan}{branchHan}年)',
         yearShort: '{year} {stem}{branch}년',
         tileTitle: '{year} {stem}{branch}년\n운 흐름',
+        tileDesc: '내 손금 × {yearShort}<span class="nb">({elPair})</span>',
         eyebrow: '{emoji} {yearLabel} 운 흐름',
         zodiac: '{emoji} {animal}({animalHan})의 해',
         groundTitle: '내 손금 × {yearShort}({elPair}) 운 흐름',
@@ -968,6 +969,7 @@
         yearLabel: '{year} {stem}{branch} ({stemHan}{branchHan}) · Year of the {animal}',
         yearShort: '{year} {stem}{branch}',
         tileTitle: '{year} · Year of the {animal}\nFlow',
+        tileDesc: 'My Palm × {yearShort} <span class="nb">({elPair})</span>',
         eyebrow: '{emoji} {yearLabel} · Flow',
         zodiac: '{emoji} Year of the {animal} ({animalHan})',
         groundTitle: 'My Palm × {yearShort} ({elPair}) · Year Flow',
@@ -1556,6 +1558,7 @@
         yearLabel: '{year} {stemHan}{branchHan}年（{animalHan}年）',
         yearShort: '{year} {stemHan}{branchHan}年',
         tileTitle: '{year} {stemHan}{branchHan}年\n運の流れ',
+        tileDesc: 'わたしの手相 × {yearShort}<span class="nb">（{elPair}）</span>',
         eyebrow: '{emoji} {yearLabel}の運の流れ',
         zodiac: '{emoji} {animalHan}年（{animal}）',
         groundTitle: 'わたしの手相 × {yearShort}（{elPair}）運の流れ',
@@ -2295,6 +2298,7 @@
         yearLabel: '{year} {stemHan}{branchHan}年（{animalHan}年）',
         yearShort: '{year} {stemHan}{branchHan}年',
         tileTitle: '{year} {stemHan}{branchHan}年\n運勢走向',
+        tileDesc: '我的手相 × {yearShort}<span class="nb">（{elPair}）</span>',
         eyebrow: '{emoji} {yearLabel}運勢走向',
         zodiac: '{emoji} {animalHan}年（{animal}）',
         groundTitle: '我的手相 × {yearShort}（{elPair}）運勢走向',
@@ -4073,7 +4077,7 @@
         '<button class="menu-card card-2027" type="button" data-go="2027">' +
           '<span class="m-icon" aria-hidden="true">' + yearGanji(activeFortuneYear()).emoji + '</span>' +
           '<span class="m-title">' + esc(ganjiText('tileTitle', yearGanji(activeFortuneYear()))).replace(/\n/g, '<br>') + '</span>' +
-          '<span class="m-desc">' + esc(t.y2027Desc) + '</span>' +
+          '<span class="m-desc">' + ganjiTileDescHtml(yearGanji(activeFortuneYear())) + '</span>' +
           '<span class="m-tags"><span class="tag soft">' + esc(t.tagY2027) + '</span></span>' +
         '</button>' +
       '</div>' +
@@ -5140,7 +5144,7 @@
       '</div>';
     openSheetContent(t.payTitle, html);
     var cont = document.getElementById('payContinueBtn');
-    if (cont) cont.addEventListener('click', function () { closeSheet(); afterFn(); });
+    if (cont) cont.addEventListener('click', function () { closeSheetThen(afterFn); });
     var cl = document.getElementById('payCloseBtn');
     if (cl) cl.addEventListener('click', closeSheet);
   }
@@ -5389,8 +5393,7 @@
         '</div>' +
         /* v25 : `↻ 다른 손 다시 보기` → 반대 손 이름이 붙는 또렷한 보조 버튼 */
         '<button class="btn alt-hand" id="retakeBtn" type="button"><span class="alt-ico" aria-hidden="true">↻</span><span>' + esc(otherHandLabel) + '</span></button>' +
-      '</div>' +
-      '<p class="disclaimer">' + esc(T[L].disclaimer) + '</p>';
+      '</div>';
 
     var shareBtn = $('#shareCardBtn'); if (shareBtn) shareBtn.addEventListener('click', openShareCard);
     var saveBtn = $('#saveArchiveBtn'); if (saveBtn) saveBtn.addEventListener('click', saveResultToArchive);
@@ -5868,7 +5871,7 @@
       '</div>';
     openSheetContent(c.payTitle, html);
     var cont = document.getElementById('compatPayContinueBtn');
-    if (cont) cont.addEventListener('click', function () { closeSheet(); afterFn(); });
+    if (cont) cont.addEventListener('click', function () { closeSheetThen(afterFn); });
     var cl = document.getElementById('compatPayCloseBtn');
     if (cl) cl.addEventListener('click', closeSheet);
   }
@@ -6119,6 +6122,12 @@
     if (extra) { for (var k in extra) vars[k] = extra[k]; }
     return tplFill(gr[name], vars);
   }
+  /* v26 : 홈 4번째 타일 설명 — 템플릿의 <span class="nb">(…)</span> 만 허용하고 나머지는 이스케이프 */
+  function ganjiTileDescHtml(g) {
+    return esc(ganjiText('tileDesc', g))
+      .replace(/&lt;span class=&quot;nb&quot;&gt;/g, '<span class="nb">')
+      .replace(/&lt;\/span&gt;/g, '</span>');
+  }
   function render2027() {
     var t = T[state.lang];
     var y = t.y2027;
@@ -6272,8 +6281,22 @@
     });
   } catch (e) {}
 
+  function sheetIsOpen() { return !$('#sheetBackdrop').hidden; }
+  function hideSheet() {
+    var restoreY = sheetScrollY;
+    sheetClosing = false;
+    sheetScrollY = 0;
+    installSheetOpen = false;
+    $('#sheetBackdrop').hidden = true;
+    document.body.style.overflow = '';
+    /* v26 : overflow:hidden 으로 풀린 스크롤을 보던 자리로 되돌린다 (뒤로가기로 시트를 닫을 때 보던 화면 유지) */
+    if (restoreY > 0) { try { window.scrollTo(0, restoreY); } catch (e) {} }
+  }
+  /* v26 : 모달/바텀시트는 history 엔트리를 하나 쌓는다 → 뒤로가기 1번에 시트만 먼저 닫힘 (보던 화면·스크롤 유지) */
   function openSheetContent(title, bodyHtml) {
     var t = T[state.lang];
+    var alreadyOpen = sheetIsOpen();
+    if (!alreadyOpen) sheetScrollY = window.scrollY || 0;
     $('#sheetTitle').textContent = title;
     $('#sheetBody').innerHTML = bodyHtml;
     $('#sheetClose').setAttribute('aria-label', t.close);
@@ -6281,11 +6304,43 @@
     document.body.style.overflow = 'hidden';
     var sheet = $('#sheet');
     if (sheet) sheet.scrollTop = 0;
+    if (!alreadyOpen) {
+      var view = (state.view && VIEWS.indexOf(state.view) !== -1) ? state.view : 'home';
+      var d = depthOf() + 1;
+      try { history.pushState(histState(view, true, d), '', '#' + view); } catch (e) {}
+    }
   }
+  /* UI(✕·배경·Esc)에서 닫기: 시트용 history 엔트리를 뒤로가기로 되돌린다 */
   function closeSheet() {
-    installSheetOpen = false;
-    $('#sheetBackdrop').hidden = true;
-    document.body.style.overflow = '';
+    if (sheetClosing) return;
+    if (sheetIsOpen() && history.state && history.state.bbs && history.state.sheet) {
+      sheetClosing = true;
+      try { history.back(); } catch (e) { hideSheet(); }
+      window.setTimeout(function () { if (sheetClosing) hideSheet(); }, 500);
+      return;
+    }
+    hideSheet();
+  }
+  /* 시트 버튼이 '닫고 → 바로 다음 동작(분석 시작 등)'을 할 때: 뒤로가기 완료 후 실행 */
+  function closeSheetThen(fn) {
+    if (sheetIsOpen()) {
+      pendingSheetAction = (typeof fn === 'function') ? fn : null;
+      if (history.state && history.state.bbs && history.state.sheet) {
+        sheetClosing = true;
+        try { history.back(); } catch (e) { hideSheet(); runPendingSheetAction(); }
+        window.setTimeout(function () { if (sheetClosing) { hideSheet(); runPendingSheetAction(); } }, 500);
+      } else {
+        hideSheet();
+        runPendingSheetAction();
+      }
+      return;
+    }
+    if (typeof fn === 'function') fn();
+  }
+  function runPendingSheetAction() {
+    var fn = pendingSheetAction;
+    pendingSheetAction = null;
+    if (typeof fn === 'function') { try { fn(); } catch (e) {} }
   }
 
   function openSheet(type) {
@@ -6298,14 +6353,38 @@
   }
 
   /* =========================================================
-     ROUTER
+     ROUTER (v26) — hash URL + History API
+     - 화면 전환마다 pushState 엔트리를 쌓는다 → Android·브라우저 뒤로가기가
+       앱 밖으로 나가지 않고 이전 화면 / #home 으로 돌아간다.
+     - 모달·바텀시트는 엔트리를 하나 더 쌓는다 → 뒤로가기 1번에 시트만 닫히고
+       보던 화면(#result 등)에 그대로 머문다.
+     - base #home(깊이 0)에서는 브라우저 기본 뒤로가기(사이트 이탈)를 막지 않는다.
      ========================================================= */
-  function applyView() {
+  var sheetClosing = false;
+  var pendingSheetAction = null;
+  var sheetScrollY = 0;
+
+  function histState(view, sheet, depth) {
+    return { bbs: true, view: view, sheet: !!sheet, depth: depth };
+  }
+  function depthOf() {
+    var st = history.state;
+    return (st && st.bbs && typeof st.depth === 'number') ? st.depth : 0;
+  }
+  function hashView() {
     var v = (location.hash || '').replace('#', '');
-    if (VIEWS.indexOf(v) === -1) v = 'home';
-    if (v === 'result' && !state.result) {
-      history.replaceState(null, '', '#home');
+    return VIEWS.indexOf(v) !== -1 ? v : '';
+  }
+
+  function applyView() {
+    var v = hashView();
+    if (!v) {
       v = 'home';
+      try { history.replaceState(histState('home', false, 0), '', '#home'); } catch (e) {}
+    }
+    if (v === 'result' && !state.result) {
+      v = 'home';
+      try { history.replaceState(histState('home', false, 0), '', '#home'); } catch (e) {}
     }
     var prev = state.view;
     if (prev && prev !== v && state.photo) clearPhoto();
@@ -6328,10 +6407,74 @@
     window.scrollTo(0, 0);
   }
 
+  /* ← 홈으로 · 브랜드 탭: 중간 엔트리를 쌓지 않고 base #home 엔트리로 되돌아간다
+     (뒤로가기로 이전 화면이 되살아나는 일 없음 · #home 에서는 기본 이탈 동작 유지) */
+  function goHome() {
+    var wasSheet = sheetIsOpen();
+    if (wasSheet) hideSheet();
+    if (!wasSheet && state.view === 'home' && hashView() === 'home') { applyView(); return; }
+    var d = depthOf();
+    if (d > 0) { try { history.go(-d); return; } catch (e) {} }
+    if (state.view !== 'home' || hashView() !== 'home') {
+      try { history.pushState(histState('home', false, 1), '', '#home'); } catch (e) {}
+      applyView();
+    }
+  }
+
   function go(view) {
-    closeSheet();
-    if (location.hash === '#' + view) applyView();
-    else location.hash = '#' + view;
+    if (VIEWS.indexOf(view) === -1) view = 'home';
+    if (view === 'result' && !state.result) view = 'home';
+    if (view === 'home') { goHome(); return; }
+    var wasSheet = sheetIsOpen();
+    var d = wasSheet ? depthOf() : depthOf() + 1; /* 시트 위에서 이동하면 시트 엔트리를 새 화면으로 대체 */
+    if (wasSheet) hideSheet();
+    var st = history.state;
+    if (!wasSheet && state.view === view && hashView() === view && st && st.bbs && !st.sheet) {
+      applyView();
+      return;
+    }
+    try {
+      if (wasSheet) history.replaceState(histState(view, false, d), '', '#' + view);
+      else history.pushState(histState(view, false, d), '', '#' + view);
+    } catch (e) {}
+    applyView();
+  }
+
+  function onPopState() {
+    var st = history.state;
+    var wasSheet = sheetIsOpen();
+    if (st && st.bbs) {
+      if (st.sheet) {
+        /* 앞으로가기로 시트 엔트리에 도착한 경우: 내용은 이미 없으므로 시트만 닫는다 */
+        if (wasSheet) hideSheet();
+        return;
+      }
+      if (wasSheet) hideSheet();
+      if (st.view !== state.view || hashView() !== st.view) applyView();
+      /* 같은 화면에서 시트만 닫힌 경우: DOM·스크롤 위치를 그대로 둔다 */
+      runPendingSheetAction();
+      return;
+    }
+    /* 상태가 없는 레거시 해시 엔트리(주소창에 #daily 직접 입력 등) */
+    if (wasSheet) hideSheet();
+    var h = hashView();
+    if (!h || (h === 'result' && !state.result)) {
+      var back = (state.view && VIEWS.indexOf(state.view) !== -1) ? state.view : 'home';
+      try { history.replaceState(histState(back === 'result' && !state.result ? 'home' : back, false, depthOf()), '', '#' + (back === 'result' && !state.result ? 'home' : back)); } catch (e) {}
+      runPendingSheetAction();
+      return;
+    }
+    try { history.replaceState(histState(h, false, h === 'home' ? 0 : 1), '', '#' + h); } catch (e) {}
+    if (h !== state.view) applyView();
+    else runPendingSheetAction();
+  }
+
+  function onHashChange() {
+    var st = history.state;
+    var h = hashView();
+    /* pushState·popstate 로 이미 처리한 전환은 건너뛴다 */
+    if (st && st.bbs && !st.sheet && st.view === (h || 'home')) return;
+    onPopState();
   }
 
   function applyLang(lang) {
@@ -6416,23 +6559,29 @@
       }
     });
 
-    window.addEventListener('hashchange', applyView);
-    window.addEventListener('popstate', function () {
-      if (!$('#sheetBackdrop').hidden) {
-        closeSheet();
-        return;
-      }
-      var h = (location.hash || '').replace('#', '');
-      if (!h || VIEWS.indexOf(h) === -1) {
-        if (state.view && state.view !== 'home') go('home');
-        return;
-      }
-      applyView();
+    /* 내부 해시 링크(<a href="#palm">·<a href="#daily"> 등)도 pushState 라우터로 통일 */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      var hv = (a.getAttribute('href') || '').replace('#', '');
+      if (VIEWS.indexOf(hv) === -1) return;
+      e.preventDefault();
+      go(hv);
     });
 
+    window.addEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onHashChange);
+
+    /* v26 : History API 라우팅 — 뒤로가기가 앱 밖으로 나가지 않도록 상태 엔트리를 맞춘다 */
+    var initHash = hashView();
     try {
-      if (!location.hash || VIEWS.indexOf(location.hash.replace('#', '')) === -1) {
-        history.replaceState({ view: 'home' }, '', '#home');
+      if (initHash && initHash !== 'home' && initHash !== 'result') {
+        /* 딥링크(#daily·#palm 등)로 바로 들어온 경우: 뒤로가기가 앱 이탈 대신 #home 이 되도록 base 엔트리를 깔아 둔다 */
+        history.replaceState(histState('home', false, 0), '', '#home');
+        history.pushState(histState(initHash, false, 1), '', '#' + initHash);
+      } else {
+        history.replaceState(histState('home', false, 0), '', '#home');
       }
     } catch (e) {}
     applyView();
@@ -6456,6 +6605,10 @@
     DAILY: DAILY,
     applyLang: applyLang,
     go: go,
+    goHome: goHome,
+    openSheet: openSheet,
+    closeSheet: closeSheet,
+    sheetIsOpen: sheetIsOpen,
     loadArchive: loadArchive,
     buildShareCard: buildShareCard,
     buildResult: buildResult,
