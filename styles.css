@@ -2145,6 +2145,240 @@ html.large-text .mp-opt { flex-basis: 100%; }
 .daily-evidence p { margin: 0; font-size: 0.72rem; line-height: 1.62; font-weight: 600; color: var(--ink-2); word-break: keep-all; }
 html.large-text .dc-mount { align-items: flex-start; }
 
+/* ================= v20 : 수상학 근거 — 7대 행성 언덕 손바닥 다이어그램 ================= */
+.daily-evidence .pm-figure {
+  margin-top: 10px;
+  padding: 9px 8px 9px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(247, 201, 92, 0.22) 0%, transparent 56%),
+    linear-gradient(165deg, #FFFFFF 0%, #F1FAF7 100%);
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  box-shadow: 0 4px 12px rgba(11, 59, 54, 0.06);
+}
+.daily-evidence .pm-hint {
+  margin: 0 0 1px;
+  font-size: 0.66rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+.pm-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  font-family: "Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+.pm-svg text { pointer-events: none; }
+.pm-finger, .pm-palm, .pm-thumbfill {
+  fill: url(#pmHand);
+  stroke: rgba(15, 118, 110, 0.4);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.pm-thumbfill { stroke: none; }
+.pm-thumbline {
+  fill: none;
+  stroke: rgba(15, 118, 110, 0.4);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pm-line {
+  fill: none;
+  stroke: #79B3A6;
+  stroke-opacity: 0.52;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 2.6 4;
+}
+.pm-line.fate { stroke-opacity: 0.3; }
+.pm-node { cursor: pointer; }
+.pm-node .pm-hit { fill: transparent; }
+.pm-node .pm-tzone { fill: transparent; }
+.pm-node .pm-zone {
+  fill: rgba(143, 191, 175, 0.13);
+  stroke: rgba(15, 118, 110, 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 2 2.6;
+  transition: fill 0.18s ease, stroke 0.18s ease;
+}
+.pm-node .pm-dot { fill: #7EB6A7; stroke: #FFFFFF; stroke-width: 1.8; }
+.pm-node .pm-dotcore { fill: #FFFFFF; fill-opacity: 0.55; }
+.pm-node .pm-todayring {
+  display: none;
+  fill: none;
+  stroke: #E39A1F;
+  stroke-width: 1.3;
+  stroke-dasharray: 2.4 2.6;
+}
+.pm-node .pm-star { fill: #E08A14; }
+.pm-node .pm-lab {
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: #2E5E56;
+  letter-spacing: -0.01em;
+  paint-order: stroke;
+  stroke: #F4FBF8;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.pm-node.is-today .pm-todayring { display: block; }
+.pm-node.is-today .pm-zone { fill: rgba(247, 201, 92, 0.2); stroke: rgba(217, 119, 6, 0.46); }
+.pm-node.is-today .pm-lab { fill: #7A4A12; }
+.pm-node.is-sel .pm-lab,
+.pm-node.is-sel .pm-zone,
+.pm-node.is-sel .pm-dot,
+.pm-node.is-sel .pm-dotcore,
+.pm-node.is-sel .pm-todayring,
+.pm-node.is-sel .pm-star { display: none; }
+.pm-node:focus { outline: none; }
+.pm-node:focus-visible .pm-tzone { fill: rgba(247, 201, 92, 0.22); stroke: #E39A1F; stroke-width: 1.6; }
+
+/* 선택된 언덕 레이어 — 황금빛 후광 · 굵은 점 · 선명한 라벨 알약 */
+.pm-act { display: none; }
+.pm-svg[data-sel="0"] .pm-act[data-pm-active="0"],
+.pm-svg[data-sel="1"] .pm-act[data-pm-active="1"],
+.pm-svg[data-sel="2"] .pm-act[data-pm-active="2"],
+.pm-svg[data-sel="3"] .pm-act[data-pm-active="3"],
+.pm-svg[data-sel="4"] .pm-act[data-pm-active="4"],
+.pm-svg[data-sel="5"] .pm-act[data-pm-active="5"],
+.pm-svg[data-sel="6"] .pm-act[data-pm-active="6"] { display: block; }
+.pm-act .pm-halo {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pmHaloPulse 3.2s ease-in-out infinite;
+}
+@keyframes pmHaloPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.82; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .pm-act .pm-halo { animation: none; } }
+.pm-act .pm-ring {
+  fill: rgba(255, 233, 184, 0.66);
+  stroke: #E08A14;
+  stroke-width: 1.5;
+}
+.pm-act .pm-dot-on { stroke: #FFFFFF; stroke-width: 2.2; }
+.pm-act .pm-dot-oncore { fill: #FFFFFF; fill-opacity: 0.82; }
+.pm-act .pm-lead {
+  fill: none;
+  stroke: #D98E1F;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 2.8 3;
+  stroke-opacity: 0.85;
+}
+.pm-act .pm-pillwrap { cursor: pointer; }
+.pm-act .pm-pillbg {
+  fill: url(#pmPill);
+  stroke: #E39A1F;
+  stroke-width: 1.4;
+}
+.pm-act .pm-pstar { fill: #C97A0C; }
+.pm-act .pm-pilltext {
+  font-size: 11.5px;
+  font-weight: 800;
+  fill: #5A3806;
+  letter-spacing: -0.01em;
+}
+
+/* 7대 행성 언덕 범례 스트립 */
+.pm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+.pm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 9px 4px 5px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+.pm-pill:active { transform: scale(0.97); }
+.pm-pill .pm-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald-deep);
+  font-size: 0.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.pm-pill .pm-pstar { display: none; width: 10px; height: 10px; flex: none; fill: #D97706; }
+.pm-pill.is-today {
+  border-color: rgba(217, 119, 6, 0.55);
+  background: linear-gradient(150deg, #FFFCF2 0%, #FFF1D2 100%);
+}
+.pm-pill.is-today .pm-pstar { display: inline-block; }
+.pm-pill.is-today .pm-chip { background: var(--gold-soft); color: #7A4A12; }
+.pm-pill.is-sel {
+  border-color: #D97706;
+  background: linear-gradient(150deg, #FFE9B5 0%, #FFD98C 100%);
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.26);
+}
+.pm-pill.is-sel .pm-chip { background: #0F766E; color: #FFF8E3; }
+.pm-pill.is-sel .pm-pname { color: #4F2E05; }
+.pm-pill:focus-visible { outline: 2.5px solid var(--gold-bright); outline-offset: 2px; }
+
+/* 선택한 언덕 1줄 요약 */
+.daily-evidence .pm-info {
+  margin: 7px 0 0;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px dashed rgba(15, 118, 110, 0.28);
+  font-size: 0.7rem;
+  line-height: 1.55;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-align: center;
+  word-break: keep-all;
+}
+.pm-info-today {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #8A5106;
+  font-size: 0.6rem;
+  font-weight: 900;
+  vertical-align: 1px;
+}
+.pm-info-name { color: var(--emerald-deep); font-weight: 900; }
+.pm-info-day { color: var(--muted); font-weight: 800; }
+.pm-info-sep { color: rgba(15, 118, 110, 0.4); margin: 0 3px; }
+.pm-info-where { color: var(--ink-2); }
+.pm-info-meaning { color: #8A5A12; font-weight: 800; }
+html.large-text .pm-legend { gap: 6px; }
+html.large-text .pm-pill { white-space: normal; text-align: left; }
+
 /* ================= v11 : 매일 아침 손금 운세 알림 카드 (#daily 하단) ================= */
 .daily-notify {
   position: relative;
@@ -3086,3 +3320,105 @@ html.large-text .cx-flow { grid-template-columns: minmax(0, 1fr); }
     transition-duration: 0.001s !important;
   }
 }
+
+/* ================= v20 : #2027 60갑자·12지지 해 운세 + 내 손금 × 년도 기운 ================= */
+.yr-hero {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 9px 0 4px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(249, 207, 105, 0.34);
+}
+.yr-hero-emoji {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  line-height: 1;
+  background: radial-gradient(circle at 35% 28%, #FFF7DF 0%, #F5D27C 82%);
+  border: 1.5px solid rgba(249, 207, 105, 0.55);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+.yr-hero-body { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.yr-hero-name { font-size: 0.95rem; font-weight: 900; letter-spacing: -0.01em; color: #FFF8E3; line-height: 1.3; }
+.yr-hero-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.yr-el {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #F4FBF8;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.yr-el i { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.yr-el.el-wood i { background: #58C48A; }
+.yr-el.el-fire i { background: #F2703E; }
+.yr-el.el-earth i { background: #E0B04B; }
+.yr-el.el-metal i { background: #C7D0DA; }
+.yr-el.el-water i { background: #6AA6E0; }
+.yr-plus { color: rgba(255, 248, 227, 0.6); font-size: 0.68rem; font-weight: 900; }
+.yr-zodiac {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(249, 207, 105, 0.22);
+  border: 1px solid rgba(249, 207, 105, 0.35);
+  color: #FFE9B5;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.yr-ground {
+  margin-top: 12px;
+  padding: 13px 13px 12px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 94% 0%, rgba(247, 201, 92, 0.22) 0%, transparent 46%),
+    linear-gradient(165deg, #FFFFFF 0%, #F1FAF7 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.26);
+  box-shadow: var(--shadow-sm);
+}
+.yg-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.yg-head-ico { font-size: 1rem; }
+.yg-head h3 { margin: 0; font-size: 0.92rem; font-weight: 900; letter-spacing: -0.02em; color: #6F4A10; line-height: 1.35; }
+.yg-intro { margin: 0; font-size: 0.74rem; line-height: 1.62; font-weight: 600; color: var(--ink-2); word-break: keep-all; }
+.yg-list { list-style: none; margin: 9px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.yg-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+}
+.yg-ico {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  background: var(--emerald-soft);
+}
+.yg-copy { min-width: 0; }
+.yg-copy strong { display: block; font-size: 0.78rem; font-weight: 900; color: var(--emerald-deep); line-height: 1.35; }
+.yg-sub { margin-left: 6px; font-size: 0.6rem; font-weight: 800; color: var(--muted); }
+.yg-copy p { margin: 2px 0 0; font-size: 0.74rem; line-height: 1.55; font-weight: 700; color: var(--ink-2); word-break: keep-all; }
+.yg-note { margin: 8px 0 0; font-size: 0.62rem; line-height: 1.5; font-weight: 600; color: var(--muted); word-break: keep-all; }
+html.large-text .yr-hero { align-items: flex-start; }

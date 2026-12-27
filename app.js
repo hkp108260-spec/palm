@@ -42,7 +42,8 @@
     lastCard: null,
     compat: { me: null, other: null }, // 두 사람 손금 궁합 미리보기 — 메모리 전용, 저장 안 함
     compatMyHand: 'right',   // 궁합 '내 손금' 선택 손 — 'left' | 'right'
-    compatOtherHand: 'right' // 궁합 '상대 손금' 선택 손 — 'left' | 'right'
+    compatOtherHand: 'right', // 궁합 '상대 손금' 선택 손 — 'left' | 'right'
+    dailyMountSel: null      // #daily 7대 행성 언덕 다이어그램 선택 (0=일 … 6=토, 기본=오늘 요일)
   };
 
   /* ---------------- tiny helpers ---------------- */
@@ -360,7 +361,7 @@
         eyebrow: '🐑 2027 정미년 운 흐름',
         heading: '차분히 밀어붙이면 결실이 보이는 한 해',
         score: 82,
-        summary: '손금의 꾸준함과 차분한 회복 탄력이 2027년에 잘 어울리는 흐름이에요. 서두르는 봄보다 가을에 빛이 나요.',
+        summary: '손금의 꾸준함과 차분한 회복 탄력이 {year}년에 잘 어울리는 흐름이에요. 서두르는 봄보다 가을에 빛이 나요.',
         seasons: [
           { name: '봄', score: 84, text: '씨앗을 심는 때 — 배움과 시작에 좋아요' },
           { name: '여름', score: 76, text: '속도보다 체력 — 컨디션 관리가 우선이에요' },
@@ -383,12 +384,33 @@
         btnPalm: '내 손금 보기'
       },
       /* sheets */
+      ganji: {
+        stems: ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'],
+        branches: ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'],
+        animals: ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'],
+        animalsHan: ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'],
+        elems: { wood: '나무(木)', fire: '불(火)', earth: '흙(土)', metal: '쇠(金)', water: '물(水)' },
+        yearLabel: '{year} {stem}{branch}년({stemHan}{branchHan}年)',
+        yearShort: '{year} {stem}{branch}년',
+        tileTitle: '{year} {stem}{branch}년\n운 흐름',
+        eyebrow: '{emoji} {yearLabel} 운 흐름',
+        zodiac: '{emoji} {animal}({animalHan})의 해',
+        groundTitle: '내 손금 × {yearShort}({elPair}) 운 흐름',
+        groundIntro: '내 손금 4선(생명선·재물선·두뇌선·감정선)은 타고난 지도예요. 해마다 바뀌는 천간·지지의 기운이 이 선들 위로 흐르며 그해의 운을 만들어요. {yearLabel}은 {A}의 기운과 {B}의 기운이 함께하는 해예요.',
+        groundLines: [
+          { k: 'life', tag: '생명선', sub: '체력·생활 리듬', text: '{A}의 기운이 활기를 북돋고, {B}의 기운이 생활 리듬을 단단히 잡아 줘요.' },
+          { k: 'wealth', tag: '재물선', sub: '실속·재물 감각', text: '{A}의 기운이 새 수입의 문을 열고, {B}의 기운이 모은 돈을 지켜 줘요.' },
+          { k: 'head', tag: '두뇌선', sub: '집중·분석력', text: '{A}의 기운이 결단을 앞당기고, {B}의 기운이 실수를 줄여 줘요.' },
+          { k: 'heart', tag: '감정선', sub: '공감·인연', text: '{A}의 기운이 마음 표현을 열고, {B}의 기운이 인연을 편안히 이어 줘요.' }
+        ],
+        groundNote: '전통 사주·수상학의 천간·지지 기운을 손금 4선에 겹쳐 읽은 참고 콘텐츠예요.'
+      },
       sheetLoginTitle: '로그인',
       sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>정식 오픈 시 연결 예정이에요</h3><p>별별사주·별별타로와 같은 <strong>별별 계정</strong> 하나로 로그인할 수 있어요. 지금은 시안 체험이라 로그인 없이도 모든 메뉴를 눌러볼 수 있어요.</p></div><div class="auth-chips"><span>G Google</span><span>💬 카카오</span><span>✉️ 이메일</span></div><p class="sheet-small">정식 오픈 시 Supabase 인증으로 연결되고, ⭐ 별 지갑도 세 앱이 함께 써요.</p>',
       sheetTermsTitle: '이용약관',
       sheetTermsBody: '<h3>1. 서비스 성격</h3><p>별별손금은 AI가 전통 해석을 바탕으로 풀이하는 재미와 자기 성찰용 콘텐츠예요. 의학적·과학적 진단이나 법률·투자 조언이 아니에요.</p><h3>2. 이용과 요금</h3><p>만 14세 이상 누구나 오늘의 손금 기운(무료)와 체험용 샘플을 이용할 수 있어요. 내 손금 정밀 풀이는 ⭐ 별 1개(990원)로 열려요(정식 오픈 시). 4선 심층 분석은 선별 각 ⭐ 별 1개(990원), 4선 전체 묶음은 ⭐ 별 2개(1,900원)예요. 손금 궁합은 두 사람 손금 2장 비교로 ⭐ 별 2개(1,900원)예요. 별은 10+1개 9,900원으로 충전해요.</p><h3>3. 손금 사진 이용</h3><p>본인의 손금(손바닥) 사진만 올려 주세요. 얼굴 사진 안 받음. 손금 사진은 분석 후 바로 삭제합니다.</p><h3>4. 책임의 한계</h3><p>풀이 결과를 참고한 결정과 그 결과는 이용자 본인의 몫이에요.</p><h3>5. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 약관 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
       sheetPrivacyTitle: '개인정보처리방침',
-      sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>얼굴 사진 안 받음 · 손금 사진 저장 0</strong><p>손금 사진은 서버에 저장하지 않습니다. 분석이 끝나는 순간 바로 사라져요. 결과 카드와 보관함에도 사진은 담기지 않아요.</p></div></div><h3>1. 손금 사진 처리</h3><ul><li>얼굴 사진 안 받음 — 손금(손바닥) 사진만 받아요.</li><li>선택한 손금 사진은 내 브라우저 안에서만 미리 보여요.</li><li>현재 시안 단계에서는 사진 파일이 서버로 전송·저장되지 않아요.</li><li>분석 직후와 페이지를 나가는 즉시 메모리에서 삭제돼요.</li><li>결과 카드(1080×1350)에는 풀이 결과만 담기고 사진은 들어가지 않아요.</li></ul><h3>2. 보관함</h3><ul><li>보관함에는 풀이 글자만 내 기기(localStorage)에 최대 50건 저장돼요.</li><li>사진은 보관함에 절대 저장되지 않아요.</li></ul><h3>3. 정식 오픈 시</h3><ul><li>실제 손금 사진 분석은 Google Gemini Vision API에 위탁하며, 전송한 손금 사진은 분석 직후 파기해요.</li><li>로그인 시 이메일 등 계정 정보를 Supabase에 안전하게 보관해요.</li></ul><h3>4. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
+      sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>손금 사진은 분석 후 바로 삭제</strong><p>손금 사진은 서버에 저장하지 않습니다. 분석이 끝나는 순간 바로 사라져요. 결과 카드와 보관함에도 사진은 담기지 않아요.</p></div></div><h3>1. 손금 사진 처리</h3><ul><li>손금(손바닥) 사진만 사용하며 분석 후 바로 삭제해요.</li><li>선택한 손금 사진은 내 브라우저 안에서만 미리 보여요.</li><li>현재 시안 단계에서는 사진 파일이 서버로 전송·저장되지 않아요.</li><li>분석 직후와 페이지를 나가는 즉시 메모리에서 삭제돼요.</li><li>결과 카드(1080×1350)에는 풀이 결과만 담기고 사진은 들어가지 않아요.</li></ul><h3>2. 보관함</h3><ul><li>보관함에는 풀이 글자만 내 기기(localStorage)에 최대 50건 저장돼요.</li><li>사진은 보관함에 절대 저장되지 않아요.</li></ul><h3>3. 정식 오픈 시</h3><ul><li>실제 손금 사진 분석은 Google Gemini Vision API에 위탁하며, 전송한 손금 사진은 분석 직후 파기해요.</li><li>로그인 시 이메일 등 계정 정보를 Supabase에 안전하게 보관해요.</li></ul><h3>4. 문의</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ 시안용 예시이며 정식 오픈 전에 전문가 검토를 거쳐 확정돼요.</p>',
       sheetInviteTitle: '별 나눠주기',
       sheetInviteBody: '<div class="sheet-hero"><span class="sheet-emoji">🎁</span><h3>친구에게 별을 나눠주세요</h3><p>친구가 내 링크로 들어오면 <strong>둘 다 ⭐ 별 1개</strong>를 받아요. 초대한 쪽은 최대 5개까지 받을 수 있어요.</p></div><button class="btn primary" type="button" disabled>초대 링크 만들기 (정식 오픈 시)</button><p class="sheet-small">로그인이 열리면 바로 쓸 수 있어요.</p>',
       installHeroTitle: '홈 화면에 별별손금 추가하기', installNowBtn: '📲 지금 바로 추가하기', installNowNote: '버튼 한 번이면 홈 화면에 추가돼요.', toastInstalled: '✅ 홈 화면에 추가되었어요!', installInAppTitle: '지금은 앱 안 미리보기 창이에요', installInAppDesc: '오른쪽 위 ⋮ → Chrome에서 열기 후 홈 화면에 추가하면 돼요.', installOpenChrome: 'Chrome에서 열기',
@@ -473,6 +495,12 @@
         "cycleTag": "매주 같은 언덕 · 8주 순환 리딩",
         "evidenceTitle": "수상학 근거",
         "evidenceText": "동·서양 전통 수상학은 일주일 7요일을 손바닥의 7대 행성 언덕에 하나씩 짝지어요. 일요일=태양구(약지 아래), 월요일=월구(새끼손가락 아래 바깥쪽), 화요일=화성구(손바닥 안쪽), 수요일=수성구(새끼손가락 아래), 목요일=목성구(검지 아래), 금요일=금성구(엄지 아래), 토요일=토성구(중지 아래). 오늘 요일이 가리키는 언덕을 보면 그날 잘 흐르는 기운이 보인다고 해요.",
+        mapHint: "손바닥의 7대 행성 언덕 · 눌러서 하나씩 살펴보기",
+        mapToday: "오늘",
+        mapAria: "7대 행성 언덕 선택",
+        mountShort: ["태양구", "월구", "화성구", "수성구", "목성구", "금성구", "토성구"],
+        dayShort: ["일", "월", "화", "수", "목", "금", "토"],
+        pillLabels: ["일 태양구", "월 월구", "화 화성구", "수 수성구", "목 목성구", "금 금성구", "토 토성구"],
         keywords: [
           { emoji: '🌿', word: '고요한 추진력', line: '오늘은 서두르지 않아도 일이 제 속도로 굴러가요. 한 가지에 집중하면 생각보다 멀리 가요.' },
           { emoji: '✨', word: '반짝이는 결단', line: '망설이던 작은 결정 하나를 오늘 정하면 마음이 한결 가벼워져요.' },
@@ -893,7 +921,7 @@
         eyebrow: '🐑 2027 Flow · Year of the Goat',
         heading: 'A year where steady pushes bear fruit',
         score: 82,
-        summary: 'The steadiness of your palm and your calm powers of recovery suit 2027 well. You shine more in autumn than in a hurried spring.',
+        summary: 'The steadiness of your palm and your calm powers of recovery suit {year} well. You shine more in autumn than in a hurried spring.',
         seasons: [
           { name: 'Spring', score: 84, text: 'Time to plant — good for learning and starting' },
           { name: 'Summer', score: 76, text: 'Stamina before speed — take care of your energy first' },
@@ -915,12 +943,33 @@
         seasonHead: 'Season by season',
         btnPalm: 'My palm reading'
       },
+      ganji: {
+        stems: ['Gap', 'Eul', 'Byeong', 'Jeong', 'Mu', 'Gi', 'Gyeong', 'Sin', 'Im', 'Gye'],
+        branches: ['ja', 'chuk', 'in', 'myo', 'jin', 'sa', 'o', 'mi', 'sin', 'yu', 'sul', 'hae'],
+        animals: ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'],
+        animalsHan: ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'],
+        elems: { wood: 'Wood (木)', fire: 'Fire (火)', earth: 'Earth (土)', metal: 'Metal (金)', water: 'Water (水)' },
+        yearLabel: '{year} {stem}{branch} ({stemHan}{branchHan}) · Year of the {animal}',
+        yearShort: '{year} {stem}{branch}',
+        tileTitle: '{year} · Year of the {animal}\nFlow',
+        eyebrow: '{emoji} {yearLabel} · Flow',
+        zodiac: '{emoji} Year of the {animal} ({animalHan})',
+        groundTitle: 'My Palm × {yearShort} ({elPair}) · Year Flow',
+        groundIntro: 'Your four palm lines — Life, Wealth, Head and Heart — are a fixed map. Each year, the energy of its heavenly stem and earthly branch flows over them to shape that year’s reading. {yearLabel} carries the energy of {A} and {B}.',
+        groundLines: [
+          { k: 'life', tag: 'Life line', sub: 'Stamina · daily rhythm', text: '{A} lifts your vitality, while {B} keeps your daily rhythm steady.' },
+          { k: 'wealth', tag: 'Wealth line', sub: 'Practical · money sense', text: '{A} opens a door to new income, while {B} helps you keep what you save.' },
+          { k: 'head', tag: 'Head line', sub: 'Focus · analysis', text: '{A} speeds up your decisions, while {B} helps you avoid slips.' },
+          { k: 'heart', tag: 'Heart line', sub: 'Empathy · connection', text: '{A} opens the way you express feelings, while {B} keeps your bonds comfortable.' }
+        ],
+        groundNote: 'A reference reading that layers traditional heavenly-stem and earthly-branch energy over your four palm lines.'
+      },
       sheetLoginTitle: 'Sign in',
       sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>Connected at official launch</h3><p>One <strong>Byeolbyeol account</strong> signs you in to Byeolbyeol Saju, Byeolbyeol Tarot and Byeolbyeol Palm. This is a draft, so every menu works without signing in.</p></div><div class="auth-chips"><span>G Google</span><span>💬 Kakao</span><span>✉️ Email</span></div><p class="sheet-small">At launch this connects through Supabase auth, and the ⭐ Star wallet is shared by all three apps.</p>',
       sheetTermsTitle: 'Terms of Use',
       sheetTermsBody: '<h3>1. Nature of the service</h3><p>Byeolbyeol Palm is AI-based content for fun and self-reflection, grounded in traditional interpretation. It is not medical, scientific, legal or investment advice.</p><h3>2. Use and pricing</h3><p>Anyone aged 14 or older can use Today’s Palm Energy (free) and the trial samples. My Precision Palm Reading opens with ⭐ 1 Star (₩990) at launch. Deep dives are ⭐ 1 Star (₩990) per line, or ⭐ 2 Stars (₩1,900) for all four in one bundle. Palm Match compares two palms for ⭐ 2 Stars (₩1,900). Stars top up at 10+1 for ₩9,900.</p><h3>3. Palm photos</h3><p>Please upload only your own palm photo. No face photos accepted. Palm photos are deleted immediately after analysis.</p><h3>4. Limitation of liability</h3><p>Decisions made with the reading and their outcomes are the user’s own.</p><h3>5. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft terms for this prototype; final wording will be reviewed before launch.</p>',
       sheetPrivacyTitle: 'Privacy Policy',
-      sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>No face photos · 0 palm photos stored</strong><p>Palm photos are never stored on a server. They vanish the moment the reading ends. Neither the result card nor the archive holds a photo.</p></div></div><h3>1. Palm photo handling</h3><ul><li>No face photos — we only accept palm (hand) photos.</li><li>Your selected palm photo is previewed inside your browser only.</li><li>In this draft, the photo file is never sent to or stored on a server.</li><li>It is removed from memory right after the reading and as soon as you leave the page.</li><li>The result card (1080×1350) contains only the reading, never the photo.</li></ul><h3>2. Archive</h3><ul><li>The archive stores reading text only, on your device (localStorage), up to 50 items.</li><li>Photos are never saved in the archive.</li></ul><h3>3. At official launch</h3><ul><li>Real palm photo analysis will be entrusted to the Google Gemini Vision API, and photos sent are discarded right after analysis.</li><li>On sign-in, account details such as email are kept securely in Supabase.</li></ul><h3>4. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft policy for this prototype; final wording will be reviewed before launch.</p>',
+      sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>Palm photos are deleted right after the reading</strong><p>Palm photos are never stored on a server. They vanish the moment the reading ends. Neither the result card nor the archive holds a photo.</p></div></div><h3>1. Palm photo handling</h3><ul><li>We use only your palm (hand) photo and delete it right after the reading.</li><li>Your selected palm photo is previewed inside your browser only.</li><li>In this draft, the photo file is never sent to or stored on a server.</li><li>It is removed from memory right after the reading and as soon as you leave the page.</li><li>The result card (1080×1350) contains only the reading, never the photo.</li></ul><h3>2. Archive</h3><ul><li>The archive stores reading text only, on your device (localStorage), up to 50 items.</li><li>Photos are never saved in the archive.</li></ul><h3>3. At official launch</h3><ul><li>Real palm photo analysis will be entrusted to the Google Gemini Vision API, and photos sent are discarded right after analysis.</li><li>On sign-in, account details such as email are kept securely in Supabase.</li></ul><h3>4. Contact</h3><p>help.bbstudio@gmail.com</p><p class="sheet-small">※ Draft policy for this prototype; final wording will be reviewed before launch.</p>',
       sheetInviteTitle: 'Share a Star',
       sheetInviteBody: '<div class="sheet-hero"><span class="sheet-emoji">🎁</span><h3>Share a star with a friend</h3><p>When a friend joins through your link, <strong>you both get ⭐ 1 Star</strong>. The inviter earns up to 5.</p></div><button class="btn primary" type="button" disabled>Create invite link (at launch)</button><p class="sheet-small">Available as soon as sign-in opens.</p>',
       installHeroTitle: 'Add Byeolbyeol Palm to your home screen', installNowBtn: '📲 Add it now', installNowNote: 'One tap adds it to your Home Screen.', toastInstalled: '✅ Added to your Home Screen!', installInAppTitle: 'You’re in an in-app preview', installInAppDesc: 'Tap ⋮ → Open in Chrome, then add it to your Home Screen.', installOpenChrome: 'Open in Chrome',
@@ -1005,6 +1054,12 @@
         "cycleTag": "Same mount each week · 8-week rotating reading",
         "evidenceTitle": "Palmistry basis",
         "evidenceText": "Traditional Eastern and Western palmistry pairs each of the seven days with one of the seven planetary mounts of the palm. Sunday = Mount of Sun (under the ring finger), Monday = Mount of Moon (outer edge below the pinky), Tuesday = Mount of Mars (inner palm), Wednesday = Mount of Mercury (below the pinky), Thursday = Mount of Jupiter (under the index finger), Friday = Mount of Venus (below the thumb), Saturday = Mount of Saturn (under the middle finger). Reading the mount for today’s weekday shows the energy that flows best for the day.",
+        mapHint: "The 7 planetary mounts of the palm · tap one to explore",
+        mapToday: "Today",
+        mapAria: "Choose one of the 7 planetary mounts",
+        mountShort: ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"],
+        dayShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        pillLabels: ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"],
         keywords: [
           { emoji: '🌿', word: 'Quiet Momentum', line: 'You do not have to rush today; things move at their own pace. Focus on one thing and you will go further than you think.' },
           { emoji: '✨', word: 'Bright Decision', line: 'Settle one small choice you have been putting off, and your mind will feel lighter today.' },
@@ -1430,7 +1485,7 @@
         "eyebrow": "🐑 2027 丁未年の運の流れ",
         "heading": "落ち着いて押し進めれば実りが見える一年",
         "score": 82,
-        "summary": "手相の粘り強さと穏やかな回復力は2027年によく合う流れです。急ぐ春よりも秋に光ります。",
+        "summary": "手相の粘り強さと穏やかな回復力は{year}年によく合う流れです。急ぐ春よりも秋に光ります。",
         "seasons": [
             {
   "name": "春",
@@ -1461,12 +1516,33 @@
         "seasonHead": "季節ごとの流れ",
         "btnPalm": "自分の手相を見る"
       },
+      ganji: {
+        stems: ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'],
+        branches: ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'],
+        animals: ['ネズミ', 'ウシ', 'トラ', 'ウサギ', 'タツ', 'ヘビ', 'ウマ', 'ヒツジ', 'サル', 'トリ', 'イヌ', 'イノシシ'],
+        animalsHan: ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'],
+        elems: { wood: '木', fire: '火', earth: '土', metal: '金', water: '水' },
+        yearLabel: '{year} {stemHan}{branchHan}年（{animalHan}年）',
+        yearShort: '{year} {stemHan}{branchHan}年',
+        tileTitle: '{year} {stemHan}{branchHan}年\n運の流れ',
+        eyebrow: '{emoji} {yearLabel}の運の流れ',
+        zodiac: '{emoji} {animalHan}年（{animal}）',
+        groundTitle: 'わたしの手相 × {yearShort}（{elPair}）運の流れ',
+        groundIntro: '手相の4本線（生命線・財運線・頭脳線・感情線）は変わらない地図。毎年めぐる天干と地支の気がその上を流れ、その年の運を作ります。{yearLabel}は{A}と{B}の気がともに流れる年です。',
+        groundLines: [
+          { k: 'life', tag: '生命線', sub: '体力・生活リズム', text: '{A}の気で活力がわき、{B}の気で生活のリズムが整います。' },
+          { k: 'wealth', tag: '財運線', sub: '堅実・お金の感覚', text: '{A}の気が新しい収入の扉を開き、{B}の気が貯めたお金を守ります。' },
+          { k: 'head', tag: '頭脳線', sub: '集中・分析力', text: '{A}の気が決断を早め、{B}の気がミスを減らします。' },
+          { k: 'heart', tag: '感情線', sub: '共感・ご縁', text: '{A}の気が気持ちの表現をひらき、{B}の気がご縁を心地よく続かせます。' }
+        ],
+        groundNote: '伝統的な干支の気を手相の4本線に重ねて読む参考コンテンツです。'
+      },
       "sheetLoginTitle": "ログイン",
       "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式オープン時に連携予定です</h3><p>星々四柱・星々タロットと同じ<strong>星々アカウント</strong>ひとつでログインできます。いまは試作体験なので、ログインなしでもすべてのメニューを試せます。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ メール</span></div><p class=\"sheet-small\">正式オープン時はSupabase認証で連携し、⭐ 星ウォレットも3つのアプリで共通です。</p>",
       "sheetTermsTitle": "利用規約",
       "sheetTermsBody": "<h3>1. サービスの性質</h3><p>星々手相はAIを活用し、伝統的な解釈に基づいて鑑定する楽しみと自己省察のためのコンテンツです。医学的・科学的な診断や法律・投資の助言ではありません。</p><h3>2. 利用と料金</h3><p>満14歳以上の方ならどなたでも、今日の手相エネルギー（無料）とお試しサンプルを利用できます。自分の手相精密鑑定は ⭐ 星1個（990ウォン）でひらきます（正式オープン時）。4本の深掘り分析は線ごとに各 ⭐ 星1個（990ウォン）、4本まとめると ⭐ 星2個（1,900ウォン）です。手相相性は二人の手相2枚の比較で ⭐ 星2個（1,900ウォン）です。星は10+1個9,900ウォンでチャージします。</p><h3>3. 手相写真の利用</h3><p>ご本人の手相（手のひら）写真のみアップロードしてください。顔写真は不要です。手相写真は分析後すぐに削除します。</p><h3>4. 責任の限界</h3><p>鑑定結果を参考にした決定とその結果はご利用者ご本人の責任です。</p><h3>5. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の規約例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
       "sheetPrivacyTitle": "プライバシーポリシー",
-      "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>顔写真は不要 · 手相写真の保存は0</strong><p>手相写真はサーバーに保存しません。分析が終わる瞬間にすぐ消えます。結果カードや保存ボックスにも写真は入りません。</p></div></div><h3>1. 手相写真の扱い</h3><ul><li>顔写真は不要 — 手相（手のひら）写真だけを受け付けます。</li><li>選んだ手相写真はご自身のブラウザの中だけでプレビューされます。</li><li>現在の試作段階では、写真ファイルがサーバーに送信・保存されることはありません。</li><li>分析直後、ページを離れた瞬間にメモリから削除されます。</li><li>結果カード（1080×1350）に入るのは鑑定結果だけで、写真は入りません。</li></ul><h3>2. 保存ボックス</h3><ul><li>保存ボックスには鑑定の文字だけを端末（localStorage）に最大50件保存します。</li><li>写真が保存ボックスに保存されることは決してありません。</li></ul><h3>3. 正式オープン時</h3><ul><li>実際の手相写真の分析はGoogle Gemini Vision APIに委託し、送信した手相写真は分析直後に破棄します。</li><li>ログイン時はメールなどのアカウント情報をSupabaseに安全に保管します。</li></ul><h3>4. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
+      "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>手相写真は分析後すぐ削除</strong><p>手相写真はサーバーに保存しません。分析が終わる瞬間にすぐ消えます。結果カードや保存ボックスにも写真は入りません。</p></div></div><h3>1. 手相写真の扱い</h3><ul><li>手相（手のひら）写真のみを使い、分析後すぐ削除します。</li><li>選んだ手相写真はご自身のブラウザの中だけでプレビューされます。</li><li>現在の試作段階では、写真ファイルがサーバーに送信・保存されることはありません。</li><li>分析直後、ページを離れた瞬間にメモリから削除されます。</li><li>結果カード（1080×1350）に入るのは鑑定結果だけで、写真は入りません。</li></ul><h3>2. 保存ボックス</h3><ul><li>保存ボックスには鑑定の文字だけを端末（localStorage）に最大50件保存します。</li><li>写真が保存ボックスに保存されることは決してありません。</li></ul><h3>3. 正式オープン時</h3><ul><li>実際の手相写真の分析はGoogle Gemini Vision APIに委託し、送信した手相写真は分析直後に破棄します。</li><li>ログイン時はメールなどのアカウント情報をSupabaseに安全に保管します。</li></ul><h3>4. お問い合わせ</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 試作用の例であり、正式オープン前に専門家のレビューを経て確定します。</p>",
       "sheetInviteTitle": "星をシェア",
       "sheetInviteBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">🎁</span><h3>友だちに星をシェアしましょう</h3><p>友だちが私のリンクから入ると<strong>二人とも ⭐ 星1個</strong>をもらえます。招待した側は最大5個まで受け取れます。</p></div><button class=\"btn primary\" type=\"button\" disabled>招待リンクを作る（正式オープン時）</button><p class=\"sheet-small\">ログインがひらいたらすぐ使えます。</p>",
       "installHeroTitle": "星々手相をホーム画面に追加", "installNowBtn": "📲 今すぐ追加する", "installNowNote": "1回タップするだけでホーム画面に追加されます。", "toastInstalled": "✅ ホーム画面に追加しました！", "installInAppTitle": "アプリ内のプレビューで開いています", "installInAppDesc": "右上の ⋮ →「Chrome で開く」を選んでから、ホーム画面に追加してください。", "installOpenChrome": "Chrome で開く",
@@ -1551,6 +1627,12 @@
         "cycleTag": "毎週同じ丘 · 8週間の循環リーディング",
         "evidenceTitle": "手相学の根拠",
         "evidenceText": "東洋・西洋の伝統手相学では、一週間の7曜日を手のひらの7大惑星の丘に一つずつ対応させます。日曜日＝太陽丘（薬指の下）、月曜日＝月丘（小指の下の外側）、火曜日＝火星丘（手のひらの内側）、水曜日＝水星丘（小指のすぐ下）、木曜日＝木星丘（人差し指の下）、金曜日＝金星丘（親指の下）、土曜日＝土星丘（中指の下）。今日の曜日が指す丘を見ると、その日よく流れる気が見えると言われています。",
+        mapHint: "手のひらの7大惑星の丘 · タップして見てみましょう",
+        mapToday: "今日",
+        mapAria: "7大惑星の丘を選択",
+        mountShort: ["太陽丘", "月丘", "火星丘", "水星丘", "木星丘", "金星丘", "土星丘"],
+        dayShort: ["日", "月", "火", "水", "木", "金", "土"],
+        pillLabels: ["日 太陽丘", "月 月丘", "火 火星丘", "水 水星丘", "木 木星丘", "金 金星丘", "土 土星丘"],
         "keywords": [
             {
   "emoji": "🌿",
@@ -2127,7 +2209,7 @@
         "eyebrow": "🐑 2027 丁未年運勢走向",
         "heading": "穩穩推進就能看見成果的一年",
         "score": 82,
-        "summary": "手相的踏實與沉穩的恢復力很適合 2027 年的走勢。比起急躁的春天，秋天更能發光。",
+        "summary": "手相的踏實與沉穩的恢復力很適合 {year} 年的走勢。比起急躁的春天，秋天更能發光。",
         "seasons": [
             {
   "name": "春",
@@ -2158,12 +2240,33 @@
         "seasonHead": "四季走向",
         "btnPalm": "看我的手相"
       },
+      ganji: {
+        stems: ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'],
+        branches: ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'],
+        animals: ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'],
+        animalsHan: ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'],
+        elems: { wood: '木', fire: '火', earth: '土', metal: '金', water: '水' },
+        yearLabel: '{year} {stemHan}{branchHan}年（{animalHan}年）',
+        yearShort: '{year} {stemHan}{branchHan}年',
+        tileTitle: '{year} {stemHan}{branchHan}年\n運勢走向',
+        eyebrow: '{emoji} {yearLabel}運勢走向',
+        zodiac: '{emoji} {animalHan}年（{animal}）',
+        groundTitle: '我的手相 × {yearShort}（{elPair}）運勢走向',
+        groundIntro: '手相四線（生命線、財運線、頭腦線、感情線）是不變的地圖。每一年流轉的天干地支之氣會流過其上，形成那一年的運勢。{yearLabel}是 {A} 與 {B} 之氣同行的年份。',
+        groundLines: [
+          { k: 'life', tag: '生命線', sub: '體力・生活節奏', text: '{A}之氣帶來活力，{B}之氣讓生活節奏更穩。' },
+          { k: 'wealth', tag: '財運線', sub: '務實・金錢嗅覺', text: '{A}之氣打開新的收入之門，{B}之氣守住存下的錢。' },
+          { k: 'head', tag: '頭腦線', sub: '專注・分析力', text: '{A}之氣讓決斷更快，{B}之氣減少失誤。' },
+          { k: 'heart', tag: '感情線', sub: '共感・緣分', text: '{A}之氣打開心情的表達，{B}之氣讓關係更自在。' }
+        ],
+        groundNote: '把傳統干支之氣疊在手相四線上的參考內容。'
+      },
       "sheetLoginTitle": "登入",
       "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式上線時將開放連結</h3><p>用與星辰八字・星辰塔羅相同的<strong>星辰帳號</strong>一個就能登入。目前是試作體驗，不用登入也能點開所有選單。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ 電子郵件</span></div><p class=\"sheet-small\">正式上線時會以 Supabase 驗證連結，⭐ 星星錢包也由三個 App 共用。</p>",
       "sheetTermsTitle": "服務條款",
       "sheetTermsBody": "<h3>1. 服務性質</h3><p>星辰手相是運用 AI、依據傳統解讀的娛樂與自我省思內容。並非醫學或科學診斷，也不是法律或投資建議。</p><h3>2. 使用與費用</h3><p>年滿 14 歲者皆可使用今日手相能量（免費）與體驗用樣本。我的精密手相解讀以 ⭐ 星星 1 顆（990 韓元）開啟（正式上線時）。4 線深度分析每線各 ⭐ 星星 1 顆（990 韓元），4 線全部合購為 ⭐ 星星 2 顆（1,900 韓元）。手相速配以兩個人的手相 2 張比較，為 ⭐ 星星 2 顆（1,900 韓元）。星星以 10+1 顆 9,900 韓元儲值。</p><h3>3. 手相照片使用</h3><p>請僅上傳您本人的手相（手掌）照片。不收人臉照片。手相照片於分析後立即刪除。</p><h3>4. 責任限制</h3><p>參考解讀結果所做的決定及其後果，由使用者本人承擔。</p><h3>5. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作條款範例，正式上線前將經專家審閱後確定。</p>",
       "sheetPrivacyTitle": "隱私權政策",
-      "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>不收人臉照片 · 手相照片儲存 0</strong><p>手相照片不會存到伺服器。分析結束的瞬間就立即消失。結果卡片與收藏庫也不會放入照片。</p></div></div><h3>1. 手相照片處理</h3><ul><li>不收人臉照片——只接受手相（手心）照片。</li><li>所選的手相照片只會在自己的瀏覽器內預覽。</li><li>目前試作階段不會把照片檔傳送或儲存到伺服器。</li><li>分析後與離開頁面的瞬間，就會從記憶體中刪除。</li><li>結果卡片（1080×1350）只包含解讀結果，不會放入照片。</li></ul><h3>2. 收藏庫</h3><ul><li>收藏庫只把解讀文字存在自己的裝置（localStorage），最多 50 則。</li><li>照片絕對不會儲存在收藏庫。</li></ul><h3>3. 正式上線時</h3><ul><li>實際的手相照片分析會委託 Google Gemini Vision API，傳送的手相照片會在分析後立即銷毀。</li><li>登入時，電子郵件等帳號資訊會安全地保存在 Supabase。</li></ul><h3>4. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作範例，正式上線前將經專家審閱後確定。</p>",
+      "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>手相照片於分析後立即刪除</strong><p>手相照片不會存到伺服器。分析結束的瞬間就立即消失。結果卡片與收藏庫也不會放入照片。</p></div></div><h3>1. 手相照片處理</h3><ul><li>只使用手相（手心）照片，並於分析後立即刪除。</li><li>所選的手相照片只會在自己的瀏覽器內預覽。</li><li>目前試作階段不會把照片檔傳送或儲存到伺服器。</li><li>分析後與離開頁面的瞬間，就會從記憶體中刪除。</li><li>結果卡片（1080×1350）只包含解讀結果，不會放入照片。</li></ul><h3>2. 收藏庫</h3><ul><li>收藏庫只把解讀文字存在自己的裝置（localStorage），最多 50 則。</li><li>照片絕對不會儲存在收藏庫。</li></ul><h3>3. 正式上線時</h3><ul><li>實際的手相照片分析會委託 Google Gemini Vision API，傳送的手相照片會在分析後立即銷毀。</li><li>登入時，電子郵件等帳號資訊會安全地保存在 Supabase。</li></ul><h3>4. 聯絡方式</h3><p>help.bbstudio@gmail.com</p><p class=\"sheet-small\">※ 此為試作範例，正式上線前將經專家審閱後確定。</p>",
       "sheetInviteTitle": "分享星星",
       "sheetInviteBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">🎁</span><h3>把星星分享給朋友吧</h3><p>朋友透過我的連結進入時，<strong>雙方各得 ⭐ 星星 1 顆</strong>。邀請的一方最多可獲得 5 顆。</p></div><button class=\"btn primary\" type=\"button\" disabled>製作邀請連結（正式上線時）</button><p class=\"sheet-small\">登入開放後就能馬上使用。</p>",
       "installHeroTitle": "把星辰手相加到主畫面", "installNowBtn": "📲 立即加入", "installNowNote": "按一下就能加到主畫面。", "toastInstalled": "✅ 已加入主畫面！", "installInAppTitle": "目前在 App 內的預覽視窗開啟", "installInAppDesc": "點右上角 ⋮ →「在 Chrome 中開啟」，再加入到主畫面即可。", "installOpenChrome": "在 Chrome 中開啟",
@@ -2248,6 +2351,12 @@
         "cycleTag": "每週同一丘位 · 八週循環解讀",
         "evidenceTitle": "手相學依據",
         "evidenceText": "東西方傳統手相學把一週七天各對應手掌上的七大行星丘：週日＝太陽丘（無名指下方）、週一＝月丘（小指下方外側）、週二＝火星丘（手掌內側）、週三＝水星丘（小指正下方）、週四＝木星丘（食指下方）、週五＝金星丘（拇指下方）、週六＝土星丘（中指下方）。看今天星期所對應的丘位，就能看見當天最順的能量。",
+        mapHint: "手掌七大行星丘 · 點一下逐一查看",
+        mapToday: "今天",
+        mapAria: "選擇七大行星丘",
+        mountShort: ["太陽丘", "月丘", "火星丘", "水星丘", "木星丘", "金星丘", "土星丘"],
+        dayShort: ["日", "一", "二", "三", "四", "五", "六"],
+        pillLabels: ["日 太陽丘", "一 月丘", "二 火星丘", "三 水星丘", "四 木星丘", "五 金星丘", "六 土星丘"],
         "keywords": [
             {
   "emoji": "🌿",
@@ -3894,8 +4003,8 @@
           '<span class="m-tags"><span class="tag star">' + esc(t.tagCompat) + '</span></span>' +
         '</button>' +
         '<button class="menu-card card-2027" type="button" data-go="2027">' +
-          '<span class="m-icon" aria-hidden="true">🐑</span>' +
-          '<span class="m-title">' + esc(t.y2027Title).replace(/\n/g, '<br>') + '</span>' +
+          '<span class="m-icon" aria-hidden="true">' + yearGanji(activeFortuneYear()).emoji + '</span>' +
+          '<span class="m-title">' + esc(ganjiText('tileTitle', yearGanji(activeFortuneYear()))).replace(/\n/g, '<br>') + '</span>' +
           '<span class="m-desc">' + esc(t.y2027Desc) + '</span>' +
           '<span class="m-tags"><span class="tag soft">' + esc(t.tagY2027) + '</span></span>' +
         '</button>' +
@@ -4599,10 +4708,190 @@
       '<p class="dt-line" id="dcTypeLine"><span class="dt-line-tag">' + esc(d.typeLineLabel) + '</span> ' + esc(dailyTypeLine(d, cur, kwWord)) + '</p>' +
     '</section>';
   }
-  function dailyEvidenceHtml(d) {
+  /* =========================================================
+     v20 : 7대 행성 언덕 손바닥 다이어그램 (#daily · 📜 수상학 근거)
+     index 0..6 = 일요일..토요일 — DAILY.*.mounts · weekdays 순서와 동일
+     오른손 손바닥(엄지 왼쪽) 기준 · 인라인 SVG(외부 자산 0 · CSP 안전)
+     ========================================================= */
+  var PALM_MAP = [
+    /* 0 태양구 Sun — 약지 바로 아래 */            { x: 218, y: 186, lx: 203, ly: 215, px: 312, py: 146, side: 'r' },
+    /* 1 월구 Moon — 새끼손가락 아래 바깥쪽 */     { x: 226, y: 294, lx: 221, ly: 318, px: 312, py: 334, side: 'r' },
+    /* 2 화성구 Mars — 손바닥 안쪽 두뇌선 주변 */  { x: 166, y: 242, lx: 166, ly: 266, px: 46, py: 236, side: 'l' },
+    /* 3 수성구 Mercury — 새끼손가락 바로 아래 */  { x: 246, y: 212, lx: 236, ly: 236, px: 312, py: 206, side: 'r' },
+    /* 4 목성구 Jupiter — 검지 바로 아래 */        { x: 150, y: 188, lx: 150, ly: 212, px: 48, py: 162, side: 'l' },
+    /* 5 금성구 Venus — 엄지 아래 도톰한 부분 */   { x: 116, y: 282, lx: 116, ly: 306, px: 46, py: 314, side: 'l' },
+    /* 6 토성구 Saturn — 중지 바로 아래 */         { x: 184, y: 166, lx: 184, ly: 195, px: 184, py: 26, side: 't' }
+  ];
+  var PM_STAR = 'M0 -5 C0.85 -1.5 1.5 -0.85 5 0 C1.5 0.85 0.85 1.5 0 5 C-0.85 1.5 -1.5 0.85 -5 0 C-1.5 -0.85 -0.85 -1.5 0 -5 Z';
+  function pmTextW(str, size) {
+    var w = 0;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c === 32) w += size * 0.3;
+      else if (c > 0x2E7F) w += size;
+      else w += size * 0.6;
+    }
+    return w;
+  }
+  function pmMountAria(d, i, isToday) {
+    var m = (d.mounts || [])[i] || {};
+    var wd = (d.weekdays || [])[i] || {};
+    return (m.name || '') + ' · ' + (wd.day || '') + (isToday ? ' · ' + (d.mapToday || '') : '');
+  }
+  function pmInfoHtml(d, idx, todayIdx) {
+    var m = (d.mounts || [])[idx] || {};
+    var wd = (d.weekdays || [])[idx] || {};
+    var isToday = idx === todayIdx;
+    return (isToday ? '<span class="pm-info-today">' + esc(d.mapToday || '') + '</span>' : '') +
+      '<strong class="pm-info-name">' + esc(m.name || '') + '</strong>' +
+      '<span class="pm-info-sep" aria-hidden="true">·</span>' +
+      '<span class="pm-info-day">' + esc(wd.day || '') + '</span>' +
+      '<span class="pm-info-sep" aria-hidden="true">·</span>' +
+      '<span class="pm-info-where">' + esc(m.where || '') + '</span>' +
+      '<span class="pm-info-sep" aria-hidden="true">·</span>' +
+      '<span class="pm-info-meaning">' + esc(m.meaning || '') + '</span>';
+  }
+  function palmMountMapSVG(d, sel, todayIdx) {
+    var shorts = d.mountShort || [];
+    var pills = d.pillLabels || shorts;
+    var mounts = d.mounts || [];
+    var PILL_FS = 11.5;
+    var nodes = '', acts = '', ok = '';
+    for (var i = 0; i < 7; i++) {
+      var g = PALM_MAP[i];
+      var m = mounts[i] || {};
+      var shortName = esc(shorts[i] || m.name || '');
+      var isToday = i === todayIdx;
+      var isSel = i === sel;
+      var aria = esc(pmMountAria(d, i, isToday));
+      nodes +=
+        '<g class="pm-node' + (isToday ? ' is-today' : '') + (isSel ? ' is-sel' : '') + '" data-pm-mount="' + i + '" data-pm-day="' + i + '" role="button" tabindex="0" aria-pressed="' + (isSel ? 'true' : 'false') + '" aria-label="' + aria + '">' +
+          '<circle class="pm-hit" cx="' + g.x + '" cy="' + g.y + '" r="17"/>' +
+          '<circle class="pm-tzone" cx="' + g.x + '" cy="' + g.y + '" r="20"/>' +
+          '<circle class="pm-zone" cx="' + g.x + '" cy="' + g.y + '" r="14"/>' +
+          '<circle class="pm-todayring" cx="' + g.x + '" cy="' + g.y + '" r="11.5"/>' +
+          '<circle class="pm-dot" cx="' + g.x + '" cy="' + g.y + '" r="6.2"/>' +
+          '<circle class="pm-dotcore" cx="' + (g.x - 1.6) + '" cy="' + (g.y - 1.9) + '" r="2"/>' +
+          '<text class="pm-lab" x="' + g.lx + '" y="' + g.ly + '" text-anchor="middle">' + shortName + '</text>' +
+          (isToday ? '<path class="pm-star" d="' + PM_STAR + '" transform="translate(' + (g.x + 13) + ',' + (g.y - 12) + ') scale(0.95)"/>' : '') +
+        '</g>';
+
+      /* 선택된 언덕 전용 레이어 — 황금빛 후광 · 굵은 점 · 선명한 라벨 알약 */
+      var ptext = pills[i] || shorts[i] || m.name || '';
+      var tw = pmTextW(ptext, PILL_FS);
+      var starW = isToday ? 11 : 0;
+      var w = 11 + starW + tw + 11;
+      var rx, py = g.py;
+      if (g.side === 'l') rx = 4;
+      else if (g.side === 'r') rx = 356 - w;
+      else rx = g.px - w / 2;
+      var sx, sy;
+      if (g.side === 'l') { sx = rx + w + 2; sy = py; }
+      else if (g.side === 'r') { sx = rx - 2; sy = py; }
+      else { sx = rx + w / 2; sy = py + 13; }
+      var ddx = g.x - sx, ddy = g.y - sy, dl = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+      var ex = g.x - ddx / dl * 18, ey = g.y - ddy / dl * 18;
+      acts +=
+        '<g class="pm-act" data-pm-mount="' + i + '" data-pm-active="' + i + '" aria-hidden="true">' +
+          '<circle class="pm-halo" cx="' + g.x + '" cy="' + g.y + '" r="23" fill="url(#pmHalo)"/>' +
+          '<circle class="pm-ring" cx="' + g.x + '" cy="' + g.y + '" r="16"/>' +
+          '<circle class="pm-dot-on" cx="' + g.x + '" cy="' + g.y + '" r="8.4" fill="url(#pmDotOn)"/>' +
+          '<circle class="pm-dot-oncore" cx="' + (g.x - 2.2) + '" cy="' + (g.y - 2.6) + '" r="2.5"/>' +
+          '<path class="pm-lead" d="M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '"/>' +
+          '<g class="pm-pillwrap" data-pm-mount="' + i + '" transform="translate(' + rx.toFixed(1) + ',' + (py - 12).toFixed(1) + ')">' +
+            '<rect class="pm-pillbg" x="0" y="0" width="' + w.toFixed(1) + '" height="24" rx="12"/>' +
+            (isToday ? '<path class="pm-pstar" d="' + PM_STAR + '" transform="translate(16,12) scale(0.95)"/>' : '') +
+            '<text class="pm-pilltext" x="' + (11 + starW).toFixed(1) + '" y="15.9">' + esc(ptext) + '</text>' +
+          '</g>' +
+        '</g>';
+    }
+    return '<svg class="pm-svg" id="palmMapSvg" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="' + esc(d.mapAria || '') + '" data-sel="' + sel + '" data-today="' + todayIdx + '">' +
+      '<defs>' +
+        '<linearGradient id="pmHand" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="396"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#EFFAF6"/><stop offset="1" stop-color="#D9F2EA"/></linearGradient>' +
+        '<radialGradient id="pmHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC65C" stop-opacity="0.92"/><stop offset="0.52" stop-color="#F9C55A" stop-opacity="0.46"/><stop offset="1" stop-color="#FFD580" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="pmPill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9E8"/><stop offset="1" stop-color="#FFE0A0"/></linearGradient>' +
+        '<radialGradient id="pmDotOn" cx="0.36" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFE08A"/><stop offset="0.55" stop-color="#F7B23B"/><stop offset="1" stop-color="#DD8A12"/></radialGradient>' +
+      '</defs>' +
+      '<g class="pm-handwrap" aria-hidden="true">' +
+        '<rect class="pm-finger" x="136" y="92" width="28" height="84" rx="14" transform="rotate(-6 150 134)"/>' +
+        '<rect class="pm-finger" x="166" y="66" width="29" height="110" rx="14.5" transform="rotate(-1 180.5 121)"/>' +
+        '<rect class="pm-finger" x="198" y="84" width="28" height="94" rx="14" transform="rotate(5 212 131)"/>' +
+        '<rect class="pm-finger" x="228" y="116" width="24" height="70" rx="12" transform="rotate(12 240 151)"/>' +
+        '<path class="pm-palm" d="M142 160 C146 142 164 136 186 136 C214 136 240 144 254 164 C264 184 268 218 264 250 C260 288 240 326 204 342 C216 352 222 372 220 394 L152 394 C152 372 156 354 146 340 C122 326 102 302 96 268 C90 242 96 214 108 194 C116 180 128 170 142 160 Z"/>' +
+        '<path class="pm-thumbfill" d="M110 278 L56 208 A14 14 0 0 1 78 191 L132 260 L110 278 Z"/>' +
+        '<path class="pm-thumbline" d="M110 278 L56 208 A14 14 0 0 1 78 191 L132 260"/>' +
+        '<path class="pm-line heart" d="M256 198 C238 182 210 174 182 174 C172 174 162 177 154 182"/>' +
+        '<path class="pm-line head" d="M128 216 C158 204 206 206 256 228"/>' +
+        '<path class="pm-line life" d="M128 216 C140 238 148 266 156 304 C158 314 162 324 168 334"/>' +
+        '<path class="pm-line fate" d="M186 322 C186 296 188 268 192 240"/>' +
+      '</g>' +
+      '<g class="pm-nodes">' + nodes + '</g>' +
+      '<g class="pm-actives">' + acts + '</g>' +
+    '</svg>';
+  }
+  function dailyMountMapHtml(d, f) {
+    var today = f.weekday;
+    var sel = state.dailyMountSel;
+    if (sel === null || sel === undefined || sel < 0 || sel > 6) sel = today;
+    var mounts = d.mounts || [];
+    var chips = d.dayShort || [];
+    var pills = chips.map(function (ch, i) {
+      var m = mounts[i] || {};
+      var isToday = i === today;
+      var isSel = i === sel;
+      return '<button type="button" class="pm-pill' + (isToday ? ' is-today' : '') + (isSel ? ' is-sel' : '') + '" data-pm-mount="' + i + '" aria-pressed="' + (isSel ? 'true' : 'false') + '" aria-label="' + esc(pmMountAria(d, i, isToday)) + '">' +
+        '<span class="pm-chip" aria-hidden="true">' + esc(ch || '') + '</span>' +
+        '<span class="pm-pname">' + esc(m.name || '') + '</span>' +
+        (isToday ? '<svg class="pm-pstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.9 6.6 14.7 8.4 20.4 9.3 C14.7 10.2 12.9 12 12 17.6 C11.1 12 9.3 10.2 3.6 9.3 C9.3 8.4 11.1 6.6 12 1 Z"/></svg>' : '') +
+      '</button>';
+    }).join('');
+    return '<div class="pm-figure" id="palmMountMap">' +
+      '<p class="pm-hint">' + esc(d.mapHint || '') + '</p>' +
+      palmMountMapSVG(d, sel, today) +
+      '<div class="pm-legend" id="pmLegend" role="group" aria-label="' + esc(d.mapAria || '') + '">' + pills + '</div>' +
+      '<p class="pm-info" id="pmInfo" aria-live="polite">' + pmInfoHtml(d, sel, today) + '</p>' +
+    '</div>';
+  }
+  function bindPalmMap(d, f) {
+    var today = f.weekday;
+    var root = document.getElementById('palmMountMap');
+    if (!root) return;
+    var svg = document.getElementById('palmMapSvg');
+    function apply(idx) {
+      if (isNaN(idx) || idx < 0 || idx > 6) return;
+      state.dailyMountSel = idx;
+      if (svg) svg.setAttribute('data-sel', String(idx));
+      $$('#palmMountMap .pm-node').forEach(function (n) {
+        var on = parseInt(n.getAttribute('data-pm-mount'), 10) === idx;
+        n.classList.toggle('is-sel', on);
+        n.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $$('#pmLegend .pm-pill').forEach(function (b) {
+        var on = parseInt(b.getAttribute('data-pm-mount'), 10) === idx;
+        b.classList.toggle('is-sel', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var info = document.getElementById('pmInfo');
+      if (info) info.innerHTML = pmInfoHtml(d, idx, today);
+    }
+    root.addEventListener('click', function (e) {
+      var tgt = e.target && e.target.closest ? e.target.closest('[data-pm-mount]') : null;
+      if (!tgt || !root.contains(tgt)) return;
+      apply(parseInt(tgt.getAttribute('data-pm-mount'), 10));
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      var tgt = e.target && e.target.closest ? e.target.closest('.pm-node[data-pm-mount]') : null;
+      if (!tgt) return;
+      e.preventDefault();
+      apply(parseInt(tgt.getAttribute('data-pm-mount'), 10));
+    });
+  }
+  function dailyEvidenceHtml(d, f) {
     return '<section class="daily-evidence" id="dailyEvidence" aria-labelledby="dailyEvidenceTitle">' +
       '<div class="de-head"><span class="de-ico" aria-hidden="true">📜</span><h3 id="dailyEvidenceTitle">' + esc(d.evidenceTitle) + '</h3></div>' +
       '<p>' + esc(d.evidenceText) + '</p>' +
+      (f ? dailyMountMapHtml(d, f) : '') +
     '</section>';
   }
   function bindDailyType(d, f) {
@@ -4633,6 +4922,7 @@
     var m = f.mount;
     var ctaLead = String(d.ctaLead || '').replace('{mount}', m.name);
     var weekdayLabel = f.weekdayDay + ' · ' + f.weekdayPlanet;
+    state.dailyMountSel = f.weekday; /* 기본 선택 = 오늘 요일의 행성 언덕 */
     $('#view-daily').innerHTML =
       '<button class="back-link" type="button" data-go="home">← ' + esc(t.backHome) + '</button>' +
       '<div class="view-head">' +
@@ -4667,10 +4957,11 @@
           '<a class="btn primary" href="#palm" id="dailyPalmBtn">' + esc(d.ctaBtn) + '</a>' +
         '</div>' +
       '</article>' +
-      dailyEvidenceHtml(d) +
+      dailyEvidenceHtml(d, f) +
       dailyTypeHtml(d, dt, f.kw.word) +
       '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
     bindDailyType(d, f);
+    bindPalmMap(d, f);
   }
 
   /* 매일 아침 손금 운세 알림 — localStorage(bbsongeum_daily_notify)에만 저장, 외부 요청 없음 */
@@ -5709,24 +6000,120 @@
   }
 
   /* =========================================================
-     2027 VIEW
+     2027 VIEW — 60갑자 · 12지지 자동 전환 (v20)
      ========================================================= */
+  var GANJI_STEM_EL = ['wood', 'wood', 'fire', 'fire', 'earth', 'earth', 'metal', 'metal', 'water', 'water'];
+  var GANJI_BRANCH_EL = ['water', 'earth', 'wood', 'wood', 'earth', 'fire', 'fire', 'earth', 'metal', 'metal', 'earth', 'water'];
+  var GANJI_BRANCH_EMOJI = ['🐀', '🐂', '🐅', '🐇', '🐉', '🐍', '🐎', '🐑', '🐒', '🐓', '🐕', '🐖'];
+  var GANJI_STEM_HAN = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var GANJI_BRANCH_HAN = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var GANJI_ELEM_HAN = { wood: '木', fire: '火', earth: '土', metal: '金', water: '水' };
+  /* yearGanji(year) — 순수 계산: 천간(10)·지지(12)·오행·띠 이모지.
+     예) 2027 정미년(丁未年) 火+土 🐑 / 2028 무신년(戊申年) 土+金 🐒 */
+  function yearGanji(year) {
+    var y = parseInt(year, 10);
+    if (!y || y < 1) y = 2027;
+    var si = (((y - 4) % 10) + 10) % 10;
+    var bi = (((y - 4) % 12) + 12) % 12;
+    var g = (T[state.lang] || T.ko).ganji || T.ko.ganji || {};
+    return {
+      year: y,
+      si: si, bi: bi,
+      stemEl: GANJI_STEM_EL[si],
+      branchEl: GANJI_BRANCH_EL[bi],
+      stemHan: GANJI_STEM_HAN[si],
+      branchHan: GANJI_BRANCH_HAN[bi],
+      emoji: GANJI_BRANCH_EMOJI[bi],
+      stem: (g.stems || [])[si] || '',
+      branch: (g.branches || [])[bi] || '',
+      animal: (g.animals || [])[bi] || '',
+      animalHan: (g.animalsHan || [])[bi] || ''
+    };
+  }
+  function seoulYear() {
+    try {
+      var s = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric' }).format(new Date());
+      var n = parseInt(s, 10);
+      if (n) return n;
+    } catch (e) {}
+    return new Date().getFullYear();
+  }
+  /* 지금은 2027년 운세, 2028년 1월 1일(서울)부터는 자동으로 2028년 운세로 전환 */
+  function activeFortuneYear() { return Math.max(2027, seoulYear()); }
+  function ganjiVars(g) {
+    var gr = (T[state.lang] || T.ko).ganji || T.ko.ganji || {};
+    var els = gr.elems || {};
+    return {
+      year: String(g.year), stem: g.stem, branch: g.branch,
+      stemHan: g.stemHan, branchHan: g.branchHan,
+      emoji: g.emoji, animal: g.animal, animalHan: g.animalHan,
+      A: els[g.stemEl] || GANJI_ELEM_HAN[g.stemEl] || '',
+      B: els[g.branchEl] || GANJI_ELEM_HAN[g.branchEl] || '',
+      elPair: (GANJI_ELEM_HAN[g.stemEl] || '') + '·' + (GANJI_ELEM_HAN[g.branchEl] || '')
+    };
+  }
+  function tplFill(tpl, vars) {
+    return String(tpl || '').replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
+  }
+  function ganjiText(name, g, extra) {
+    var gr = (T[state.lang] || T.ko).ganji || T.ko.ganji || {};
+    var vars = ganjiVars(g);
+    vars.yearLabel = tplFill(gr.yearLabel, vars);
+    vars.yearShort = tplFill(gr.yearShort, vars);
+    if (extra) { for (var k in extra) vars[k] = extra[k]; }
+    return tplFill(gr[name], vars);
+  }
   function render2027() {
     var t = T[state.lang];
     var y = t.y2027;
+    var gr = t.ganji || {};
+    var yg = yearGanji(activeFortuneYear());
+    var yVars = ganjiVars(yg);
+    var yrEyebrow = ganjiText('eyebrow', yg);
+    var yrLabel = ganjiText('yearLabel', yg);
+    var yrZodiac = ganjiText('zodiac', yg);
+    var groundTitle = ganjiText('groundTitle', yg);
+    var groundIntro = ganjiText('groundIntro', yg);
+    var elA = yVars.A, elB = yVars.B;
+    var groundLines = (gr.groundLines || []).map(function (ln) {
+      var ico = ({ life: '🌿', wealth: '🪙', head: '🧭', heart: '💗' })[ln.k] || '✦';
+      return '<li class="yg-line yg-' + esc(ln.k) + '">' +
+        '<span class="yg-ico" aria-hidden="true">' + ico + '</span>' +
+        '<div class="yg-copy"><strong>' + esc(ln.tag) + '<span class="yg-sub">' + esc(ln.sub) + '</span></strong>' +
+        '<p>' + esc(tplFill(ln.text, yVars)) + '</p></div>' +
+      '</li>';
+    }).join('');
     $('#view-2027').innerHTML =
       '<button class="back-link" type="button" data-go="home">← ' + esc(t.backHome) + '</button>' +
       '<div class="view-head">' +
-        '<span class="eyebrow gold">' + esc(y.eyebrow) + '</span>' +
+        '<span class="eyebrow gold" id="y2027Eyebrow">' + esc(yrEyebrow) + '</span>' +
         '<h2 class="view-title">' + esc(y.heading) + '</h2>' +
       '</div>' +
-      '<article class="res-hero">' +
+      '<article class="res-hero" id="y2027Hero" data-year="' + yg.year + '" data-ganji="' + esc(yg.stemHan + yg.branchHan) + '" data-emoji="' + yg.emoji + '">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">' +
           '<span class="res-eyebrow">' + esc(t.demoChip) + '</span>' +
           '<div class="score-ring" style="--p:' + y.score + ';width:84px;height:84px" role="img" aria-label="' + y.score + ' / 100"><div class="score-inner" style="width:68px;height:68px"><strong style="font-size:1.42rem">' + y.score + '</strong><small>' + esc(t.scoreSmall) + '</small></div></div>' +
         '</div>' +
-        '<p class="res-summary">' + esc(y.summary) + '</p>' +
+        '<div class="yr-hero" id="y2027Ganji">' +
+          '<span class="yr-hero-emoji" aria-hidden="true">' + yg.emoji + '</span>' +
+          '<div class="yr-hero-body">' +
+            '<strong class="yr-hero-name" id="y2027GanjiName">' + esc(yrLabel) + '</strong>' +
+            '<span class="yr-hero-tags">' +
+              '<span class="yr-el el-' + esc(yg.stemEl) + '"><i aria-hidden="true"></i>' + esc(elA) + '</span>' +
+              '<span class="yr-plus" aria-hidden="true">+</span>' +
+              '<span class="yr-el el-' + esc(yg.branchEl) + '"><i aria-hidden="true"></i>' + esc(elB) + '</span>' +
+              '<span class="yr-zodiac">' + esc(yrZodiac) + '</span>' +
+            '</span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="res-summary">' + esc(tplFill(y.summary, yVars)) + '</p>' +
       '</article>' +
+      '<section class="yr-ground" id="yrGround" aria-labelledby="yrGroundTitle">' +
+        '<div class="yg-head"><span class="yg-head-ico" aria-hidden="true">✋</span><h3 id="yrGroundTitle">' + esc(groundTitle) + '</h3></div>' +
+        '<p class="yg-intro">' + esc(groundIntro) + '</p>' +
+        '<ul class="yg-list">' + groundLines + '</ul>' +
+        '<p class="yg-note">' + esc(gr.groundNote || '') + '</p>' +
+      '</section>' +
       '<div class="sec-head"><h2>' + esc(y.seasonHead) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
       '<div class="flow-list">' +
         y.seasons.map(function (s, i) {
@@ -6021,6 +6408,9 @@
     analyzePixels: analyzePixels,
     setEnhanceMode: setEnhanceMode,
     dailyFortuneFor: dailyFortuneFor,
+    yearGanji: yearGanji,
+    activeFortuneYear: activeFortuneYear,
+    seoulYear: seoulYear,
     loadDailyType: loadDailyType,
     dailyTypeLine: dailyTypeLine,
     openDeepSheet: openDeepSheet,
