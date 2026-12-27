@@ -16,8 +16,8 @@
     type: 'bbsongeum_daily_type'
   };
 
-  /* 매일 아침 손금 운세 알림 시간 선택지 (기본 08:00) */
-  var NOTIFY_TIMES = ['07:00', '08:00', '09:00', '10:00', '12:00', '20:00'];
+  /* 매일 아침 손금 운세 알림 시간 선택지 (기본 08:00) — 3개 앱(사주·타로·손금) 동일 8개 */
+  var NOTIFY_TIMES = ['07:00', '08:00', '09:00', '10:00', '12:00', '18:00', '20:00', '21:00'];
   var NOTIFY_DEFAULT_TIME = '08:00';
 
   var LANGS = ['ko', 'en', 'ja', 'zh'];
@@ -323,15 +323,17 @@
         ctaLead: '내 손금 제대로 보고 싶다면?',
         ctaBtn: '⭐1 정밀 손금 보기',
         notify: {
-          title: '매일 아침 손금 운세 알림',
-          sub: '원하는 시간에 무료 오늘의 손금 운세를 받아보세요 · 정식 오픈(DB 연결) 시 실제 푸시 발송',
-          stateOn: 'ON',
-          stateOff: 'OFF',
+          title: '아침 손금 알림',
+          subOff: '매일 {time} · 오늘의 손금을 무료로 보내 드려요',
+          subOn: '매일 {time}에 도착해요 · 정식 오픈 시 실제 발송',
+          stateOn: '켜짐',
+          stateOff: '꺼짐',
           timeLabel: '알림 시간',
-          switchAria: '매일 아침 손금 운세 알림 켜기·끄기',
-          toastOn: '설정 저장됨 · 월요일 DB 연결 후 실제 아침 알림으로 발송돼요',
-          toastOff: '아침 알림을 껐어요',
-          toastTime: '알림 시간 저장됨 · {time}'
+          switchAria: '아침 손금 알림 켜기·끄기',
+          toastOn: '아침 손금 알림이 켜졌어요 · 정식 오픈 시 실제 발송',
+          toastOff: '아침 손금 알림을 껐어요',
+          toastTime: '⏰ 알림 시간을 {time}로 설정했어요',
+          hours: { '07:00': '오전 7:00', '08:00': '오전 8:00', '09:00': '오전 9:00', '10:00': '오전 10:00', '12:00': '낮 12:00', '18:00': '오후 6:00', '20:00': '오후 8:00', '21:00': '오후 9:00' }
         },
 
         typeHead: "내 손금 유형",
@@ -729,15 +731,17 @@
         ctaLead: 'Want to read your real palm?',
         ctaBtn: '⭐1 Precision Palm Reading',
         notify: {
-          title: 'Daily Morning Palm Alert',
-          sub: 'Get your free Today’s Palm Fortune at the time you choose · real push delivery starts when the service opens (DB connected)',
+          title: 'Morning Palm Alert',
+          subOff: "Daily at {time} · Free today's palm delivered to you",
+          subOn: 'Arrives daily at {time} · Real delivery at official launch',
           stateOn: 'ON',
           stateOff: 'OFF',
           timeLabel: 'Alert time',
           switchAria: 'Turn the daily morning palm alert on or off',
-          toastOn: 'Saved · real morning alerts will be sent after Monday’s DB connection',
+          toastOn: 'Morning palm alerts are on · real delivery at official launch',
           toastOff: 'Morning alert turned off',
-          toastTime: 'Alert time saved · {time}'
+          toastTime: '⏰ Alert time set to {time}',
+          hours: { '07:00': '7:00 AM', '08:00': '8:00 AM', '09:00': '9:00 AM', '10:00': '10:00 AM', '12:00': '12:00 PM', '18:00': '6:00 PM', '20:00': '8:00 PM', '21:00': '9:00 PM' }
         },
 
         typeHead: "My Palm Type",
@@ -1161,15 +1165,17 @@
         "ctaLead": "自分の手相をちゃんと見たいなら？",
         "ctaBtn": "⭐1 精密手相鑑定を見る",
         "notify": {
-          "title": "毎朝の手相運勢お知らせ",
-          "sub": "好きな時間に無料の今日の手相運勢を受け取れます · 正式オープン（DB接続）時に実際のプッシュ配信を開始",
+          "title": "朝の手相アラート",
+          "subOff": "毎日{time} · 今日の手相を無料でお届けします",
+          "subOn": "毎日{time}に届きます · 正式オープン時に実際に配信",
           "stateOn": "ON",
           "stateOff": "OFF",
-          "timeLabel": "お知らせ時間",
-          "switchAria": "毎朝の手相運勢お知らせのオン・オフ",
-          "toastOn": "設定を保存しました · 月曜にDB接続後、実際の朝のお知らせとして配信されます",
-          "toastOff": "朝のお知らせをオフにしました",
-          "toastTime": "お知らせ時間を保存しました · {time}"
+          "timeLabel": "通知時間",
+          "switchAria": "朝の手相アラートのオン・オフ",
+          "toastOn": "朝の手相アラートをオンにしました · 正式オープン時に実際に配信",
+          "toastOff": "朝の手相アラートをオフにしました",
+          "toastTime": "⏰ 通知時間を{time}に設定しました",
+          "hours": { "07:00": "午前7:00", "08:00": "午前8:00", "09:00": "午前9:00", "10:00": "午前10:00", "12:00": "昼12:00", "18:00": "午後6:00", "20:00": "午後8:00", "21:00": "午後9:00" }
         },
 
         typeHead: "自分の手相タイプ",
@@ -1744,15 +1750,17 @@
         "ctaLead": "想好好看看自己的手相？",
         "ctaBtn": "⭐1 看精密手相解讀",
         "notify": {
-          "title": "每日早晨手相運勢提醒",
-          "sub": "在想要的時間收到免費的今日手相運勢 · 正式開放（連接 DB）時開始實際推播發送",
-          "stateOn": "ON",
-          "stateOff": "OFF",
+          "title": "晨間手相提醒",
+          "subOff": "每天 {time} · 免費送上今日手相",
+          "subOn": "每天 {time} 送達 · 正式開放時實際發送",
+          "stateOn": "開啟",
+          "stateOff": "關閉",
           "timeLabel": "提醒時間",
-          "switchAria": "開啟・關閉每日早晨手相運勢提醒",
-          "toastOn": "設定已儲存 · 週一連接 DB 後會以實際早晨提醒發送",
-          "toastOff": "已關閉早晨提醒",
-          "toastTime": "提醒時間已儲存 · {time}"
+          "switchAria": "開啟・關閉晨間手相提醒",
+          "toastOn": "已開啟晨間手相提醒 · 正式開放時實際發送",
+          "toastOff": "已關閉晨間手相提醒",
+          "toastTime": "⏰ 已將提醒時間設為 {time}",
+          "hours": { "07:00": "上午 7:00", "08:00": "上午 8:00", "09:00": "上午 9:00", "10:00": "上午 10:00", "12:00": "中午 12:00", "18:00": "下午 6:00", "20:00": "下午 8:00", "21:00": "下午 9:00" }
         },
 
         typeHead: "我的手相類型",
@@ -4187,10 +4195,19 @@
   function saveDailyNotify(v) {
     try { localStorage.setItem(LS.notify, JSON.stringify({ on: !!v.on, time: v.time })); } catch (e) {}
   }
+  function notifyTimeLabel(tm, lang) {
+    var d = (T[lang || state.lang] || T.ko).daily;
+    var map = d && d.notify && d.notify.hours;
+    return (map && map[tm]) ? map[tm] : tm;
+  }
+  function notifySubText(n, cur) {
+    var tpl = cur.on ? n.subOn : n.subOff;
+    return String(tpl || '').replace('{time}', notifyTimeLabel(cur.time));
+  }
   function dailyNotifyHtml(d, ntf) {
     var n = d.notify;
     var opts = NOTIFY_TIMES.map(function (tm) {
-      return '<option value="' + tm + '"' + (tm === ntf.time ? ' selected' : '') + '>' + tm + '</option>';
+      return '<option value="' + tm + '"' + (tm === ntf.time ? ' selected' : '') + '>' + esc(notifyTimeLabel(tm)) + '</option>';
     }).join('');
     return '<section class="daily-notify' + (ntf.on ? ' is-on' : '') + '" id="dailyNotifyCard" data-notify-on="' + (ntf.on ? '1' : '0') + '" aria-labelledby="dailyNotifyTitle">' +
       '<div class="dn-head">' +
@@ -4200,7 +4217,7 @@
             '<strong class="dn-title" id="dailyNotifyTitle">' + esc(n.title) + '</strong>' +
             '<span class="dn-pill" id="dailyNotifyPill">' + esc(ntf.on ? n.stateOn : n.stateOff) + '</span>' +
           '</div>' +
-          '<p class="dn-sub">' + esc(n.sub) + '</p>' +
+          '<p class="dn-sub" id="dailyNotifySub">' + esc(notifySubText(n, ntf)) + '</p>' +
         '</div>' +
         '<button class="dn-switch" id="dailyNotifySwitch" type="button" role="switch" aria-checked="' + (ntf.on ? 'true' : 'false') + '" aria-label="' + esc(n.switchAria) + '"><span class="dn-knob"></span></button>' +
       '</div>' +
@@ -4222,6 +4239,9 @@
       sw.setAttribute('aria-checked', cur.on ? 'true' : 'false');
       var pill = document.getElementById('dailyNotifyPill');
       if (pill) pill.textContent = cur.on ? n.stateOn : n.stateOff;
+      var subEl = document.getElementById('dailyNotifySub');
+      if (subEl) subEl.textContent = notifySubText(n, cur);
+      if (sel && sel.value !== cur.time) sel.value = cur.time;
     }
     if (sw) sw.addEventListener('click', function () {
       var cur = loadDailyNotify();
@@ -4235,7 +4255,8 @@
       var cur = loadDailyNotify();
       if (NOTIFY_TIMES.indexOf(sel.value) !== -1) cur.time = sel.value;
       saveDailyNotify(cur);
-      toast(n.toastTime.replace('{time}', cur.time));
+      paint(cur);
+      toast(n.toastTime.replace('{time}', notifyTimeLabel(cur.time)));
     });
   }
 
