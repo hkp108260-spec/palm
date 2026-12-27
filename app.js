@@ -40,7 +40,9 @@
     result: null,
     saved: false,
     lastCard: null,
-    compat: { me: null, other: null } // 두 사람 손금 궁합 미리보기 — 메모리 전용, 저장 안 함
+    compat: { me: null, other: null }, // 두 사람 손금 궁합 미리보기 — 메모리 전용, 저장 안 함
+    compatMyHand: 'right',   // 궁합 '내 손금' 선택 손 — 'left' | 'right'
+    compatOtherHand: 'right' // 궁합 '상대 손금' 선택 손 — 'left' | 'right'
   };
 
   /* ---------------- tiny helpers ---------------- */
@@ -229,17 +231,129 @@
         score: 87,
         summary: '손금은 서로 다른 리듬을 갖고 있어요. 한 사람이 챙기면 다른 사람이 편해지는 — 함께할수록 편안해지는 인연이에요.',
         bars: [
-          { name: '손금 케미', score: 89, text: '닮은 생활 리듬 — 한 사람이 챙기면 다른 사람이 편해져요' },
-          { name: '생활 리듬', score: 84, text: '서로의 속도를 맞춰 가는 결 — 함께할수록 손발이 척척 맞아요' },
-          { name: '대화 궁합', score: 88, text: '말은 짧게, 마음은 깊게 — 오래 이야기할수록 편해져요' }
-        ],
+        {
+          emoji: '💗',
+          name: '감정선 케미',
+          sub: '애정·표현 방식',
+          score: 89,
+          me: '마음을 솔직하게 표현하고 먼저 다가가는 편',
+          other: '받은 마음을 오래 곱씹고 천천히 답하는 편',
+          text: '표현 속도가 조금 달라도 방향은 같아요 — 한 사람이 먼저 열면 다른 사람이 오래 담아 둬요.'
+        },
+        {
+          emoji: '🧠',
+          name: '두뇌선 케미',
+          sub: '생각·결정 속도',
+          score: 86,
+          me: '핵심부터 빠르게 정하고 바로 움직이는 결정',
+          other: '경우의 수를 꼼꼼히 따져 보고 안전하게 정하는 결정',
+          text: '빠른 결단과 신중한 검토가 짝을 이뤄요 — 급할수록 서로의 방식이 서로의 실수를 막아 줘요.'
+        },
+        {
+          emoji: '🌿',
+          name: '생명선·생활 리듬',
+          sub: '에너지·하루 페이스',
+          score: 85,
+          me: '아침형에 가깝고 일정을 촘촘히 채우는 에너지',
+          other: '저녁에 기운이 오르고 느긋하게 쉬며 채우는 에너지',
+          text: '하루의 리듬은 다르지만 쉬는 방식이 비슷해요 — 주말 한 번은 함께 아무것도 안 하기로 정해 보세요.'
+        },
+        {
+          emoji: '💰',
+          name: '재물선·경제관',
+          sub: '소비·저축 호흡',
+          score: 83,
+          me: '쓰고 싶은 곳에는 아끼지 않고 먼저 쓰는 편',
+          other: '비상금을 챙기고 미래를 위해 차곡차곡 모으는 편',
+          text: '쓰는 쪽과 모으는 쪽이 만나 균형을 이뤄요 — 큰 지출 전에만 서로 한 번 확인해 주세요.'
+        }
+      ],
         goodTitle: '함께하면 좋은 것',
         goodText: '저녁 산책, 여행 계획 세우기, 작은 집안일 나누기',
         cautionTitle: '조심할 것',
         cautionText: '피곤할 때 말이 짧아져요. 한 박자 쉬고 말해요',
         note: '정식 오픈 시 두 사람의 손금 사진으로 풀어드려요. 사진은 저장되지 않아요.',
         btnPalm: '내 손금 먼저 보기',
-        btnOther: '다른 손금 보기'
+        btnOther: '다른 손금 보기',
+        handHint: '왼손=타고난 기질 · 오른손=현재 흐름',
+        insightLabel: '손 조합 인사이트',
+        barsTitle: '네 가지 손금 케미',
+        combos: {
+          RR: {
+            score: 87,
+            lines: [89, 86, 85, 83],
+            title: '현재의 현실 케미',
+            text: '둘 다 현재의 흐름을 보는 오른손 — 지금의 생활·감정·목표가 같은 방향이라 데이트, 동거, 결혼처럼 “오늘의 현실”을 함께 그리는 힘이 좋아요.',
+            summary: '손금은 서로 다른 리듬을 갖고 있어요. 한 사람이 챙기면 다른 사람이 편해지는 — 함께할수록 편안해지는 인연이에요.'
+          },
+          LL: {
+            score: 88,
+            lines: [87, 88, 86, 84],
+            title: '타고난 본성 케미',
+            text: '둘 다 타고난 기질을 보는 왼손 — 꾸미지 않은 본래의 결이 닮아 있어 오래 볼수록 편안하고, 서로의 어린 시절까지 이해하게 돼요.',
+            summary: '뿌리가 닮은 두 사람이에요. 설명하지 않아도 통하는 결이 있어 — 시간이 갈수록 더 편안해지는 인연이에요.'
+          },
+          LR: {
+            score: 91,
+            lines: [90, 88, 89, 87],
+            title: '타고난 기질 × 현재 흐름, 보완하는 케미',
+            text: '내 왼손(타고난 기질)을 상대의 오른손(현재의 흐름)이 이끌어 줘요 — 내가 가진 결을 상대가 지금의 모습으로 끌어내 주는 조합이에요.',
+            summary: '내 타고난 결을 상대의 지금이 깨워 주는 조합이에요. 함께 있으면 내 안의 가능성이 현실로 움직여요.'
+          },
+          RL: {
+            score: 90,
+            lines: [89, 90, 88, 86],
+            title: '현재 흐름 × 타고난 기질, 받쳐 주는 케미',
+            text: '내 오른손(현재의 흐름)을 상대의 왼손(타고난 기질)이 받쳐 줘요 — 지금 내가 달리는 속도를 상대의 깊은 본성이 안정시켜 주는 조합이에요.',
+            summary: '지금 달리는 내 속도를 상대의 깊은 본성이 잡아 주는 조합이에요. 앞서가도 중심이 흔들리지 않아요.'
+          }
+        },
+        momentsTitle: '✨ 둘이 붙으면 빛나는 순간 TOP 3',
+        momentsSub: '일상에서 자주 나오는 장면',
+        moments: [
+          {
+            t: '저녁 8시, 오늘 있었던 일을 나누는 순간',
+            d: '한 사람이 떠들면 다른 사람이 고개 끄덕이며 웃어 주는 — 하루의 끝이 포근해지는 조합'
+          },
+          {
+            t: '여행 계획을 짜는 순간',
+            d: '큰 그림은 한 사람이, 세부 동선은 다른 사람이 — 척척 맞아떨어지는 역할 분담'
+          },
+          {
+            t: '다툰 뒤 화해하는 순간',
+            d: '먼저 손 내미는 쪽과 금방 웃어 주는 쪽이 자연스레 자리 잡아요'
+          }
+        ],
+        frictionTitle: '⚡ 부딪히기 쉬운 순간 & 대처법',
+        frictions: [
+          {
+            t: '피곤할 때 말수가 줄어드는 순간',
+            d: '서운함이 생기기 쉬워요',
+            fix: '묻기 전에 10분 쉬게 두고 “나중에 이야기해도 돼” 한마디 건네기'
+          },
+          {
+            t: '결정 속도가 다를 때',
+            d: '금방 정하는 쪽과 천천히 고르는 쪽이 부딪혀요',
+            fix: '“내일 아침까지 생각할 시간 줘”처럼 기한을 정해 두기'
+          }
+        ],
+        fixLabel: '대처법',
+        flowTitle: '🗓️ 2027 관계 흐름',
+        flow: [
+          {
+            label: '상반기',
+            text: '3~5월, 함께 새로운 계획을 세우기 좋은 때 — 작은 여행이나 공동 목표가 관계를 데워요.'
+          },
+          {
+            label: '하반기',
+            text: '9~11월, 서로의 속도를 맞추는 시기 — 말보다 행동으로 마음을 확인하게 돼요.'
+          }
+        ],
+        oneLineTitle: '💬 오늘 바로 건네 볼 한 줄',
+        oneLineSub: '그대로 복사해서 보내 보세요',
+        oneLineText: '오늘 네가 웃어 주는 얼굴이 제일 좋았어. 내일도 옆에 있어 줘.',
+        flipCta: '반대 손으로 궁합 다시 보기',
+        flipSub: '지금: {cur} → 다음: {next}'
       },
       /* 2027 */
       y2027: {
@@ -639,17 +753,129 @@
         score: 87,
         summary: 'Your palms keep different rhythms. When one takes care, the other relaxes — a bond that gets more comfortable with time.',
         bars: [
-          { name: 'Palm chemistry', score: 89, text: 'Shared daily rhythm — when one takes care of it, the other relaxes' },
-          { name: 'Daily rhythm', score: 84, text: 'Two speeds learning to match — smoother together day by day' },
-          { name: 'Conversation', score: 88, text: 'Short words, deep hearts — easier the longer you talk' }
-        ],
+        {
+          emoji: '💗',
+          name: 'Heart line chemistry',
+          sub: 'Affection · how you show it',
+          score: 89,
+          me: 'Says it straight and reaches out first',
+          other: 'Takes it in slowly and replies in their own time',
+          text: 'The pace differs, but the direction is the same — when one opens up first, the other holds it for a long time.'
+        },
+        {
+          emoji: '🧠',
+          name: 'Head line chemistry',
+          sub: 'Thinking · decision speed',
+          score: 86,
+          me: 'Decides fast from the key point and moves right away',
+          other: 'Weighs every option and decides safely',
+          text: 'Quick calls and careful checks pair up — the more urgent things get, the more your styles stop each other’s mistakes.'
+        },
+        {
+          emoji: '🌿',
+          name: 'Life line & daily rhythm',
+          sub: 'Energy · pace of the day',
+          score: 85,
+          me: 'More of a morning person — packs the schedule full',
+          other: 'Energy rises in the evening — recharges by resting easy',
+          text: 'Your days move at different speeds, but you rest the same way — agree to do nothing together once every weekend.'
+        },
+        {
+          emoji: '💰',
+          name: 'Wealth line & money',
+          sub: 'Spending · saving breath',
+          score: 83,
+          me: 'Spends willingly on what they love, and first',
+          other: 'Keeps a safety net and saves steadily for the future',
+          text: 'A spender and a saver meet in balance — just check in with each other before any big purchase.'
+        }
+      ],
         goodTitle: 'Good together',
         goodText: 'Evening walks, planning trips, sharing the small chores',
         cautionTitle: 'Mind this',
         cautionText: 'Words get short when tired. Pause a beat before speaking',
         note: 'At launch, read it with both people’s palm photos. Photos are never stored.',
         btnPalm: 'My palm reading first',
-        btnOther: 'See another palm'
+        btnOther: 'See another palm',
+        handHint: 'Left = born nature · Right = now & flow',
+        insightLabel: 'Hand-combination insight',
+        barsTitle: 'Four palm chemistry lines',
+        combos: {
+          RR: {
+            score: 87,
+            lines: [89, 86, 85, 83],
+            title: 'Real-life chemistry of the now',
+            text: 'Both read the right hand — the hand of now. Your daily life, feelings and goals point the same way, so building today together — dates, a home, marriage — comes naturally.',
+            summary: 'Your palms keep different rhythms. When one takes care, the other relaxes — a bond that gets more comfortable with time.'
+          },
+          LL: {
+            score: 88,
+            lines: [87, 88, 86, 84],
+            title: 'Born-nature chemistry',
+            text: 'Both read the left hand — the hand of innate nature. Your unpolished cores resemble each other, so the longer you look, the more at ease you feel, even understanding each other’s childhood.',
+            summary: 'Two people with matching roots. Something clicks without explanation — a bond that feels more natural as time goes on.'
+          },
+          LR: {
+            score: 91,
+            lines: [90, 88, 89, 87],
+            title: 'Innate nature × now in motion, complementary',
+            text: 'Your left hand (innate nature) is led by their right hand (the present flow) — the pairing that draws out the gifts you were born with into who you are today.',
+            summary: 'Their present wakes the nature you were born with. Together, what is inside you starts moving into real life.'
+          },
+          RL: {
+            score: 90,
+            lines: [89, 90, 88, 86],
+            title: 'Present flow × innate nature, supporting',
+            text: 'Your right hand (the present flow) is steadied by their left hand (innate nature) — the pairing where their deep core calms the pace you are running at today.',
+            summary: 'Their deep roots steady the pace you are running at now. Even when you lead, your center stays balanced.'
+          }
+        },
+        momentsTitle: '✨ Moments where you shine together — TOP 3',
+        momentsSub: 'Scenes that come up in everyday life',
+        moments: [
+          {
+            t: '8 pm, sharing how the day went',
+            d: 'One chatters on while the other nods and smiles — the end of the day turns warm'
+          },
+          {
+            t: 'Planning a trip together',
+            d: 'One draws the big picture, the other maps the route — roles click into place'
+          },
+          {
+            t: 'Making up after a small argument',
+            d: 'One reaches out first and the other smiles back quickly — it settles naturally'
+          }
+        ],
+        frictionTitle: '⚡ Moments you bump into & how to handle them',
+        frictions: [
+          {
+            t: 'When words go quiet from tiredness',
+            d: 'Resentment creeps in easily',
+            fix: 'Let them rest 10 minutes first, then say “We can talk later”'
+          },
+          {
+            t: 'When decisions come at different speeds',
+            d: 'The quick decider and the careful chooser collide',
+            fix: 'Set a deadline together — “Give me until tomorrow morning”'
+          }
+        ],
+        fixLabel: 'Fix',
+        flowTitle: '🗓️ 2027 relationship flow',
+        flow: [
+          {
+            label: 'First half',
+            text: 'Mar–May: a great time to plan something new — a short trip or shared goal warms the bond.'
+          },
+          {
+            label: 'Second half',
+            text: 'Sep–Nov: a season to match each other’s pace — hearts are confirmed through actions, not just words.'
+          }
+        ],
+        oneLineTitle: '💬 One line to send today',
+        oneLineSub: 'Copy it and send it as is',
+        oneLineText: 'The face you had when you smiled today was my favorite. Stay beside me tomorrow, too.',
+        flipCta: 'See the match again with the opposite hands',
+        flipSub: 'Now: {cur} → Next: {next}'
       },
       y2027: {
         eyebrow: '🐑 2027 Flow · Year of the Goat',
@@ -1052,29 +1278,129 @@
         "score": 87,
         "summary": "手相はお互いに違うリズムを持っています。片方が気づかうともう片方が楽になる — 一緒にいるほど心地よくなる縁です。",
         "bars": [
-            {
-  "name": "手相の相性",
-  "score": 89,
-  "text": "似た生活リズム — 片方が気づかうともう片方が楽になります"
-},
-            {
-  "name": "生活リズム",
-  "score": 84,
-  "text": "互いのペースに合わせていく結びつき — 一緒にいるほど息が合います"
-},
-            {
-  "name": "会話の相性",
-  "score": 88,
-  "text": "言葉は短く、心は深く — 長く話すほど心地よくなります"
-}
-        ],
+        {
+          "emoji": "💗",
+          "name": "感情線の相性",
+          "sub": "愛情・表現のしかた",
+          "score": 89,
+          "me": "気持ちを素直に伝え、自分から先に歩み寄るタイプ",
+          "other": "受け取った気持ちをじっくり噛みしめ、ゆっくり返すタイプ",
+          "text": "表現の速さは少し違っても向きは同じ — 片方が先に開けば、もう片方が長く大事にします。"
+        },
+        {
+          "emoji": "🧠",
+          "name": "頭脳線の相性",
+          "sub": "考え方・決める速さ",
+          "score": 86,
+          "me": "要点から素早く決めてすぐ動く決断",
+          "other": "あらゆる場合を丁寧に比べて安全に決める決断",
+          "text": "素早い決断と慎重な検討が組み合わさります — 急ぐときほど、お互いのやり方がミスを防ぎます。"
+        },
+        {
+          "emoji": "🌿",
+          "name": "生命線・生活リズム",
+          "sub": "エネルギー・一日のペース",
+          "score": 85,
+          "me": "朝方に近く、予定をびっしり埋めるエネルギー",
+          "other": "夕方に元気が出て、のんびり休んで満たすエネルギー",
+          "text": "一日のリズムは違っても、休み方は似ています — 週末に一度は「何もしない」と決めてみましょう。"
+        },
+        {
+          "emoji": "💰",
+          "name": "財運線・お金の感覚",
+          "sub": "消費・貯蓄の呼吸",
+          "score": 83,
+          "me": "使いたいところには惜しまず先に使うタイプ",
+          "other": "予備費を確保し、将来のためにコツコツ貯めるタイプ",
+          "text": "使う側と貯める側が会ってバランスが取れます — 大きな出費の前だけ、お互い一度確認しましょう。"
+        }
+      ],
         "goodTitle": "一緒にいると良いこと",
         "goodText": "夕方の散歩、旅行の計画づくり、小さな家事の分担",
         "cautionTitle": "気をつけること",
         "cautionText": "疲れていると言葉が短くなります。ワンテンポおいてから話しましょう",
         "note": "正式オープン時は二人の手相写真で読み解きます。写真は保存されません。",
         "btnPalm": "自分の手相を先に見る",
-        "btnOther": "別の手相を見る"
+        "btnOther": "別の手相を見る",
+        "handHint": "左手＝生まれ持った気質 · 右手＝今の流れ",
+        "insightLabel": "手の組み合わせインサイト",
+        "barsTitle": "4つの手相ケミ",
+        "combos": {
+          "RR": {
+            "score": 87,
+            "lines": [89, 86, 85, 83],
+            "title": "今の現実の相性",
+            "text": "二人とも「今の流れ」を見る右手 — 今の生活・感情・目標が同じ方向を向いていて、デートや同棲、結婚など「今日の現実」を一緒に描く力が強い組み合わせです。",
+            "summary": "手相はお互いに違うリズムを持っています。片方が気づかうともう片方が楽になる — 一緒にいるほど心地よくなる縁です。"
+          },
+          "LL": {
+            "score": 88,
+            "lines": [87, 88, 86, 84],
+            "title": "生まれ持った本性の相性",
+            "text": "二人とも「生まれ持った気質」を見る左手 — 飾らない本来の結び目が似ていて、長く見るほど心地よく、お互いの子ども時代まで理解し合えます。",
+            "summary": "根っこが似た二人です。説明しなくても通じるものがあり — 時間が経つほど心地よくなる縁です。"
+          },
+          "LR": {
+            "score": 91,
+            "lines": [90, 88, 89, 87],
+            "title": "生まれ持った気質 × 今の流れ、補い合う相性",
+            "text": "自分の左手（生まれ持った気質）を相手の右手（今の流れ）が引き出してくれます — 生まれ持った才能を、相手が今の姿として引き出してくれる組み合わせです。",
+            "summary": "生まれ持った結び目を相手の「今」が目覚めさせてくれます。一緒にいると、内側の可能性が現実へ動き出します。"
+          },
+          "RL": {
+            "score": 90,
+            "lines": [89, 90, 88, 86],
+            "title": "今の流れ × 生まれ持った気質、支え合う相性",
+            "text": "自分の右手（今の流れ）を相手の左手（生まれ持った気質）が支えてくれます — 今走っているペースを相手の深い本性が落ち着かせてくれる組み合わせです。",
+            "summary": "今走っているペースを相手の深い根っこが受け止めてくれます。先を進んでも軸がぶれません。"
+          }
+        },
+        "momentsTitle": "✨ 二人で輝く瞬間 TOP 3",
+        "momentsSub": "日常によく出てくる場面",
+        "moments": [
+          {
+            "t": "夜8時、今日あったことを話す瞬間",
+            "d": "片方がおしゃべりすると、もう片方がうなずいて笑ってくれる — 一日の終わりが温かくなる組み合わせ"
+          },
+          {
+            "t": "旅行の計画を立てる瞬間",
+            "d": "大きな絵は片方が、細かなルートはもう片方が — 役割分担がぴたりと決まります"
+          },
+          {
+            "t": "けんかのあと仲直りする瞬間",
+            "d": "先に手を差し出す側と、すぐ笑ってくれる側が自然に生まれます"
+          }
+        ],
+        "frictionTitle": "⚡ ぶつかりやすい瞬間と対処法",
+        "frictions": [
+          {
+            "t": "疲れていると口数が減る瞬間",
+            "d": "寂しさが生まれやすいです",
+            "fix": "聞く前に10分休ませて、「あとで話してね」とひと言添える"
+          },
+          {
+            "t": "決める速さが違うとき",
+            "d": "すぐ決める側とゆっくり選ぶ側がぶつかります",
+            "fix": "「明日の朝まで考える時間をちょうだい」のように期限を決めておく"
+          }
+        ],
+        "fixLabel": "対処法",
+        "flowTitle": "🗓️ 2027年の関係の流れ",
+        "flow": [
+          {
+            "label": "上半期",
+            "text": "3〜5月、一緒に新しい計画を立てるのに良い時期 — 小さな旅行や共通の目標が関係を温めます。"
+          },
+          {
+            "label": "下半期",
+            "text": "9〜11月、お互いのペースを合わせる時期 — 言葉より行動で気持ちを確かめ合います。"
+          }
+        ],
+        "oneLineTitle": "💬 今日そのまま渡せるひと言",
+        "oneLineSub": "そのままコピーして送ってみてください",
+        "oneLineText": "今日笑ってくれた顔がいちばん好きだった。明日もそばにいてね。",
+        "flipCta": "逆の手で相性をもう一度見る",
+        "flipSub": "今：{cur} → 次：{next}"
       },
       "y2027": {
         "eyebrow": "🐑 2027 丁未年の運の流れ",
@@ -1637,29 +1963,129 @@
         "score": 87,
         "summary": "兩人的手相有著不同的節奏。一方多照顧一點，另一方就輕鬆一些——是越相處越自在的緣分。",
         "bars": [
-            {
-  "name": "手相默契",
-  "score": 89,
-  "text": "相似的生活節奏——一方多照顧一點，另一方就輕鬆一些"
-},
-            {
-  "name": "生活節奏",
-  "score": 84,
-  "text": "慢慢配合彼此步調的連結——越相處越有默契"
-},
-            {
-  "name": "對話速配",
-  "score": 88,
-  "text": "話說得短，心走得深——聊得越久越自在"
-}
-        ],
+        {
+          "emoji": "💗",
+          "name": "感情線默契",
+          "sub": "愛情・表達方式",
+          "score": 89,
+          "me": "把心意直接說出口，習慣先靠近對方",
+          "other": "把收到的話反覆放在心裡，慢慢才回應",
+          "text": "表達的速度略有不同，方向卻一致——一方先打開心門，另一方會長久珍藏。"
+        },
+        {
+          "emoji": "🧠",
+          "name": "頭腦線默契",
+          "sub": "思考・決定速度",
+          "score": 86,
+          "me": "抓住重點就快速決定，馬上行動",
+          "other": "仔細推演各種可能，穩妥才決定",
+          "text": "果斷與謹慎正好配對——越急的時候，彼此的方式越能替對方擋下失誤。"
+        },
+        {
+          "emoji": "🌿",
+          "name": "生命線・生活節奏",
+          "sub": "能量・一天的步調",
+          "score": 85,
+          "me": "偏早起型，把行程排得滿滿的能量",
+          "other": "傍晚精神才上來，慢慢休息補滿的能量",
+          "text": "一天的節奏不同，休息的方式卻很像——週末挑一次約好「什麼都不做」吧。"
+        },
+        {
+          "emoji": "💰",
+          "name": "財運線・金錢觀",
+          "sub": "消費・儲蓄的呼吸",
+          "score": 83,
+          "me": "想花的地方不吝嗇，習慣先花再說",
+          "other": "預留緊急金，為未來一點一滴存下來",
+          "text": "花錢的一方與存錢的一方相遇，正好取得平衡——大筆支出前先互相確認一次就好。"
+        }
+      ],
         "goodTitle": "一起做更好的事",
         "goodText": "傍晚散步、一起規劃旅行、分擔小小的家事",
         "cautionTitle": "要留意的事",
         "cautionText": "累的時候話會變短。先停半拍再開口",
         "note": "正式上線時將用兩個人的手相照片解讀。照片不會被儲存。",
         "btnPalm": "先看我的手相",
-        "btnOther": "看另一個人的手相"
+        "btnOther": "看另一個人的手相",
+        "handHint": "左手＝天生氣質 · 右手＝目前流勢",
+        "insightLabel": "手組合洞察",
+        "barsTitle": "四種手相默契",
+        "combos": {
+          "RR": {
+            "score": 87,
+            "lines": [89, 86, 85, 83],
+            "title": "當下的現實默契",
+            "text": "兩人都看代表「當下流勢」的右手——現在的生活、感情與目標方向一致，一起規劃今天、約會、同居或結婚的力道都很強。",
+            "summary": "兩人的手相有著不同的節奏。一方多照顧一點，另一方就輕鬆一些——是越相處越自在的緣分。"
+          },
+          "LL": {
+            "score": 88,
+            "lines": [87, 88, 86, 84],
+            "title": "天生的本性默契",
+            "text": "兩人都看代表「天生氣質」的左手——不加修飾的本質很相似，越看越自在，連彼此的小時候都能理解。",
+            "summary": "根性相似的兩個人。不用解釋也能相通——時間越久越自在的緣分。"
+          },
+          "LR": {
+            "score": 91,
+            "lines": [90, 88, 89, 87],
+            "title": "天生氣質 × 當下流勢，互補默契",
+            "text": "你的左手（天生氣質）由對方的右手（當下流勢）帶著走——對方能把你先天的特質變成現在的你。",
+            "summary": "對方的「現在」喚醒你天生的特質。在一起時，心中的可能性會走向現實。"
+          },
+          "RL": {
+            "score": 90,
+            "lines": [89, 90, 88, 86],
+            "title": "當下流勢 × 天生氣質，支撐默契",
+            "text": "你的右手（當下流勢）由對方的左手（天生氣質）穩住——對方的深厚本性會安定你現在奔跑的速度。",
+            "summary": "對方深厚的根會接住你現在奔跑的腳步。即使走在前方，重心依然穩固。"
+          }
+        },
+        "momentsTitle": "✨ 兩人湊在一起就發光的瞬間 TOP 3",
+        "momentsSub": "日常中常見的場景",
+        "moments": [
+          {
+            "t": "晚上八點，聊今天發生的事",
+            "d": "一個說個不停，另一個邊點頭邊笑——一天的結尾變得暖呼呼"
+          },
+          {
+            "t": "一起規劃旅行的時候",
+            "d": "大方向由一個人來抓，細節路線交給另一個人——分工剛剛好"
+          },
+          {
+            "t": "小爭執後和好的時候",
+            "d": "先伸手的一方和馬上笑出來的一方，自然就位"
+          }
+        ],
+        "frictionTitle": "⚡ 容易碰上的瞬間 & 解法",
+        "frictions": [
+          {
+            "t": "累的時候話變少",
+            "d": "很容易生出委屈",
+            "fix": "先讓對方休息十分鐘，再說一句「晚點聊也可以」"
+          },
+          {
+            "t": "決定速度不一樣的時候",
+            "d": "快決定的一方和慢慢挑的一方會卡住",
+            "fix": "一起訂個期限，例如「讓我想到明天早上」"
+          }
+        ],
+        "fixLabel": "解法",
+        "flowTitle": "🗓️ 2027 年關係走向",
+        "flow": [
+          {
+            "label": "上半年",
+            "text": "3～5月，適合一起規劃新計畫——小旅行或共同目標會讓關係升溫。"
+          },
+          {
+            "label": "下半年",
+            "text": "9～11月，配合彼此節奏的時期——用行動比用言語更容易確認心意。"
+          }
+        ],
+        "oneLineTitle": "💬 今天就能傳的一句話",
+        "oneLineSub": "直接複製傳出去看看",
+        "oneLineText": "今天你笑著看我的樣子，我最喜歡。明天也待在我身邊吧。",
+        "flipCta": "換另一隻手再看一次速配",
+        "flipSub": "現在：{cur} → 下一步：{next}"
       },
       "y2027": {
         "eyebrow": "🐑 2027 丁未年運勢走向",
@@ -4937,10 +5363,45 @@
   /* =========================================================
      COMPAT VIEW
      ========================================================= */
+  function compatHandVal(key) {
+    var h = key === 'other' ? state.compatOtherHand : state.compatMyHand;
+    return h === 'left' ? 'left' : 'right';
+  }
+  function compatHandLabel(key) {
+    var t = T[state.lang];
+    var c = t.compat;
+    return (key === 'other' ? c.slotOther : c.slotMe) + ' · ' + (compatHandVal(key) === 'left' ? t.leftHand : t.rightHand);
+  }
+  function compatComboKey() {
+    return (compatHandVal('me') === 'left' ? 'L' : 'R') + (compatHandVal('other') === 'left' ? 'L' : 'R');
+  }
+  function compatComboData() {
+    var c = T[state.lang].compat;
+    return (c.combos && c.combos[compatComboKey()]) || null;
+  }
+  function compatHandName(hand) {
+    var t = T[state.lang];
+    return hand === 'left' ? t.leftHand : t.rightHand;
+  }
+  function compatComboText(flip) {
+    var me = compatHandVal('me'), other = compatHandVal('other');
+    if (flip) { me = me === 'left' ? 'right' : 'left'; other = other === 'left' ? 'right' : 'left'; }
+    return compatHandName(me) + ' × ' + compatHandName(other);
+  }
+  function compatFlipSubText() {
+    var c = T[state.lang].compat;
+    return String(c.flipSub || '').replace('{cur}', compatComboText(false)).replace('{next}', compatComboText(true));
+  }
   function compatSlotHtml(key, title, sub, c) {
     var ph = state.compat ? state.compat[key] : null;
+    var t = T[state.lang];
+    var hand = compatHandVal(key);
     return '<div class="compat-slot' + (ph ? ' has-photo' : '') + '" id="compatSlot-' + key + '" data-compat-slot="' + key + '">' +
       '<div class="cs-head"><strong>' + esc(title) + '</strong><small>' + esc(sub) + '</small></div>' +
+      '<div class="cs-hand" role="radiogroup" aria-label="' + esc(t.handLabel) + '">' +
+        '<button class="cs-hand-btn' + (hand === 'left' ? ' active' : '') + '" type="button" role="radio" aria-checked="' + (hand === 'left') + '" data-compat-hand="left" data-slot="' + key + '">' + esc(t.leftHand) + '</button>' +
+        '<button class="cs-hand-btn' + (hand === 'right' ? ' active' : '') + '" type="button" role="radio" aria-checked="' + (hand === 'right') + '" data-compat-hand="right" data-slot="' + key + '">' + esc(t.rightHand) + '</button>' +
+      '</div>' +
       '<div class="cs-frame' + (ph ? ' has-photo' : '') + '">' +
         (ph
           ? '<img class="photo-img" src="' + ph.url + '" alt="' + esc(c.photoAlt) + '"><span class="photo-chip">' + esc(c.previewChip) + '</span>'
@@ -4998,6 +5459,11 @@
   function renderCompat() {
     var t = T[state.lang];
     var c = t.compat;
+    var combo = compatComboData();
+    var totalScore = combo && combo.score != null ? combo.score : c.score;
+    var summary = combo && combo.summary ? combo.summary : c.summary;
+    var comboTitle = combo && combo.title ? combo.title : '';
+    var comboInsight = combo && combo.text ? combo.text : '';
     $('#view-compat').innerHTML =
       '<button class="back-link" type="button" data-go="home">← ' + esc(t.backHome) + '</button>' +
       '<div class="view-head">' +
@@ -5012,6 +5478,7 @@
       '</button>' +
       '<section class="compat-slots" id="compatSlots" aria-labelledby="compatSlotsTitle">' +
         '<div class="sec-head"><h2 id="compatSlotsTitle">' + esc(c.slotsTitle) + '</h2><span>' + esc(c.priceBadge) + '</span></div>' +
+        '<p class="compat-hand-hint">' + esc(c.handHint) + '</p>' +
         '<div class="compat-grid">' +
           compatSlotHtml('me', c.slotMe, c.slotMeSub, c) +
           compatSlotHtml('other', c.slotOther, c.slotOtherSub, c) +
@@ -5023,17 +5490,35 @@
         '<article class="res-hero">' +
           '<div class="row" style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
             '<span class="res-eyebrow">' + esc(c.chip) + '</span>' +
-            '<div class="score-ring" style="--p:' + c.score + ';width:78px;height:78px" role="img" aria-label="' + c.score + ' / 100"><div class="score-inner" style="width:62px;height:62px"><strong style="font-size:1.34rem">' + c.score + '</strong><small>' + esc(t.scoreSmall) + '</small></div></div>' +
+            '<div class="score-ring" style="--p:' + totalScore + ';width:78px;height:78px" role="img" aria-label="' + totalScore + ' / 100"><div class="score-inner" style="width:62px;height:62px"><strong style="font-size:1.34rem">' + totalScore + '</strong><small>' + esc(t.scoreSmall) + '</small></div></div>' +
           '</div>' +
-          '<div class="duo-card" aria-hidden="true"><span class="duo-avatar">✋</span><span class="duo-heart">♥</span><span class="duo-avatar b">🤚</span></div>' +
-          '<p class="res-summary" style="border-top:1px solid rgba(249,207,105,0.22)">' + esc(c.summary) + '</p>' +
+          '<div class="duo-card">' +
+            '<div class="duo-side"><span class="duo-avatar" aria-hidden="true">✋</span><span class="duo-label" id="compatMeHandLabel">' + esc(compatHandLabel('me')) + '</span></div>' +
+            '<span class="duo-heart" aria-hidden="true">♥</span>' +
+            '<div class="duo-side"><span class="duo-avatar b" aria-hidden="true">🤚</span><span class="duo-label" id="compatOtherHandLabel">' + esc(compatHandLabel('other')) + '</span></div>' +
+          '</div>' +
+          '<p class="res-summary" style="border-top:1px solid rgba(249,207,105,0.22)">' + esc(summary) + '</p>' +
         '</article>' +
-        '<div class="sec-head"><h2>' + esc(t.resCompatBars) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
+        '<section class="cx-insight" id="compatInsight" aria-label="' + esc(c.insightLabel) + '">' +
+          '<div class="cx-insight-top"><span class="cx-insight-badge">🔮 ' + esc(c.insightLabel) + '</span><span class="cx-combo-pill" id="compatComboPill">' + esc(compatComboText(false)) + '</span></div>' +
+          '<strong class="cx-insight-title" id="compatInsightTitle">' + esc(comboTitle) + '</strong>' +
+          '<p class="cx-insight-text" id="compatInsightText">' + esc(comboInsight) + '</p>' +
+        '</section>' +
+        '<div class="sec-head"><h2>' + esc(c.barsTitle) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
         '<div class="breakdown">' +
-          c.bars.map(function (b) {
-            return '<div class="line-card">' +
-              '<div class="line-head"><div class="line-name"><h3>' + esc(b.name) + '</h3></div><strong class="line-score">' + b.score + '</strong></div>' +
-              '<div class="bar"><span style="width:' + b.score + '%"></span></div>' +
+          c.bars.map(function (b, bi) {
+            var sc = combo && combo.lines && combo.lines[bi] != null ? combo.lines[bi] : b.score;
+            return '<div class="line-card cx-line">' +
+              '<div class="line-head">' +
+                '<span class="line-emoji" aria-hidden="true">' + b.emoji + '</span>' +
+                '<div class="line-name"><h3>' + esc(b.name) + '</h3><small>' + esc(b.sub) + '</small></div>' +
+                '<strong class="line-score">' + sc + '</strong>' +
+              '</div>' +
+              '<div class="bar"><span style="width:' + sc + '%"></span></div>' +
+              '<div class="cx-vs">' +
+                '<div class="cx-vs-item"><span class="cx-vs-tag">' + esc(c.slotMe) + '</span><p>' + esc(b.me) + '</p></div>' +
+                '<div class="cx-vs-item other"><span class="cx-vs-tag">' + esc(c.slotOther) + '</span><p>' + esc(b.other) + '</p></div>' +
+              '</div>' +
               '<p class="line-text">' + esc(b.text) + '</p>' +
             '</div>';
           }).join('') +
@@ -5042,7 +5527,34 @@
           '<div class="strength-card"><span class="sc-mark" aria-hidden="true">✦</span><span><strong>' + esc(c.goodTitle) + '</strong><br>' + esc(c.goodText) + '</span></div>' +
           '<div class="strength-card caution"><span class="sc-mark" aria-hidden="true">✦</span><span><strong>' + esc(c.cautionTitle) + '</strong><br>' + esc(c.cautionText) + '</span></div>' +
         '</div>' +
+        '<div class="sec-head"><h2>' + esc(c.momentsTitle) + '</h2></div>' +
+        '<p class="cx-sub">' + esc(c.momentsSub) + '</p>' +
+        '<div class="cx-list">' +
+          c.moments.map(function (m, mi) {
+            return '<div class="cx-moment"><span class="cx-num" aria-hidden="true">' + (mi + 1) + '</span><div class="cx-moment-body"><strong>' + esc(m.t) + '</strong><p>' + esc(m.d) + '</p></div></div>';
+          }).join('') +
+        '</div>' +
+        '<div class="sec-head"><h2>' + esc(c.frictionTitle) + '</h2></div>' +
+        '<div class="cx-list">' +
+          c.frictions.map(function (f) {
+            return '<div class="cx-friction">' +
+              '<strong class="cx-fr-title">' + esc(f.t) + '</strong>' +
+              '<p class="cx-fr-text">' + esc(f.d) + '</p>' +
+              '<p class="cx-fix"><span class="cx-fix-tag">→ ' + esc(c.fixLabel) + '</span>' + esc(f.fix) + '</p>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+        '<div class="sec-head"><h2>' + esc(c.flowTitle) + '</h2></div>' +
+        '<div class="cx-flow">' +
+          c.flow.map(function (f) {
+            return '<div class="cx-flow-half"><span class="cx-flow-tag">' + esc(f.label) + '</span><p>' + esc(f.text) + '</p></div>';
+          }).join('') +
+        '</div>' +
+        '<div class="sec-head"><h2>' + esc(c.oneLineTitle) + '</h2></div>' +
+        '<p class="cx-sub">' + esc(c.oneLineSub) + '</p>' +
+        '<blockquote class="cx-oneline">' + esc(c.oneLineText) + '</blockquote>' +
         '<div class="card-note">' + esc(c.note) + '</div>' +
+        '<button class="btn gold lg col" id="compatFlipBtn" type="button"><span>🔄 ' + esc(c.flipCta) + '</span><small id="compatFlipSub">' + esc(compatFlipSubText()) + '</small></button>' +
       '</section>' +
       '<div class="res-actions">' +
         '<div class="row2">' +
@@ -5085,6 +5597,24 @@
         clearCompatPhoto(b.getAttribute('data-compat-remove') === 'other' ? 'other' : 'me');
         renderCompat();
       });
+    });
+    $$('[data-compat-hand]', view).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var slot = b.getAttribute('data-slot') === 'other' ? 'other' : 'me';
+        var hand = b.getAttribute('data-compat-hand') === 'left' ? 'left' : 'right';
+        if (slot === 'other') state.compatOtherHand = hand; else state.compatMyHand = hand;
+        renderCompat();
+        var nb = document.querySelector('[data-compat-hand="' + hand + '"][data-slot="' + slot + '"]');
+        if (nb && nb.focus) { try { nb.focus({ preventScroll: true }); } catch (e) {} }
+      });
+    });
+    var flipBtn = $('#compatFlipBtn');
+    if (flipBtn) flipBtn.addEventListener('click', function () {
+      state.compatMyHand = state.compatMyHand === 'left' ? 'right' : 'left';
+      state.compatOtherHand = state.compatOtherHand === 'left' ? 'right' : 'left';
+      renderCompat();
+      var res = document.getElementById('compatResult');
+      if (res && res.scrollIntoView) { try { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { res.scrollIntoView(); } }
     });
     var priceBar = $('#compatPriceBar');
     if (priceBar) priceBar.addEventListener('click', function () { openCompatPaySheet(null); });
