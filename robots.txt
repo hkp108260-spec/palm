@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://songeum.bbsaju.com/sitemap.xml
