@@ -168,6 +168,10 @@
       saveArchive: '보관함에 저장',
       savedArchive: '보관함에 저장됨',
       yearGo: '{emoji} {yearShort} 운',
+      deepArcBadge: '심층 · {name}',
+      deepArcBundle: '4선 전체 심층',
+      deepArcNote: '보관함에 저장한 심층 풀이를 다시 열었어요 · 사진은 저장하지 않아요',
+      deepArcNames: { life: '생명선', money: '재물선', head: '두뇌선', heart: '감정선' },
       deepQuickTitle: "4선 심층 바로가기", deepQuickSub: "보고 싶은 선을 바로 열어요", deepQuickBadge: "⭐ 별 1개 · 990원", deepQuickNames: {life:"생명선", money:"재물선", head:"두뇌선", heart:"감정선"},
       goDeep: '4선 심층 분석',
       goDeepSub: '선별 별 1개 · 990원부터',
@@ -884,6 +888,10 @@
       saveArchive: 'Save to Archive',
       savedArchive: 'Saved to Archive',
       yearGo: '{emoji} {year} Outlook',
+      deepArcBadge: 'Deep · {name}',
+      deepArcBundle: 'All-four deep dive',
+      deepArcNote: 'Reopened from your Archive · no photo was stored',
+      deepArcNames: { life: 'Life Line', money: 'Wealth Line', head: 'Head Line', heart: 'Heart Line' },
       deepQuickTitle: "Jump to a deep dive", deepQuickSub: "Tap a line to open it right away", deepQuickBadge: "⭐ 1 Star · ₩990", deepQuickNames: {life:"Life Line", money:"Wealth Line", head:"Head Line", heart:"Heart Line"},
       goDeep: 'Four-Line Deep Analysis',
       goDeepSub: '⭐ 1 Star · from ₩990',
@@ -1600,6 +1608,10 @@
       "saveArchive": "保存ボックスに保存",
       "savedArchive": "保存ボックスに保存済み",
       "yearGo": "{emoji} {yearShort}",
+      "deepArcBadge": "深掘り · {name}",
+      "deepArcBundle": "4線ぜんぶ深掘り",
+      "deepArcNote": "保存ボックスに保存した深掘りを開いています · 写真は保存していません",
+      "deepArcNames": {"life": "生命線", "money": "財運線", "head": "頭脳線", "heart": "感情線"},
       "deepQuickTitle": "4線の深掘りへすぐ", "deepQuickSub": "見たい線をすぐ開けます", "deepQuickBadge": "⭐ 星1個 · 990ウォン", "deepQuickNames": {"life":"生命線", "money":"財運線", "head":"頭脳線", "heart":"感情線"},
       "goDeep": "4本の深掘り分析",
       "goDeepSub": "線ごとに星1個 · 990ウォンから",
@@ -2476,6 +2488,10 @@
       "saveArchive": "存到收藏庫",
       "savedArchive": "已存到收藏庫",
       "yearGo": "{emoji} {yearShort}",
+      "deepArcBadge": "深度 · {name}",
+      "deepArcBundle": "四線完整深度",
+      "deepArcNote": "正在開啟收藏庫裡保存的深度解讀 · 沒有儲存照片",
+      "deepArcNames": {"life": "生命線", "money": "財運線", "head": "頭腦線", "heart": "感情線"},
       "deepQuickTitle": "4線深度快速打開", "deepQuickSub": "點一下就能直接打開想看的線", "deepQuickBadge": "⭐ 星星 1 顆 · 990 韓元", "deepQuickNames": {"life":"生命線", "money":"財運線", "head":"頭腦線", "heart":"感情線"},
       "goDeep": "4 線深度分析",
       "goDeepSub": "每線星星 1 顆 · 990 韓元起",
@@ -4549,6 +4565,35 @@
     try { localStorage.setItem(LS.archive, JSON.stringify(list.slice(0, 50))); } catch (e) {}
   }
 
+  /* v29 : 4선 심층 분석 시트 → 보관함 저장 (글자만 저장 · 사진 저장 0 · 현재 언어의 DEEP[lang]에서 다시 만들어 보여 줌) */
+  function isDeepArchiveItem(it) { return !!(it && it.type === 'deep' && it.deepKey); }
+  function findDeepArchiveItem(key) {
+    var list = loadArchive();
+    for (var i = 0; i < list.length; i++) {
+      if (isDeepArchiveItem(list[i]) && list[i].deepKey === key) return list[i];
+    }
+    return null;
+  }
+  function saveDeepToArchive(key) {
+    var data = DEEP[state.lang] || DEEP.ko;
+    if (key !== 'bundle' && !data[key]) return false;
+    if (findDeepArchiveItem(key)) return false;
+    var now = Date.now();
+    var item = { type: 'deep', id: 'deep-' + key + '-' + uid(), deepKey: key, lang: state.lang, date: todayISO(), savedAt: now };
+    var list = loadArchive().filter(function (x) { return !(isDeepArchiveItem(x) && x.deepKey === key); });
+    list.unshift(item);
+    saveArchiveList(list);
+    return true;
+  }
+  function deepArchiveBadge(key) {
+    var t = T[state.lang];
+    var d = DEEP[state.lang] || DEEP.ko;
+    if (key === 'bundle') return t.deepArcBundle || t.deep.bundleName;
+    var names = t.deepArcNames || {};
+    var nm = names[key] || (d[key] && d[key].name) || key;
+    return (t.deepArcBadge || '{name}').replace('{name}', nm);
+  }
+
   /* =========================================================
      Chrome (header / footer)
      ========================================================= */
@@ -5808,13 +5853,17 @@
     '</section>';
   }
 
-  function openDeepSheet(key) {
+  function openDeepSheet(key, opts) {
+    opts = opts || {};
+    var fromArchive = !!opts.fromArchive;
+    var revealed = fromArchive || !!opts.revealed;
     var t = T[state.lang];
     var d = t.deep;
     var data = DEEP[state.lang];
     var isBundle = key === 'bundle';
     var keys = isBundle ? DEEP_KEYS.slice() : [key];
     if (!isBundle && !data[key]) return;
+    var deepArchived = !!findDeepArchiveItem(key);
     var title = isBundle ? ('✨ ' + d.bundleName) : (data[key].emoji + ' ' + data[key].name);
     var html = '';
     if (isBundle) {
@@ -5838,23 +5887,25 @@
           '<p class="ds-preview-label">' + esc(d.previewLabel) + '</p>' +
           it.preview.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
         '</div>' +
-        '<div class="ds-locked">' +
+        '<div class="ds-locked' + (revealed ? ' revealed' : '') + '">' +
           '<div class="ds-lock-inner">' + deepSectionsHtml(it, d) + '</div>' +
           '<div class="ds-lock-overlay">' +
             '<span class="ds-lock-ico" aria-hidden="true">🔒</span>' +
             '<strong>' + esc(d.locked(isBundle ? 2 : it.stars)) + '</strong>' +
-            '<button class="btn gold ds-reveal-btn" type="button" data-ds-reveal="' + (isBundle ? 'bundle' : k) + '">' + esc(isBundle ? d.sampleBtnAll : d.sampleBtn) + '</button>' +
+            '<button class="btn gold ds-reveal-btn" type="button" data-ds-reveal="' + (isBundle ? 'bundle' : k) + '"' + (revealed ? ' disabled' : '') + '>' + esc(isBundle ? d.sampleBtnAll : d.sampleBtn) + '</button>' +
           '</div>' +
         '</div>' +
         (it.notice ? '<p class="ds-notice">※ ' + esc(it.notice) + '</p>' : '') +
         (isBundle ? '' : deepNextHtml(it, d, data)) +
       '</div>';
     });
-    if (isBundle) {
+    if (isBundle && !revealed) {
       html += '<div class="ds-reveal-all"><button class="btn gold ds-reveal-btn" type="button" data-ds-reveal="bundle" id="dsRevealAllBtn">' + esc(d.sampleBtnAll) + '</button></div>';
     }
+    /* v29 : 심층 분석 시트 안 `🗂️ 보관함에 저장` — 글자만 보관(사진 저장 0), 저장 후 `✓ 보관함에 저장됨` 상태 */
     html += '<div class="ds-foot">' +
-      '<p class="sheet-small" id="dsFootNote" style="text-align:center">' + esc(d.sheetFoot) + '</p>' +
+      '<p class="sheet-small" id="dsFootNote" style="text-align:center">' + esc(fromArchive ? (t.deepArcNote || d.sheetFoot) : d.sheetFoot) + '</p>' +
+      '<button class="btn soft ds-arc-btn' + (deepArchived ? ' saved' : '') + '" type="button" id="dsArchiveBtn"' + (deepArchived ? ' disabled' : '') + '>' + esc((deepArchived ? '✓ ' + t.savedArchive : '🗂️ ' + t.saveArchive)) + '</button>' +
       '<button class="btn primary" type="button" id="dsCloseBtn">' + esc(t.close) + '</button>' +
     '</div>';
     openSheetContent(title, html);
@@ -5868,7 +5919,17 @@
       });
     });
     $$('[data-deep-next]', sheetBody).forEach(function (b) {
-      b.addEventListener('click', function () { openDeepSheet(b.getAttribute('data-deep-next')); });
+      b.addEventListener('click', function () { openDeepSheet(b.getAttribute('data-deep-next'), { revealed: revealed }); });
+    });
+    /* v29 : 보관함에 저장 → 글자만 저장(사진 저장 0) · 즉시 `✓ 보관함에 저장됨` */
+    var arcBtn = document.getElementById('dsArchiveBtn');
+    if (arcBtn) arcBtn.addEventListener('click', function () {
+      if (arcBtn.disabled) return;
+      saveDeepToArchive(key);
+      arcBtn.disabled = true;
+      arcBtn.classList.add('saved');
+      arcBtn.textContent = '✓ ' + t.savedArchive;
+      toast(t.toastArchived);
     });
     var cl = document.getElementById('dsCloseBtn');
     if (cl) cl.addEventListener('click', closeSheet);
@@ -6286,6 +6347,26 @@
       body = '<div class="empty-state"><span class="es-emoji" aria-hidden="true">🗂️</span><strong>' + esc(t.archiveEmpty) + '</strong><p>' + esc(t.archiveEmptySub) + '</p><a class="btn primary" href="#palm">✋ ' + esc(t.archiveEmptyBtn) + '</a></div>';
     } else {
       body = '<div class="archive-list">' + list.map(function (src, idx) {
+        /* v29 : 4선 심층 분석 저장 항목 — `심층 · 생명선` / `4선 전체 심층` 배지, 탭하면 전체 심층 풀이를 바로 다시 열기 */
+        if (isDeepArchiveItem(src)) {
+          var dk = src.deepKey === 'bundle' ? 'bundle' : src.deepKey;
+          var ddata = DEEP[state.lang] || DEEP.ko;
+          var dinfo = dk === 'bundle' ? null : ddata[dk];
+          if (dk !== 'bundle' && !dinfo) return '';
+          var dname = dk === 'bundle' ? t.deep.bundleName : dinfo.name;
+          var demoji = dk === 'bundle' ? '✨' : dinfo.emoji;
+          return '<div class="archive-item deep" data-deep-key="' + esc(dk) + '">' +
+            '<span class="ar-emoji deep" aria-hidden="true">' + demoji + '</span>' +
+            '<div class="ar-copy">' +
+              '<strong>' + esc(dname) + '</strong>' +
+              '<div class="ar-meta"><span class="ar-badge deep">' + esc(deepArchiveBadge(dk)) + '</span><span>·</span><span>' + esc(dotDate(src.date)) + '</span><span class="ar-nophoto">' + esc(t.archiveNoPhoto) + '</span></div>' +
+            '</div>' +
+            '<div class="ar-actions">' +
+              '<button class="ar-open" type="button" data-archive-deep="' + esc(dk) + '">' + esc(t.archiveOpen) + '</button>' +
+              '<button class="ar-del" type="button" data-archive-del="' + idx + '">' + esc(t.archiveDel) + '</button>' +
+            '</div>' +
+          '</div>';
+        }
         var it = localizeStoredResult(src);
         return '<div class="archive-item palm">' +
           '<span class="ar-emoji" aria-hidden="true">✋</span>' +
@@ -6306,6 +6387,12 @@
       '<div class="view-head"><span class="eyebrow">🗂️ ' + esc(t.archiveTitle) + '</span><h2 class="view-title">' + esc(t.archiveHead) + '</h2><p class="view-sub">' + esc(t.archiveSub) + '</p></div>' +
       body;
 
+    /* v29 : 보관함의 심층 풀이 다시 보기 → 전체 심층 시트 바로 열기(잠금 해제 상태) */
+    $$('#view-archive [data-archive-deep]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        openDeepSheet(b.getAttribute('data-archive-deep'), { fromArchive: true });
+      });
+    });
     $$('#view-archive [data-archive-open]').forEach(function (b) {
       b.addEventListener('click', function () {
         var idx = parseInt(b.getAttribute('data-archive-open'), 10);

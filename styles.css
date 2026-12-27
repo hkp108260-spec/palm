@@ -3900,3 +3900,37 @@ html.large-text .btn.alt-hand { min-height: 50px; }
   .res-actions .row2 .btn { padding: 10px 6px; font-size: 0.82rem; }
 }
 html.large-text .res-actions .row2 .btn { min-height: 50px; }
+
+/* ================= v29 : 4선 심층 분석 시트 → 🗂️ 보관함에 저장 (심층 전용 배지) ================= */
+.btn.ds-arc-btn {
+  min-height: 46px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #0B5A52;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F1FBF8 100%);
+  border-color: rgba(15, 118, 110, 0.34);
+}
+.btn.ds-arc-btn.saved { opacity: 0.78; cursor: default; }
+html.large-text .btn.ds-arc-btn { min-height: 50px; }
+.archive-item.deep {
+  background: linear-gradient(140deg, #FFFFFF 0%, #F1FAF5 100%);
+  border-color: rgba(15, 118, 110, 0.26);
+}
+.ar-emoji.deep { background: linear-gradient(135deg, #FFF4D2 0%, #CFECE0 100%); }
+.ar-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.ar-badge.deep {
+  color: #0B4A43;
+  background: linear-gradient(135deg, #FDF1CF 0%, #E1F1E6 100%);
+  border: 1px solid rgba(15, 118, 110, 0.24);
+}
+html.large-text .ar-badge { white-space: normal; }
