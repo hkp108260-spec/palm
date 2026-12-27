@@ -2080,6 +2080,71 @@ html.large-text .mp-opt { flex-basis: 100%; }
 .dm-row.routine small { color: #8A5106; }
 .dm-row.routine p { color: #5C3A0A; }
 
+/* ================= v19 : #daily 7 행성 언덕 (요일 고정 × 8주 순환) ================= */
+.dc-mount {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
+  margin-bottom: 6px;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #FFFDF6 0%, #EDF9F4 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.24);
+  box-shadow: var(--shadow-sm);
+}
+.dc-mount-emoji {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  background: radial-gradient(circle at 35% 28%, #FFF7DF 0%, #F5D27C 82%);
+  border: 1.5px solid rgba(217, 119, 6, 0.3);
+}
+.dc-mount-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dc-weekday {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.1);
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--emerald-deep);
+  line-height: 1.4;
+}
+.dc-mount-name {
+  font-size: 1.16rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--emerald-deep);
+}
+.dc-mount-where { font-size: 0.7rem; font-weight: 700; color: var(--ink-2); line-height: 1.42; word-break: keep-all; }
+.dc-mount-meaning { font-size: 0.66rem; font-weight: 800; color: #8A5A12; line-height: 1.42; word-break: keep-all; }
+.dc-cycle-row { margin: 0 2px 9px; }
+.dc-cycle { display: inline-block; font-size: 0.62rem; font-weight: 700; color: var(--muted); line-height: 1.4; }
+.dc-row.action { background: #FFF9EC; border-color: rgba(217, 119, 6, 0.3); }
+.dc-row.action .dc-ico { background: var(--gold-soft); }
+.dc-row.action small { color: #8A5106; }
+.dc-row.action strong { color: #5C3A0A; }
+.daily-evidence {
+  margin-top: 12px;
+  padding: 12px 13px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFFBF0 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.24);
+  box-shadow: var(--shadow-sm);
+}
+.de-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.de-ico { font-size: 0.95rem; }
+.de-head h3 { margin: 0; font-size: 0.86rem; font-weight: 900; letter-spacing: -0.01em; color: #6F4A10; }
+.daily-evidence p { margin: 0; font-size: 0.72rem; line-height: 1.62; font-weight: 600; color: var(--ink-2); word-break: keep-all; }
+html.large-text .dc-mount { align-items: flex-start; }
+
 /* ================= v11 : 매일 아침 손금 운세 알림 카드 (#daily 하단) ================= */
 .daily-notify {
   position: relative;
