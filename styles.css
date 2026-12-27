@@ -3875,3 +3875,28 @@ html.large-text .dc-season { padding: 9px 10px 9px; }
   line-height: 1;
 }
 html.large-text .btn.alt-hand { min-height: 50px; }
+
+/* ================= v28 : 결과 하단 2열 액션 — Row1(결과 카드 저장·보관함에 저장) + Row2(오른손도 보기·2027 정미년 운) ================= */
+.res-actions .row2 .btn {
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 8px;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: keep-all;
+}
+.res-actions .row2 .btn.year-go {
+  color: #0B3B36;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  background:
+    radial-gradient(circle at 86% 10%, rgba(247, 201, 92, 0.46) 0%, rgba(247, 201, 92, 0) 56%),
+    linear-gradient(135deg, #F3FAEF 0%, #FBEBC4 100%);
+  border: 1.5px solid rgba(15, 118, 110, 0.34);
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.10);
+}
+@media (max-width: 380px) {
+  .res-actions .row2 .btn { padding: 10px 6px; font-size: 0.82rem; }
+}
+html.large-text .res-actions .row2 .btn { min-height: 50px; }

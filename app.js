@@ -167,6 +167,7 @@
       saveCard: '결과 카드 저장',
       saveArchive: '보관함에 저장',
       savedArchive: '보관함에 저장됨',
+      yearGo: '{emoji} {yearShort} 운',
       deepQuickTitle: "4선 심층 바로가기", deepQuickSub: "보고 싶은 선을 바로 열어요", deepQuickBadge: "⭐ 별 1개 · 990원", deepQuickNames: {life:"생명선", money:"재물선", head:"두뇌선", heart:"감정선"},
       goDeep: '4선 심층 분석',
       goDeepSub: '선별 별 1개 · 990원부터',
@@ -882,6 +883,7 @@
       saveCard: 'Save result card',
       saveArchive: 'Save to Archive',
       savedArchive: 'Saved to Archive',
+      yearGo: '{emoji} {year} Outlook',
       deepQuickTitle: "Jump to a deep dive", deepQuickSub: "Tap a line to open it right away", deepQuickBadge: "⭐ 1 Star · ₩990", deepQuickNames: {life:"Life Line", money:"Wealth Line", head:"Head Line", heart:"Heart Line"},
       goDeep: 'Four-Line Deep Analysis',
       goDeepSub: '⭐ 1 Star · from ₩990',
@@ -1597,6 +1599,7 @@
       "saveCard": "結果カードを保存",
       "saveArchive": "保存ボックスに保存",
       "savedArchive": "保存ボックスに保存済み",
+      "yearGo": "{emoji} {yearShort}",
       "deepQuickTitle": "4線の深掘りへすぐ", "deepQuickSub": "見たい線をすぐ開けます", "deepQuickBadge": "⭐ 星1個 · 990ウォン", "deepQuickNames": {"life":"生命線", "money":"財運線", "head":"頭脳線", "heart":"感情線"},
       "goDeep": "4本の深掘り分析",
       "goDeepSub": "線ごとに星1個 · 990ウォンから",
@@ -2472,6 +2475,7 @@
       "saveCard": "儲存結果卡片",
       "saveArchive": "存到收藏庫",
       "savedArchive": "已存到收藏庫",
+      "yearGo": "{emoji} {yearShort}",
       "deepQuickTitle": "4線深度快速打開", "deepQuickSub": "點一下就能直接打開想看的線", "deepQuickBadge": "⭐ 星星 1 顆 · 990 韓元", "deepQuickNames": {"life":"生命線", "money":"財運線", "head":"頭腦線", "heart":"感情線"},
       "goDeep": "4 線深度分析",
       "goDeepSub": "每線星星 1 顆 · 990 韓元起",
@@ -5883,6 +5887,11 @@
     var L = r.lang || state.lang;
     var modeLabel = r.label;
     var otherHandLabel = r.hand === 'left' ? (t.retakeOtherRight || t.retakePalm) : (t.retakeOtherLeft || t.retakePalm);
+    /* v28 : 결과 하단 연도 운 버튼 라벨 — 연도·띠·천간지지 자동 전환(2027 정미년 → 2028 무신년) */
+    var yg = yearGanji(activeFortuneYear());
+    var yearGoVars = ganjiVars(yg);
+    yearGoVars.yearShort = tplFill(((t.ganji || {}).yearShort) || '{year}', yearGoVars);
+    var yearGoLabel = tplFill(t.yearGo || '{emoji} {yearShort} 운', yearGoVars);
     var isManual = r.source === 'manual';
     var el = $('#view-result');
     el.innerHTML =
@@ -5925,14 +5934,18 @@
       '</div>' +
       '<div class="card-note">' + (isManual ? t.manualResultNote : t.resultDemoNote) + '</div>' +
       deepUpsellHtml() +
+      /* v28 : 결과 하단 — 바로 위 4선 심층 분석 카드와 중복이던 `✨ 4선 심층 분석` 버튼 삭제,
+         Row 1(결과 카드 저장 · 보관함에 저장) + Row 2(오른손도 보기 · 2027 정미년 운) 2열 정리 */
       '<div class="res-actions">' +
-        '<button class="btn primary lg" id="shareCardBtn" type="button">📸 ' + esc(t.saveCard) + '</button>' +
-        '<div class="row2">' +
-          '<button class="btn soft col" id="saveArchiveBtn" type="button"' + (state.saved ? ' disabled' : '') + '>' + (state.saved ? '✓ ' + esc(t.savedArchive) : '🗂️ ' + esc(t.saveArchive)) + '</button>' +
-          '<button class="btn gold col" id="goDeepBtn" type="button"><span>✨ ' + esc(t.goDeep) + '</span><small>' + esc(t.goDeepSub) + '</small></button>' +
+        '<div class="row2 res-row-save">' +
+          '<button class="btn primary" id="shareCardBtn" type="button">📸 ' + esc(t.saveCard) + '</button>' +
+          '<button class="btn soft" id="saveArchiveBtn" type="button"' + (state.saved ? ' disabled' : '') + '>' + (state.saved ? '✓ ' + esc(t.savedArchive) : '🗂️ ' + esc(t.saveArchive)) + '</button>' +
         '</div>' +
-        /* v25 : `↻ 다른 손 다시 보기` → 반대 손 이름이 붙는 또렷한 보조 버튼 */
-        '<button class="btn alt-hand" id="retakeBtn" type="button"><span class="alt-ico" aria-hidden="true">↻</span><span>' + esc(otherHandLabel) + '</span></button>' +
+        /* v25 : 반대 손 이름이 붙는 또렷한 보조 버튼 / v28 : `🐑 2027 정미년 운` 과 나란히 */
+        '<div class="row2 res-row-alt">' +
+          '<button class="btn alt-hand" id="retakeBtn" type="button"><span class="alt-ico" aria-hidden="true">↻</span><span>' + esc(otherHandLabel) + '</span></button>' +
+          '<button class="btn year-go" id="goYearBtn" type="button" data-go="2027">' + esc(yearGoLabel) + '</button>' +
+        '</div>' +
       '</div>';
 
     var shareBtn = $('#shareCardBtn'); if (shareBtn) shareBtn.addEventListener('click', openShareCard);
@@ -5943,10 +5956,6 @@
       go('palm');
     });
     var priceChip = $('#resPriceChip'); if (priceChip) priceChip.addEventListener('click', function () { openPaySheet(null); });
-    var goDeep = $('#goDeepBtn'); if (goDeep) goDeep.addEventListener('click', function () {
-      var sec = document.getElementById('deepUpsell');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
     bindDeepUpsell();
   }
 
