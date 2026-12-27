@@ -2643,29 +2643,32 @@ html.large-text .dn-copy { order: 3; flex: 1 1 100%; }
 .du-name { font-size: 0.84rem; font-weight: 900; color: var(--emerald-deep); line-height: 1.25; }
 .du-desc { font-size: 0.62rem; font-weight: 600; color: var(--muted); line-height: 1.4; }
 .du-med { font-size: 0.56rem; font-weight: 800; color: #9A5B06; }
+/* v24 : 개별 카드 가격 알약 `⭐ 별 1개 · 990원` 한 줄 고정 (390·360px KO/EN/JA/ZH 무오버플로) */
 .du-price {
   display: inline-block;
   margin-top: 3px;
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   font-weight: 900;
   color: #6D4004;
   background: linear-gradient(135deg, #FFF4D2 0%, #F9D475 100%);
   border: 1px solid rgba(217, 119, 6, 0.32);
   border-radius: 14px;
-  padding: 2px 8px;
-  white-space: normal;
+  padding: 2px 6px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
   line-height: 1.32;
   max-width: 100%;
   align-self: flex-start;
 }
-html[lang="ja"] .du-price, html[lang="zh-Hant"] .du-price { font-size: 0.6rem; }
+html[lang="ja"] .du-price { font-size: 0.53rem; }
+html[lang="zh-Hant"] .du-price { font-size: 0.5rem; letter-spacing: -0.02em; }
 .du-go { color: #B45309; font-weight: 900; flex: none; }
 .du-bundle {
   display: flex;
   flex-direction: column;
   gap: 5px;
   width: 100%;
-  margin-top: 9px;
+  margin: 1px 0 9px; /* v24 : 묶음 배너가 2×2 그리드 위(TOP)로 이동 */
   padding: 11px 11px 10px;
   border-radius: 18px;
   border: 1.5px solid rgba(217, 119, 6, 0.45);
@@ -3468,3 +3471,11 @@ html.large-text .sheet-body .legal-updated { font-size: 0.66rem; }
 }
 .dc-season-emoji { font-size: 0.72rem; line-height: 1; }
 html.large-text .dc-season { padding: 9px 10px 9px; }
+
+/* v24 : 4선 심층 분석 개별 카드 — 좁은 화면(≤420px) 컴팩트 + 가격 알약 한 줄 유지 */
+@media (max-width: 420px) {
+  .du-card { padding: 9px 7px; gap: 5px; }
+  .du-card .du-ico { width: 30px; height: 30px; border-radius: 10px; font-size: 0.95rem; }
+  .du-price { padding: 2px 5px; }
+  .du-price-big { padding: 4px 9px; }
+}

@@ -3915,10 +3915,10 @@
       '<linearGradient id="emGold" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFF3C9"/><stop offset="0.5" stop-color="#F9CF69"/><stop offset="1" stop-color="#DD9A2E"/></linearGradient></defs>' +
       '<rect width="64" height="64" fill="url(#emBg)"/>' +
       '<g fill="url(#emGold)">' +
-      '<rect x="20" y="16" width="7" height="24" rx="3.5" transform="rotate(-9 23.5 40)"/>' +
-      '<rect x="28" y="11" width="7.5" height="28" rx="3.75" transform="rotate(-1.5 31.75 39)"/>' +
-      '<rect x="36" y="14" width="7" height="25" rx="3.5" transform="rotate(6.5 39.5 39)"/>' +
-      '<rect x="43" y="21" width="6" height="19" rx="3" transform="rotate(15 46 41)"/>' +
+      '<rect x="18.4" y="16" width="6.5" height="24" rx="3.25" transform="rotate(-4 21.65 40)"/>' +
+      '<rect x="25.5" y="11" width="6.7" height="28" rx="3.35" transform="rotate(-1 28.85 39)"/>' +
+      '<rect x="32.8" y="14" width="6.7" height="25" rx="3.35" transform="rotate(4 36.15 39)"/>' +
+      '<rect x="40.1" y="21" width="5.7" height="19" rx="2.85" transform="rotate(10 42.95 40)"/>' +
       '<rect x="10" y="34" width="7" height="22" rx="3.5" transform="rotate(-46 13.5 45)"/>' +
       '<path d="M19 38 C19 31 25 27 32 27 C39 27 45 31 45 38 L44 49 C43 55 38 58 32 58 C26 58 21 55 20 49 Z"/>' +
       '</g>' +
@@ -3933,10 +3933,10 @@
     return '<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs><linearGradient id="anGold" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFF3C9"/><stop offset="0.45" stop-color="#F9CF69"/><stop offset="1" stop-color="#DD9A2E"/></linearGradient></defs>' +
       '<g fill="url(#anGold)">' +
-      '<rect x="163" y="128" width="52" height="182" rx="26" transform="rotate(-9 189 310)"/>' +
-      '<rect x="222" y="94" width="54" height="212" rx="27" transform="rotate(-1.5 249 306)"/>' +
-      '<rect x="281" y="116" width="52" height="190" rx="26" transform="rotate(6.5 307 306)"/>' +
-      '<rect x="336" y="166" width="46" height="150" rx="23" transform="rotate(15 359 316)"/>' +
+      '<rect x="145" y="128" width="54" height="182" rx="27" transform="rotate(-4 172 310)"/>' +
+      '<rect x="204" y="94" width="56" height="212" rx="28" transform="rotate(-1 232 306)"/>' +
+      '<rect x="264.5" y="116" width="56" height="190" rx="28" transform="rotate(4 292.5 306)"/>' +
+      '<rect x="325" y="166" width="48" height="150" rx="24" transform="rotate(10 349 316)"/>' +
       '<rect x="86" y="270" width="54" height="168" rx="27" transform="rotate(-46 113 354)"/>' +
       '<path d="M150 292 C150 236 198 208 258 208 C318 208 366 236 366 292 L356 386 C349 436 308 462 258 462 C208 462 167 436 160 386 Z"/>' +
       '</g>' +
@@ -3960,10 +3960,10 @@
       '<defs><linearGradient id="gPalmFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.82"/><stop offset="1" stop-color="#E4F6F0" stop-opacity="0.55"/></linearGradient></defs>' +
       '<ellipse cx="150" cy="128" rx="128" ry="112" fill="none" stroke="rgba(15,118,110,0.16)" stroke-width="1.5" stroke-dasharray="2 6"/>' +
       '<g fill="url(#gPalmFill)" stroke="rgba(15,118,110,0.45)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round">' +
-      '<rect x="96" y="32" width="29" height="110" rx="14.5" transform="rotate(-8 110.5 142)"/>' +
-      '<rect x="130" y="14" width="30" height="122" rx="15" transform="rotate(-1.5 145 136)"/>' +
-      '<rect x="164" y="26" width="29" height="118" rx="14.5" transform="rotate(6 178.5 144)"/>' +
-      '<rect x="196" y="54" width="26" height="96" rx="13" transform="rotate(15 209 150)"/>' +
+      '<rect x="79" y="36" width="33" height="110" rx="16.5" transform="rotate(-4 95.5 146)"/>' +
+      '<rect x="115" y="16" width="34" height="120" rx="17" transform="rotate(-1 132 136)"/>' +
+      '<rect x="152" y="26" width="34" height="118" rx="17" transform="rotate(4 169 144)"/>' +
+      '<rect x="189" y="54" width="29" height="96" rx="14.5" transform="rotate(10 203.5 150)"/>' +
       '<rect x="52" y="114" width="30" height="98" rx="15" transform="rotate(-46 67 163)"/>' +
       '<path d="M82 148 C82 118 108 104 148 104 C188 104 214 118 214 148 L208 204 C204 226 180 238 148 238 C116 238 92 226 88 204 Z"/>' +
       '</g>' +
@@ -4883,10 +4883,10 @@
         '<g class="pm-handg" transform="translate(-5 22) scale(1.25)">' +
           '<ellipse class="pm-haloel" cx="150" cy="128" rx="128" ry="112"/>' +
           '<g class="pm-outline">' +
-            '<rect class="pm-finger" x="96" y="32" width="29" height="110" rx="14.5" transform="rotate(-8 110.5 142)"/>' +
-            '<rect class="pm-finger" x="130" y="14" width="30" height="122" rx="15" transform="rotate(-1.5 145 136)"/>' +
-            '<rect class="pm-finger" x="164" y="26" width="29" height="118" rx="14.5" transform="rotate(6 178.5 144)"/>' +
-            '<rect class="pm-finger" x="196" y="54" width="26" height="96" rx="13" transform="rotate(15 209 150)"/>' +
+            '<rect class="pm-finger" x="79" y="36" width="33" height="110" rx="16.5" transform="rotate(-4 95.5 146)"/>' +
+            '<rect class="pm-finger" x="115" y="16" width="34" height="120" rx="17" transform="rotate(-1 132 136)"/>' +
+            '<rect class="pm-finger" x="152" y="26" width="34" height="118" rx="17" transform="rotate(4 169 144)"/>' +
+            '<rect class="pm-finger" x="189" y="54" width="29" height="96" rx="14.5" transform="rotate(10 203.5 150)"/>' +
             '<rect class="pm-finger" x="52" y="114" width="30" height="98" rx="15" transform="rotate(-46 67 163)"/>' +
             '<path class="pm-palm" d="M82 148 C82 118 108 104 148 104 C188 104 214 118 214 148 L208 204 C204 226 180 238 148 238 C116 238 92 226 88 204 Z"/>' +
           '</g>' +
@@ -5164,7 +5164,7 @@
         '<h2 class="du-title" id="deepUpsellTitle">' + esc(d.title) + '</h2>' +
         '<p class="du-sub">' + esc(d.sub) + '</p>' +
       '</div>' +
-      '<div class="du-grid">' + cards + '</div>' +
+      /* v24 : 골드 `4선 전체 심층 묶음` 배너를 2×2 개별 카드 위(TOP)로 이동 */
       '<button class="du-bundle" type="button" data-deep="bundle">' +
         '<span class="du-bundle-top">' +
           '<span class="du-ico" aria-hidden="true">✨</span>' +
@@ -5177,34 +5177,8 @@
           '<span class="du-bundle-save">' + esc(d.bundleSave) + '</span>' +
         '</span>' +
       '</button>' +
+      '<div class="du-grid">' + cards + '</div>' +
     '</section>';
-  }
-
-  function deepQuickHtml() {
-    var t = T[state.lang];
-    var data = DEEP[state.lang];
-    var names = t.deepQuickNames || {};
-    var cards = DEEP_KEYS.map(function (k) {
-      var it = data[k];
-      return '<button class="dq-btn dq-' + k + '" type="button" data-deep-quick="' + k + '">' +
-        '<span class="dq-ico" aria-hidden="true">' + it.emoji + '</span>' +
-        '<strong class="dq-name">' + esc(names[k] || it.name) + '</strong>' +
-        '<span class="dq-desc">' + esc(it.desc) + '</span>' +
-        '<span class="dq-badge">' + esc(t.deepQuickBadge) + '</span>' +
-      '</button>';
-    }).join('');
-    return '<section class="deep-quick" id="deepQuick" aria-labelledby="deepQuickTitle">' +
-      '<div class="dq-head">' +
-        '<h2 class="dq-title" id="deepQuickTitle">' + esc(t.deepQuickTitle) + '</h2>' +
-        '<span class="dq-sub">' + esc(t.deepQuickSub) + '</span>' +
-      '</div>' +
-      '<div class="dq-grid">' + cards + '</div>' +
-    '</section>';
-  }
-  function bindDeepQuick() {
-    $$('#deepQuick [data-deep-quick]').forEach(function (b) {
-      b.addEventListener('click', function () { openDeepSheet(b.getAttribute('data-deep-quick')); });
-    });
   }
 
   function bindDeepUpsell() {
@@ -5385,7 +5359,7 @@
         '<p class="res-summary">“' + esc(r.summary) + '”</p>' +
         (isManual && r.manual ? manualPickedHtml(r) : '') +
       '</article>' +
-      deepQuickHtml() +
+      /* v24 : 결과 히어로 바로 아래 중복 `4선 심층 바로가기` 2×2 그리드 삭제 (아래 `4선 심층 분석` 섹션으로 일원화) */
       '<div class="sec-head"><h2>' + esc(t.palmBreakTitle) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
       '<div class="breakdown">' +
         r.lines.map(function (ln) {
@@ -5421,7 +5395,6 @@
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     bindDeepUpsell();
-    bindDeepQuick();
   }
 
   function saveResultToArchive() {
