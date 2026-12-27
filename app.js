@@ -38,6 +38,8 @@
     manualOpen: false,
     manualPicks: { life: null, head: null, heart: null },
     result: null,
+    lastResult: null,   // v30 : 마지막으로 본 손금 풀이 — #2027 연결 게이트 판별용(메모리)
+    y2027Sample: false, // v30 : #2027 에서 '샘플 미리보기' 를 누른 이번 방문 플래그
     saved: false,
     lastCard: null,
     compat: { me: null, other: null }, // 두 사람 손금 궁합 미리보기 — 메모리 전용, 저장 안 함
@@ -388,6 +390,19 @@
         note: '데모 샘플 풀이 · 정식 오픈 시 내 손금으로 맞춤 분석해요',
         seasonHead: '계절별 흐름',
         btnPalm: '내 손금 보기',
+        gate: {
+          badge: '{emoji} {year} {stem}{branch}년 운 흐름',
+          headline: '내 손금을 먼저 봐야 1년 운이 딱 맞아요',
+          explain: '내 손금 4선(생명선·재물선·두뇌선·감정선)에 {yearShort}({elPair}) 기운을 겹쳐 12개월 흐름을 읽어 드려요.',
+          step1: '① 내 손금 보기',
+          step2: '② {year} 12개월 매칭',
+          star: '(⭐ 별 1개)',
+          cta: '✋ 내 손금 먼저 보기',
+          sample: '👀 샘플 미리보기',
+          note: '정식 오픈 시 내 손금 사진으로 12개월을 맞춤 분석해요 · 지금은 데모 샘플로 미리 볼 수 있어요',
+          matchedPill: '✅ 내 손금({hand} · {score}{unit}) 기준 매칭',
+          matchedNote: '지금은 데모 샘플 문구에 내 손금({hand} · {score}{unit}) 기준을 매칭했어요 · 정식 오픈 시 Gemini Vision AI가 실제 손금을 분석해요'
+        },
         monthFlow: {
           "title": "📅 {year} 12개월별 운 흐름",
           "hint": "{yearShort} · {elPair}",
@@ -1104,6 +1119,19 @@
         note: 'Demo sample reading · at launch, analysed from your own palm',
         seasonHead: 'Season by season',
         btnPalm: 'My palm reading',
+        gate: {
+          badge: '{emoji} {yearShort} · Year of the {animal} Flow',
+          headline: 'See your palm first for a year that fits you',
+          explain: 'We layer the {yearShort} ({elPair}) energy over your four palm lines — Life, Wealth, Head and Heart — to read your 12-month flow.',
+          step1: '① Read my palm',
+          step2: '② {year} 12-month match',
+          star: '(⭐ 1 Star)',
+          cta: '✋ See my palm first',
+          sample: '👀 Preview sample',
+          note: 'At launch your palm photo sets your 12-month flow · for now you can preview a demo sample',
+          matchedPill: '✅ Matched to my palm ({hand} · {score} {unit})',
+          matchedNote: 'For now this is demo sample text matched to my palm ({hand} · {score} {unit}) · at launch Gemini Vision AI will analyse your real palm'
+        },
         monthFlow: {
           "title": "📅 {year} Month-by-Month Flow",
           "hint": "{yearShort} · {elPair}",
@@ -1833,6 +1861,19 @@
         "note": "デモサンプル鑑定 · 正式オープン時は自分の手相で個別分析します",
         "seasonHead": "季節ごとの流れ",
         "btnPalm": "自分の手相を見る",
+        "gate": {
+          "badge": "{emoji} {yearShort} 運の流れ",
+          "headline": "まず自分の手相を見ると、一年の運がぴったり合います",
+          "explain": "手相の4本線（生命線・財運線・頭脳線・感情線）に {yearShort}（{elPair}）の気を重ねて、12か月の流れを読みます。",
+          "step1": "① 自分の手相を見る",
+          "step2": "② {year} 12か月マッチング",
+          "star": "（⭐ 星1個）",
+          "cta": "✋ まず自分の手相を見る",
+          "sample": "👀 サンプルを見る",
+          "note": "正式オープン時は手相写真で12か月を個別分析 · いまはデモサンプルで試せます",
+          "matchedPill": "✅ 自分の手相（{hand}・{score}{unit}）基準でマッチング",
+          "matchedNote": "いまはデモサンプルの文面に自分の手相（{hand}・{score}{unit}）をマッチしています · 正式オープン時は実際の手相をAIが分析します"
+        },
         "monthFlow": {
           "title": "📅 {year} 12か月の運の流れ",
           "hint": "{yearShort} · {elPair}",
@@ -2713,6 +2754,19 @@
         "note": "示範樣本解讀 · 正式上線時會依照我的手相個人化分析",
         "seasonHead": "四季走向",
         "btnPalm": "看我的手相",
+        "gate": {
+          "badge": "{emoji} {yearShort}運勢走向",
+          "headline": "先看自己的手相，一年的運勢才準確",
+          "explain": "把你的手相四線（生命線、財運線、頭腦線、感情線）疊上 {yearShort}（{elPair}）之氣，讀出 12 個月的運勢流。",
+          "step1": "① 看我的手相",
+          "step2": "② {year} 12 個月配對",
+          "star": "（⭐ 星星 1 顆）",
+          "cta": "✋ 先看我的手相",
+          "sample": "👀 預覽範例",
+          "note": "正式上線時會依手相照片為你配對 12 個月 · 現在可先用示範樣本預覽",
+          "matchedPill": "✅ 依我的手相（{hand}・{score}{unit}）配對",
+          "matchedNote": "目前是示範樣本文案依我的手相（{hand}・{score}{unit}）配對 · 正式上線時由 Gemini Vision AI 分析實際手相"
+        },
         "monthFlow": {
           "title": "📅 {year} 12 個月運勢流",
           "hint": "{yearShort} · {elPair}",
@@ -5174,6 +5228,7 @@
     if (goBtn) goBtn.addEventListener('click', function () {
       if (manualPickCount() === 0) { toast(t.manualNeedPick); return; }
       state.result = buildManualResult(state.hand, state.manualPicks);
+      state.lastResult = state.result;
       state.saved = false;
       go('result');
     });
@@ -5327,6 +5382,7 @@
       var kind = state.hand === 'left' ? 'palm-left' : 'palm-right';
       var r = buildResult(kind, state.lang, usePhoto ? 'photo' : 'demo');
       state.result = r;
+      state.lastResult = r;
       state.saved = false;
       /* privacy promise: the photo disappears the moment analysis is done */
       clearPhoto();
@@ -6400,6 +6456,7 @@
         var it = cur[idx];
         if (!it) return;
         state.result = localizeStoredResult(it);
+        state.lastResult = state.result;
         state.saved = true;
         go('result');
       });
@@ -6763,6 +6820,23 @@
       .replace(/&lt;span class=&quot;nb&quot;&gt;/g, '<span class="nb">')
       .replace(/&lt;\/span&gt;/g, '</span>');
   }
+  /* v30 : 내 손금 풀이를 이미 봤는지 판별 — 메모리(state.result · state.lastResult) 또는
+     보관함(bbsongeum_archive_v1)의 심층이 아닌 손금 풀이 항목 */
+  function isPalmReadingObj(r) {
+    if (!r || typeof r !== 'object') return false;
+    if (r.type === 'deep' || r.deepKey) return false;
+    if (r.kind === 'palm-left' || r.kind === 'palm-right') return true;
+    return (r.hand === 'left' || r.hand === 'right') && typeof r.score === 'number';
+  }
+  function currentPalmReading() {
+    if (isPalmReadingObj(state.result)) return state.result;
+    if (isPalmReadingObj(state.lastResult)) return state.lastResult;
+    var list = loadArchive();
+    for (var i = 0; i < list.length; i++) {
+      if (isPalmReadingObj(list[i])) return list[i];
+    }
+    return null;
+  }
   /* v27 : 12개월별 운 흐름 — 최고 2달·조심할 달·막대 그래프·12장 카드 생성 */
   function mfJump(month) {
     var card = document.getElementById('mf-m-' + month);
@@ -6784,6 +6858,63 @@
     var yrLabel = ganjiText('yearLabel', yg);
     var yrShort = tplFill(gr.yearShort || '{year}', yVars);
     var yrZodiac = ganjiText('zodiac', yg);
+    /* v30 : #2027 ↔ 내 손금 연결 게이트 — 내 손금 풀이가 없으면(그리고 이번 방문에 샘플을 누르기 전이면) 게이트 카드 */
+    var reading = currentPalmReading();
+    var gTemplate = y.gate || {};
+    var gVars = {};
+    var gk;
+    for (gk in yVars) gVars[gk] = yVars[gk];
+    gVars.yearShort = yrShort;
+    gVars.yearLabel = yrLabel;
+    if (!reading && !state.y2027Sample) {
+      $('#view-2027').innerHTML =
+        '<button class="back-link" type="button" data-go="home">← ' + esc(t.backHome) + '</button>' +
+        '<article class="y2027-gate" id="y2027Gate" aria-labelledby="y2027GateTitle">' +
+          '<span class="gate-spark s1" aria-hidden="true">✦</span>' +
+          '<span class="gate-spark s2" aria-hidden="true">✦</span>' +
+          '<div class="gate-medallion" aria-hidden="true">' +
+            '<span class="gate-medal-palm">✋</span>' +
+            '<span class="gate-medal-zodiac">' + yg.emoji + '</span>' +
+          '</div>' +
+          '<span class="gate-badge" id="y2027GateBadge">' + esc(tplFill(gTemplate.badge || '', gVars)) + '</span>' +
+          '<h2 class="gate-headline" id="y2027GateTitle">' + esc(tplFill(gTemplate.headline || '', gVars)) + '</h2>' +
+          '<p class="gate-explain">' + esc(tplFill(gTemplate.explain || '', gVars)) + '</p>' +
+          '<div class="gate-flow" id="y2027GateFlow">' +
+            '<span class="gate-step"><span class="gate-step-t">' + esc(tplFill(gTemplate.step1 || '', gVars)) + '</span><em>' + esc(gTemplate.star || '') + '</em></span>' +
+            '<span class="gate-arrow" aria-hidden="true">→</span>' +
+            '<span class="gate-step"><span class="gate-step-t">' + esc(tplFill(gTemplate.step2 || '', gVars)) + '</span><em>' + esc(gTemplate.star || '') + '</em></span>' +
+          '</div>' +
+          '<button class="btn gold lg gate-cta" id="y2027GateCta" type="button" data-go="palm">' + esc(gTemplate.cta || '') + '</button>' +
+          '<button class="gate-sample-link" id="y2027SampleBtn" type="button">' + esc(gTemplate.sample || '') + '</button>' +
+          '<p class="gate-note">' + esc(tplFill(gTemplate.note || '', gVars)) + '</p>' +
+        '</article>';
+      var sampleBtn = document.getElementById('y2027SampleBtn');
+      if (sampleBtn) sampleBtn.addEventListener('click', function () {
+        state.y2027Sample = true;
+        render2027();
+        window.scrollTo(0, 0);
+      });
+      return;
+    }
+    /* v30 : 내 손금이 있으면 게이트를 건너뛰고 바로 12개월 운세 + 매칭 알약 */
+    var matched = !!reading;
+    var mHand = matched ? (reading.hand === 'right' ? 'right' : 'left') : 'left';
+    var mVars = {};
+    var mk2;
+    for (mk2 in gVars) mVars[mk2] = gVars[mk2];
+    mVars.hand = mHand === 'left' ? t.leftHand : t.rightHand;
+    mVars.score = matched ? reading.score : '';
+    mVars.unit = t.scoreUnit || '';
+    var matchPill = matched ? tplFill(gTemplate.matchedPill || '', mVars) : '';
+    var matchNote = matched ? tplFill(gTemplate.matchedNote || '', mVars) : '';
+    var heroChip = matched
+      ? '<span class="res-eyebrow y2027-matched" id="y2027MatchPill">' + esc(matchPill) + '</span>'
+      : '<span class="res-eyebrow" id="y2027DemoChip">' + esc(t.demoChip) + '</span>';
+    var heroTopRow =
+      '<div class="y2027-hero-top">' +
+        '<div class="y2027-hero-chips">' + heroChip + '</div>' +
+        '<div class="score-ring" style="--p:' + y.score + ';width:84px;height:84px" role="img" aria-label="' + y.score + ' / 100"><div class="score-inner" style="width:68px;height:68px"><strong style="font-size:1.42rem">' + y.score + '</strong><small>' + esc(t.scoreSmall) + '</small></div></div>' +
+      '</div>';
     var groundTitle = ganjiText('groundTitle', yg);
     var groundIntro = ganjiText('groundIntro', yg);
     var elA = yVars.A, elB = yVars.B;
@@ -6884,10 +7015,7 @@
         '<h2 class="view-title">' + esc(y.heading) + '</h2>' +
       '</div>' +
       '<article class="res-hero" id="y2027Hero" data-year="' + yg.year + '" data-ganji="' + esc(yg.stemHan + yg.branchHan) + '" data-emoji="' + yg.emoji + '">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">' +
-          '<span class="res-eyebrow">' + esc(t.demoChip) + '</span>' +
-          '<div class="score-ring" style="--p:' + y.score + ';width:84px;height:84px" role="img" aria-label="' + y.score + ' / 100"><div class="score-inner" style="width:68px;height:68px"><strong style="font-size:1.42rem">' + y.score + '</strong><small>' + esc(t.scoreSmall) + '</small></div></div>' +
-        '</div>' +
+        heroTopRow +
         '<div class="yr-hero" id="y2027Ganji">' +
           '<span class="yr-hero-emoji" aria-hidden="true">' + yg.emoji + '</span>' +
           '<div class="yr-hero-body">' +
@@ -6901,6 +7029,7 @@
           '</div>' +
         '</div>' +
         '<p class="res-summary">' + esc(tplFill(y.summary, yVars)) + '</p>' +
+        (matched ? '<p class="y2027-match-note" id="y2027MatchNote">' + esc(matchNote) + '</p>' : '') +
         '<div class="yr-pay" id="yrPay">' +
           '<span class="yr-pay-pill">' + esc(t.tagStar1) + '</span>' +
           '<span class="yr-pay-note">' + esc(t.priceNote) + '</span>' +
@@ -7123,6 +7252,7 @@
       try { history.replaceState(histState('home', false, 0), '', '#home'); } catch (e) {}
     }
     var prev = state.view;
+    if (prev && prev !== v && prev === '2027') state.y2027Sample = false; /* v30 : #2027 을 떠나면 샘플 미리보기 플래그 초기화 */
     if (prev && prev !== v && state.photo) clearPhoto();
     if (prev && prev !== v) clearCompatPhotos();
     state.view = v;
@@ -7226,6 +7356,7 @@
       }
       rebuilt.id = r.id; rebuilt.date = r.date; rebuilt.savedAt = r.savedAt;
       state.result = rebuilt;
+      state.lastResult = rebuilt;
       state.saved = !!r.savedAt;
     }
     applyView();
@@ -7355,6 +7486,7 @@
     dailyFortuneFor: dailyFortuneFor,
     yearGanji: yearGanji,
     activeFortuneYear: activeFortuneYear,
+    currentPalmReading: currentPalmReading,
     seoulYear: seoulYear,
     loadDailyType: loadDailyType,
     dailyTypeLine: dailyTypeLine,
