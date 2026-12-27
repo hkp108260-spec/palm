@@ -2179,29 +2179,27 @@ html.large-text .dc-mount { align-items: flex-start; }
   font-family: "Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 .pm-svg text { pointer-events: none; }
-.pm-finger, .pm-palm, .pm-thumbfill {
+/* v22 : 촬영 가이드(palmGuideSVG)와 같은 점선 손바닥 스타일 — 점선 테두리·바깥 점선 타원·호박색 4대 선 */
+.pm-haloel {
+  fill: none;
+  stroke: rgba(15, 118, 110, 0.16);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+}
+.pm-finger, .pm-palm {
   fill: url(#pmHand);
-  stroke: rgba(15, 118, 110, 0.4);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-.pm-thumbfill { stroke: none; }
-.pm-thumbline {
-  fill: none;
-  stroke: rgba(15, 118, 110, 0.4);
-  stroke-width: 1.6;
+  stroke: rgba(15, 118, 110, 0.45);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.pm-line {
+.pm-eline {
   fill: none;
-  stroke: #79B3A6;
-  stroke-opacity: 0.52;
-  stroke-width: 1.7;
+  stroke: #D97706;
   stroke-linecap: round;
-  stroke-dasharray: 2.6 4;
+  stroke-linejoin: round;
 }
-.pm-line.fate { stroke-opacity: 0.3; }
 .pm-node { cursor: pointer; }
 .pm-node .pm-hit { fill: transparent; }
 .pm-node .pm-tzone { fill: transparent; }
@@ -2382,6 +2380,15 @@ html.large-text .dc-mount { align-items: flex-start; }
 .pm-info-meaning { color: #8A5A12; font-weight: 800; }
 html.large-text .pm-legend { gap: 6px; }
 html.large-text .pm-pill { white-space: normal; text-align: left; }
+/* v22 : 모바일(≤420px) 범례 알약을 살짝 조여 KO·JA·ZH 7언덕이 4-3 두 줄로 균형 있게 */
+@media (max-width: 420px) {
+  .pm-legend { gap: 4px; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .pm-pill { padding: 4px 7px 4px 4px; gap: 3px; font-size: 0.67rem; }
+  .pm-pill .pm-chip { min-width: 17px; height: 19px; padding: 0 3px; font-size: 0.58rem; }
+  html.large-text .pm-legend { gap: 4px; }
+  html.large-text .pm-pill { padding: 4px 6px 4px 3px; }
+  html.large-text .pm-pill .pm-chip { min-width: 16px; }
+}
 
 /* ================= v11 : 매일 아침 손금 운세 알림 카드 (#daily 하단) ================= */
 .daily-notify {

@@ -4713,14 +4713,16 @@
      index 0..6 = 일요일..토요일 — DAILY.*.mounts · weekdays 순서와 동일
      오른손 손바닥(엄지 왼쪽) 기준 · 인라인 SVG(외부 자산 0 · CSP 안전)
      ========================================================= */
+  /* v22 : 촬영 가이드(palmGuideSVG)와 같은 점선 손바닥 그림 위에 7언덕 마커를 얹음.
+     손 모양·4대 선은 palmGuideSVG를 translate(-5 22) scale(1.25)로 옮긴 좌표계(360×360) 기준. */
   var PALM_MAP = [
-    /* 0 태양구 Sun — 약지 바로 아래 */            { x: 218, y: 186, lx: 203, ly: 215, px: 312, py: 146, side: 'r' },
-    /* 1 월구 Moon — 새끼손가락 아래 바깥쪽 */     { x: 226, y: 294, lx: 221, ly: 318, px: 312, py: 334, side: 'r' },
-    /* 2 화성구 Mars — 손바닥 안쪽 두뇌선 주변 */  { x: 166, y: 242, lx: 166, ly: 266, px: 46, py: 236, side: 'l' },
-    /* 3 수성구 Mercury — 새끼손가락 바로 아래 */  { x: 246, y: 212, lx: 236, ly: 236, px: 312, py: 206, side: 'r' },
-    /* 4 목성구 Jupiter — 검지 바로 아래 */        { x: 150, y: 188, lx: 150, ly: 212, px: 48, py: 162, side: 'l' },
-    /* 5 금성구 Venus — 엄지 아래 도톰한 부분 */   { x: 116, y: 282, lx: 116, ly: 306, px: 46, py: 314, side: 'l' },
-    /* 6 토성구 Saturn — 중지 바로 아래 */         { x: 184, y: 166, lx: 184, ly: 195, px: 184, py: 26, side: 't' }
+    /* 0 태양구 Sun — 약지 바로 아래 */            { x: 220, y: 173, lx: 214, ly: 215, px: 312, py: 57, side: 'r' },
+    /* 1 월구 Moon — 새끼손가락 아래 바깥쪽 */     { x: 214, y: 279, lx: 209, ly: 306, px: 312, py: 319, side: 'r' },
+    /* 2 화성구 Mars — 손바닥 안쪽 두뇌선 주변 */  { x: 172, y: 267, lx: 170, ly: 293, px: 46, py: 315, side: 'l' },
+    /* 3 수성구 Mercury — 새끼손가락 바로 아래 */  { x: 244, y: 223, lx: 234, ly: 255, px: 312, py: 265, side: 'r' },
+    /* 4 목성구 Jupiter — 검지 바로 아래 */        { x: 137, y: 185, lx: 134, ly: 215, px: 48, py: 127, side: 'l' },
+    /* 5 금성구 Venus — 엄지 아래 도톰한 부분 */   { x: 118, y: 259, lx: 121, ly: 233, px: 46, py: 297, side: 'l' },
+    /* 6 토성구 Saturn — 중지 바로 아래 */         { x: 177, y: 172, lx: 178, ly: 211, px: 177, py: 23, side: 't' }
   ];
   var PM_STAR = 'M0 -5 C0.85 -1.5 1.5 -0.85 5 0 C1.5 0.85 0.85 1.5 0 5 C-0.85 1.5 -1.5 0.85 -5 0 C-1.5 -0.85 -0.85 -1.5 0 -5 Z';
   function pmTextW(str, size) {
@@ -4805,25 +4807,32 @@
           '</g>' +
         '</g>';
     }
-    return '<svg class="pm-svg" id="palmMapSvg" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="' + esc(d.mapAria || '') + '" data-sel="' + sel + '" data-today="' + todayIdx + '">' +
+    return '<svg class="pm-svg" id="palmMapSvg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="' + esc(d.mapAria || '') + '" data-sel="' + sel + '" data-today="' + todayIdx + '">' +
       '<defs>' +
-        '<linearGradient id="pmHand" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="396"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#EFFAF6"/><stop offset="1" stop-color="#D9F2EA"/></linearGradient>' +
+        '<linearGradient id="pmHand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4F6F0"/></linearGradient>' +
         '<radialGradient id="pmHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC65C" stop-opacity="0.92"/><stop offset="0.52" stop-color="#F9C55A" stop-opacity="0.46"/><stop offset="1" stop-color="#FFD580" stop-opacity="0"/></radialGradient>' +
         '<linearGradient id="pmPill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9E8"/><stop offset="1" stop-color="#FFE0A0"/></linearGradient>' +
         '<radialGradient id="pmDotOn" cx="0.36" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFE08A"/><stop offset="0.55" stop-color="#F7B23B"/><stop offset="1" stop-color="#DD8A12"/></radialGradient>' +
       '</defs>' +
+      /* v22 : 촬영 가이드(palmGuideSVG)와 같은 점선 손바닥 — 같은 손 모양·점선 테두리·바깥 점선 타원·4대 호박색 선 */
       '<g class="pm-handwrap" aria-hidden="true">' +
-        '<rect class="pm-finger" x="136" y="92" width="28" height="84" rx="14" transform="rotate(-6 150 134)"/>' +
-        '<rect class="pm-finger" x="166" y="66" width="29" height="110" rx="14.5" transform="rotate(-1 180.5 121)"/>' +
-        '<rect class="pm-finger" x="198" y="84" width="28" height="94" rx="14" transform="rotate(5 212 131)"/>' +
-        '<rect class="pm-finger" x="228" y="116" width="24" height="70" rx="12" transform="rotate(12 240 151)"/>' +
-        '<path class="pm-palm" d="M142 160 C146 142 164 136 186 136 C214 136 240 144 254 164 C264 184 268 218 264 250 C260 288 240 326 204 342 C216 352 222 372 220 394 L152 394 C152 372 156 354 146 340 C122 326 102 302 96 268 C90 242 96 214 108 194 C116 180 128 170 142 160 Z"/>' +
-        '<path class="pm-thumbfill" d="M110 278 L56 208 A14 14 0 0 1 78 191 L132 260 L110 278 Z"/>' +
-        '<path class="pm-thumbline" d="M110 278 L56 208 A14 14 0 0 1 78 191 L132 260"/>' +
-        '<path class="pm-line heart" d="M256 198 C238 182 210 174 182 174 C172 174 162 177 154 182"/>' +
-        '<path class="pm-line head" d="M128 216 C158 204 206 206 256 228"/>' +
-        '<path class="pm-line life" d="M128 216 C140 238 148 266 156 304 C158 314 162 324 168 334"/>' +
-        '<path class="pm-line fate" d="M186 322 C186 296 188 268 192 240"/>' +
+        '<g class="pm-handg" transform="translate(-5 22) scale(1.25)">' +
+          '<ellipse class="pm-haloel" cx="150" cy="128" rx="128" ry="112"/>' +
+          '<g class="pm-outline">' +
+            '<rect class="pm-finger" x="96" y="32" width="29" height="110" rx="14.5" transform="rotate(-8 110.5 142)"/>' +
+            '<rect class="pm-finger" x="130" y="14" width="30" height="122" rx="15" transform="rotate(-1.5 145 136)"/>' +
+            '<rect class="pm-finger" x="164" y="26" width="29" height="118" rx="14.5" transform="rotate(6 178.5 144)"/>' +
+            '<rect class="pm-finger" x="196" y="54" width="26" height="96" rx="13" transform="rotate(15 209 150)"/>' +
+            '<rect class="pm-finger" x="52" y="114" width="30" height="98" rx="15" transform="rotate(-46 67 163)"/>' +
+            '<path class="pm-palm" d="M82 148 C82 118 108 104 148 104 C188 104 214 118 214 148 L208 204 C204 226 180 238 148 238 C116 238 92 226 88 204 Z"/>' +
+          '</g>' +
+        '</g>' +
+        '<g class="pm-lines" transform="translate(-5 22) scale(1.25)" stroke-width="2.4" stroke-opacity="0.6">' +
+          '<path class="pm-eline heart" d="M112 146 C140 132 186 132 214 144"/>' +
+          '<path class="pm-eline head" d="M106 176 C134 160 190 160 218 174"/>' +
+          '<path class="pm-eline life" d="M124 166 C104 186 104 210 128 228"/>' +
+          '<path class="pm-eline wealth" d="M160 170 L160 206 M160 188 L176 176"/>' +
+        '</g>' +
       '</g>' +
       '<g class="pm-nodes">' + nodes + '</g>' +
       '<g class="pm-actives">' + acts + '</g>' +
@@ -4917,7 +4926,6 @@
     var t = T[state.lang];
     var d = t.daily;
     var f = dailyFortuneFor(todayISO());
-    var dt = loadDailyType();
     var dateLabel = formatDailyDate(f.date);
     var m = f.mount;
     var ctaLead = String(d.ctaLead || '').replace('{mount}', m.name);
@@ -4958,9 +4966,8 @@
         '</div>' +
       '</article>' +
       dailyEvidenceHtml(d, f) +
-      dailyTypeHtml(d, dt, f.kw.word) +
+      /* v22 : `✋ 내 손금 유형` 카드 삭제 — #daily는 `📜 수상학 근거` 카드로 끝남 */
       '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
-    bindDailyType(d, f);
     bindPalmMap(d, f);
   }
 
