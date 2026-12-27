@@ -107,7 +107,7 @@
       tagFree: '무료',
       tagStar1: '⭐ 별 1개 · 990원',
       tagCompat: '⭐ 별 2개 · 1,900원',
-      tagY2027: '⭐ 별 1개 · 체험 가능',
+      tagY2027: '⭐ 별 1개 · 990원',
       archiveTitle: '내 보관함',
       archiveDesc: function (n) { return n > 0 ? '저장한 풀이 ' + n + '개 · 사진은 저장 안 해요' : '저장한 풀이를 여기서 다시 볼 수 있어요'; },
       inviteTitle: '별 나눠주기',
@@ -382,7 +382,142 @@
         ],
         note: '데모 샘플 풀이 · 정식 오픈 시 내 손금으로 맞춤 분석해요',
         seasonHead: '계절별 흐름',
-        btnPalm: '내 손금 보기'
+        btnPalm: '내 손금 보기',
+        monthFlow: {
+          "title": "📅 {year} 12개월별 운 흐름",
+          "hint": "{yearShort} · {elPair}",
+          "lead": "내 손금 4선 위로 {yearLabel}의 {A}·{B} 기운이 12달 동안 어떻게 흐르는지 한 달씩 풀어 봤어요. 달마다 키워드와 점수, 꼭 챙길 포인트를 함께 담았어요.",
+          "bestLabel": "✨ 최고의 달 TOP 2",
+          "careLabel": "⚠️ 조심할 달",
+          "chartTitle": "12개월 기운 한눈에",
+          "chartAria": "{year}년 1월부터 12월까지 운 점수 막대 그래프",
+          "legendPeak": "최고",
+          "legendCare": "주의",
+          "pointLabel": "포인트",
+          "warnLabel": "주의",
+          "months": [
+            {
+              "m": 1,
+              "label": "1월",
+              "emoji": "❄️",
+              "kw": "정비와 귀환",
+              "score": 79,
+              "kind": "point",
+              "text": "{A}의 기운이 두뇌선을 깨워 새해 계획을 또렷하게 잡아 줘요. {B}의 기운은 흐트러진 생활 리듬을 천천히 제자리로 돌려놓아요.",
+              "tip": "올해 목표는 크게 벌리지 말고 세 가지만 적어 보세요."
+            },
+            {
+              "m": 2,
+              "label": "2월",
+              "emoji": "🌙",
+              "kw": "설렘 속 정돈",
+              "score": 81,
+              "kind": "point",
+              "text": "{A}의 기운이 감정선을 부드럽게 데우고, {B}의 기운이 가족과의 자리를 편안하게 잡아 줘요. 오래 연락 못 한 사람에게 안부를 건네기 좋은 달이에요.",
+              "tip": "명절 일정은 반만 채우고 남는 시간은 체력 충전에 쓰세요."
+            },
+            {
+              "m": 3,
+              "label": "3월",
+              "emoji": "🌱",
+              "kw": "새싹과 출발",
+              "score": 85,
+              "kind": "point",
+              "text": "{A}의 기운이 새로운 시작을 밀어 주고, {B}의 기운이 발밑을 단단히 받쳐 줘요. 배움이나 자격 공부를 시작하기에 가장 좋은 달이에요.",
+              "tip": "배움에 쓸 작은 예산을 먼저 정해 두면 오래 이어져요."
+            },
+            {
+              "m": 4,
+              "label": "4월",
+              "emoji": "🌸",
+              "kw": "꽃피는 실행",
+              "score": 86,
+              "kind": "point",
+              "text": "{A}의 기운이 두뇌선을 곧게 밝혀 결단을 앞당겨요. 봄에 세운 계획을 실제 행동으로 옮기면 진도가 쑥 나가는 달이에요.",
+              "tip": "미뤄 둔 연락이나 제안 하나는 이 달 안에 꼭 끝내세요."
+            },
+            {
+              "m": 5,
+              "label": "5월",
+              "emoji": "🌿",
+              "kw": "속도 조절",
+              "score": 80,
+              "kind": "warn",
+              "text": "{A}의 기운이 세지는 달이라 의욕이 앞서지만 체력이 따라오지 않기 쉬워요. 생명선이 보내는 피로·수면 신호를 먼저 살펴요.",
+              "tip": "일정 사이사이에 10분이라도 쉬는 칸을 비워 두세요."
+            },
+            {
+              "m": 6,
+              "label": "6월",
+              "emoji": "🌧️",
+              "kw": "마음의 장마",
+              "score": 75,
+              "kind": "warn",
+              "text": "{A}의 기운과 {B}의 기운이 부딪혀 마음이 급해지기 쉬운 달이에요. 감정선이 예민해질 수 있으니 말은 한 박자 쉬고 꺼내요.",
+              "tip": "수면 시간을 30분 앞당겨 체력부터 지켜 주세요."
+            },
+            {
+              "m": 7,
+              "label": "7월",
+              "emoji": "🌊",
+              "kw": "물 위의 재정비",
+              "score": 78,
+              "kind": "point",
+              "text": "{B}의 기운이 무거워져 몸과 마음이 느려지기 쉬워요. 재물선이 안정적인 만큼 새 지출보다 고정 지출 점검에 집중해요.",
+              "tip": "휴가와 큰 지출은 미리 상한선을 정해 두세요."
+            },
+            {
+              "m": 8,
+              "label": "8월",
+              "emoji": "🌡️",
+              "kw": "더위 속 감속",
+              "score": 74,
+              "kind": "warn",
+              "text": "{A}의 기운이 가장 뜨거워지는 달이에요. 서두르면 실수와 지침이 함께 올 수 있으니 두뇌선의 꾸준함으로 속도를 낮춰요.",
+              "tip": "중요한 계약·결정은 한 번 더 확인하고, 새 일은 9월로 미뤄요."
+            },
+            {
+              "m": 9,
+              "label": "9월",
+              "emoji": "🍂",
+              "kw": "수확의 문",
+              "score": 88,
+              "kind": "point",
+              "text": "서늘해진 기운이 {A}의 열기를 실속으로 바꿔 줘요. 봄부터 준비한 일이 결실로 보이고, 재물선이 새 제안을 불러오는 달이에요.",
+              "tip": "준비해 둔 제안서 한 장을 이 달에 꺼내 보세요."
+            },
+            {
+              "m": 10,
+              "label": "10월",
+              "emoji": "🌕",
+              "kw": "최고의 결실",
+              "score": 90,
+              "kind": "point",
+              "text": "{A}의 기운이 재물선과 두뇌선을 함께 밝히는 한 해 최고의 달이에요. 미뤄 둔 일을 끝내고 새 기회를 잡기에 가장 좋아요.",
+              "tip": "고마운 사람에게 감사를 전하고, 새 거래·제안에 적극적으로 나서세요."
+            },
+            {
+              "m": 11,
+              "label": "11월",
+              "emoji": "🍁",
+              "kw": "따뜻한 마무리",
+              "score": 86,
+              "kind": "point",
+              "text": "{B}의 기운이 한 해 동안 쌓은 것을 단단히 묶어 줘요. 감정선이 부드러워져 가족·가까운 인연과 시간을 보내기 좋은 달이에요.",
+              "tip": "연말 일정이 몰리기 전에 하루는 꼭 비워 두세요."
+            },
+            {
+              "m": 12,
+              "label": "12월",
+              "emoji": "🕯️",
+              "kw": "정리와 준비",
+              "score": 80,
+              "kind": "point",
+              "text": "{A}의 기운이 잦아들며 차분히 한 해를 돌아보는 시기예요. 해낸 것과 배운 것을 정리하면 내년의 밑그림이 또렷해져요.",
+              "tip": "내년 계획은 세 가지만 추려 가볍게 시작하세요."
+            }
+          ]
+        }
       },
       /* sheets */
       ganji: {
@@ -690,7 +825,7 @@
       tagFree: 'Free',
       tagStar1: '⭐ 1 Star · ₩990',
       tagCompat: '⭐ 2 Stars · ₩1,900',
-      tagY2027: '⭐ 1 Star · Trial',
+      tagY2027: '⭐ 1 Star · ₩990',
       archiveTitle: 'My Archive',
       archiveDesc: function (n) { return n > 0 ? n + ' saved reading' + (n > 1 ? 's' : '') + ' · no photos' : 'Your saved readings come back here'; },
       inviteTitle: 'Share a Star',
@@ -958,7 +1093,142 @@
         ],
         note: 'Demo sample reading · at launch, analysed from your own palm',
         seasonHead: 'Season by season',
-        btnPalm: 'My palm reading'
+        btnPalm: 'My palm reading',
+        monthFlow: {
+          "title": "📅 {year} Month-by-Month Flow",
+          "hint": "{yearShort} · {elPair}",
+          "lead": "Here is how the {A} and {B} energy of {yearLabel} flows over your four palm lines through all twelve months — each with a keyword, a score and one point to remember.",
+          "bestLabel": "✨ Best Months · TOP 2",
+          "careLabel": "⚠️ Care Month",
+          "chartTitle": "12-month energy at a glance",
+          "chartAria": "Bar chart of monthly scores from January to December {year}",
+          "legendPeak": "Best",
+          "legendCare": "Care",
+          "pointLabel": "Point",
+          "warnLabel": "Care",
+          "months": [
+            {
+              "m": 1,
+              "label": "Jan",
+              "emoji": "❄️",
+              "kw": "Reset & Return",
+              "score": 79,
+              "kind": "point",
+              "text": "{A} energy wakes your head line so your new-year plan comes into focus, while {B} gently puts your daily rhythm back in place.",
+              "tip": "Write only three goals for the year — keep it small."
+            },
+            {
+              "m": 2,
+              "label": "Feb",
+              "emoji": "🌙",
+              "kw": "Warmth & Order",
+              "score": 81,
+              "kind": "point",
+              "text": "{A} warms your heart line softly, and {B} makes family gatherings comfortable. A good month to send a hello to someone you have not reached in a while.",
+              "tip": "Fill only half of your holiday schedule and rest the rest."
+            },
+            {
+              "m": 3,
+              "label": "Mar",
+              "emoji": "🌱",
+              "kw": "Sprout & Start",
+              "score": 85,
+              "kind": "point",
+              "text": "{A} pushes a new start forward and {B} steadies the ground under your feet. The best month to begin studying or working toward a qualification.",
+              "tip": "Set a small budget for learning first — it keeps you going."
+            },
+            {
+              "m": 4,
+              "label": "Apr",
+              "emoji": "🌸",
+              "kw": "Blossoming Action",
+              "score": 86,
+              "kind": "point",
+              "text": "{A} brightens your head line and speeds up decisions. Move your spring plans into real action now and your progress jumps.",
+              "tip": "Finish at least one delayed call or proposal this month."
+            },
+            {
+              "m": 5,
+              "label": "May",
+              "emoji": "🌿",
+              "kw": "Ease the Pace",
+              "score": 80,
+              "kind": "warn",
+              "text": "{A} grows stronger, so your will runs ahead of your stamina. Check the life line’s signals — fatigue and sleep — first.",
+              "tip": "Leave a 10-minute rest gap between appointments."
+            },
+            {
+              "m": 6,
+              "label": "Jun",
+              "emoji": "🌧️",
+              "kw": "Rainy Inner Season",
+              "score": 75,
+              "kind": "warn",
+              "text": "{A} and {B} clash this month, so impatience comes easily. Your heart line can turn sensitive — pause a beat before you speak.",
+              "tip": "Move your bedtime 30 minutes earlier and protect your energy first."
+            },
+            {
+              "m": 7,
+              "label": "Jul",
+              "emoji": "🌊",
+              "kw": "Recalibrate on Water",
+              "score": 78,
+              "kind": "point",
+              "text": "{B} turns heavy and body and mind slow down. Your wealth line is steady, so focus on reviewing fixed costs rather than new spending.",
+              "tip": "Set a spending cap for holidays and big purchases in advance."
+            },
+            {
+              "m": 8,
+              "label": "Aug",
+              "emoji": "🌡️",
+              "kw": "Slow Down in the Heat",
+              "score": 74,
+              "kind": "warn",
+              "text": "{A} is hottest this month. Rushing brings slips and burnout together, so lower your speed with the steadiness of your head line.",
+              "tip": "Double-check any contract or big decision, and push new work to September."
+            },
+            {
+              "m": 9,
+              "label": "Sep",
+              "emoji": "🍂",
+              "kw": "Gate of Harvest",
+              "score": 88,
+              "kind": "point",
+              "text": "The cooler air turns {A}’s heat into real results. Work prepared since spring shows its fruit, and your wealth line draws new offers.",
+              "tip": "Take out that one-page proposal you prepared this month."
+            },
+            {
+              "m": 10,
+              "label": "Oct",
+              "emoji": "🌕",
+              "kw": "The Finest Harvest",
+              "score": 90,
+              "kind": "point",
+              "text": "The best month of the year: {A} brightens both your wealth line and head line. Finish delayed work and catch new chances now.",
+              "tip": "Thank someone who helped you and say yes to new deals and offers."
+            },
+            {
+              "m": 11,
+              "label": "Nov",
+              "emoji": "🍁",
+              "kw": "Warm Wrap-up",
+              "score": 86,
+              "kind": "point",
+              "text": "{B} ties up what you built all year. Your heart line softens, making it a good month for time with family and close bonds.",
+              "tip": "Keep one day empty before the year-end calendar fills up."
+            },
+            {
+              "m": 12,
+              "label": "Dec",
+              "emoji": "🕯️",
+              "kw": "Tidy & Prepare",
+              "score": 80,
+              "kind": "point",
+              "text": "{A} settles down and the year invites calm reflection. Tidying what you finished and learned makes next year’s sketch sharp.",
+              "tip": "Narrow next year’s plan to three things and start light."
+            }
+          ]
+        }
       },
       ganji: {
         stems: ['Gap', 'Eul', 'Byeong', 'Jeong', 'Mu', 'Gi', 'Gyeong', 'Sin', 'Im', 'Gye'],
@@ -1265,7 +1535,7 @@
       "tagFree": "無料",
       "tagStar1": "⭐ 星1個 · 990ウォン",
       "tagCompat": "⭐ 星2個 · 1,900ウォン",
-      "tagY2027": "⭐ 星1個 · 体験可",
+      "tagY2027": "⭐ 星1個 · 990ウォン",
       "archiveTitle": "保存ボックス",
       "archiveDesc": function (n) { return n > 0 ? '保存した鑑定 ' + n + '件 · 写真は保存しません' : '保存した鑑定はここでいつでも読み返せます'; },
       "inviteTitle": "星をシェア",
@@ -1547,7 +1817,142 @@
         "cautions": ["我慢してから一気に爆発する口調 — 小さな気持ちもすぐ言葉にしましょう", "秋の予定オーバーロード — 月に1日は空けておきましょう"],
         "note": "デモサンプル鑑定 · 正式オープン時は自分の手相で個別分析します",
         "seasonHead": "季節ごとの流れ",
-        "btnPalm": "自分の手相を見る"
+        "btnPalm": "自分の手相を見る",
+        "monthFlow": {
+          "title": "📅 {year} 12か月の運の流れ",
+          "hint": "{yearShort} · {elPair}",
+          "lead": "わたしの手相4本線の上を、{yearLabel}の{A}・{B}の気が12か月どう流れるか、月ごとに読み解きました。月ごとのキーワード・スコア・押さえたいポイントを添えています。",
+          "bestLabel": "✨ 最高の月 TOP 2",
+          "careLabel": "⚠️ 注意したい月",
+          "chartTitle": "12か月の気配をひと目で",
+          "chartAria": "{year}年1月から12月までの運スコア棒グラフ",
+          "legendPeak": "最高",
+          "legendCare": "注意",
+          "pointLabel": "ポイント",
+          "warnLabel": "注意",
+          "months": [
+            {
+              "m": 1,
+              "label": "1月",
+              "emoji": "❄️",
+              "kw": "整えと帰還",
+              "score": 79,
+              "kind": "point",
+              "text": "{A}の気が頭脳線を目覚めさせ、新年の計画をはっきりさせます。{B}の気が乱れた生活リズムをゆっくり元に戻します。",
+              "tip": "今年の目標は欲張らず3つだけに絞りましょう。"
+            },
+            {
+              "m": 2,
+              "label": "2月",
+              "emoji": "🌙",
+              "kw": "ときめきの整理",
+              "score": 81,
+              "kind": "point",
+              "text": "{A}の気が感情線をやわらかく温め、{B}の気が家族との時間を心地よく整えます。しばらく連絡していない人へ安否の一言を送るのに良い月です。",
+              "tip": "連休の予定は半分だけにして、残りは体力回復に使いましょう。"
+            },
+            {
+              "m": 3,
+              "label": "3月",
+              "emoji": "🌱",
+              "kw": "芽生えと出発",
+              "score": 85,
+              "kind": "point",
+              "text": "{A}の気が新しい始まりを後押しし、{B}の気が足元をしっかり支えます。学びや資格の勉強を始めるのに最も良い月です。",
+              "tip": "学びに使う小さな予算を先に決めておくと長続きします。"
+            },
+            {
+              "m": 4,
+              "label": "4月",
+              "emoji": "🌸",
+              "kw": "花開く実行",
+              "score": 86,
+              "kind": "point",
+              "text": "{A}の気が頭脳線をまっすぐ照らして決断を早めます。春に立てた計画を実際の行動に移すと、進みがぐんと良くなる月です。",
+              "tip": "先延ばしにした連絡や提案を、今月中に1つは終わらせましょう。"
+            },
+            {
+              "m": 5,
+              "label": "5月",
+              "emoji": "🌿",
+              "kw": "ペース調整",
+              "score": 80,
+              "kind": "warn",
+              "text": "{A}の気が強まる月で、意欲が先走り体力が追いつきにくくなります。生命線が送る疲れ・睡眠のサインを先に確認しましょう。",
+              "tip": "予定の合間に10分でも休む枠を空けておきましょう。"
+            },
+            {
+              "m": 6,
+              "label": "6月",
+              "emoji": "🌧️",
+              "kw": "心の梅雨",
+              "score": 75,
+              "kind": "warn",
+              "text": "{A}の気と{B}の気がぶつかり、気持ちが焦りやすい月です。感情線が敏感になりやすいので、言葉は一拍おいてから口にしましょう。",
+              "tip": "睡眠時間を30分早めて、まず体力を守りましょう。"
+            },
+            {
+              "m": 7,
+              "label": "7月",
+              "emoji": "🌊",
+              "kw": "水の上の立て直し",
+              "score": 78,
+              "kind": "point",
+              "text": "{B}の気が重くなり、体も心も動きが鈍くなりやすい月です。財運線は安定しているので、新しい出費より固定費の見直しに集中しましょう。",
+              "tip": "休暇や大きな出費は前もって上限を決めておきましょう。"
+            },
+            {
+              "m": 8,
+              "label": "8月",
+              "emoji": "🌡️",
+              "kw": "暑さの中の減速",
+              "score": 74,
+              "kind": "warn",
+              "text": "{A}の気が最も熱くなる月です。急ぐとミスと疲れが一緒に来るので、頭脳線の粘り強さでスピードを落としましょう。",
+              "tip": "大事な契約・決断はもう一度確認し、新しいことは9月に回しましょう。"
+            },
+            {
+              "m": 9,
+              "label": "9月",
+              "emoji": "🍂",
+              "kw": "収穫の門",
+              "score": 88,
+              "kind": "point",
+              "text": "涼しさが{A}の熱を実りに変えてくれます。春から準備したことが形になり、財運線が新しい提案を呼び込む月です。",
+              "tip": "準備しておいた提案書を一枚、この月に出してみましょう。"
+            },
+            {
+              "m": 10,
+              "label": "10月",
+              "emoji": "🌕",
+              "kw": "最高の実り",
+              "score": 90,
+              "kind": "point",
+              "text": "{A}の気が財運線と頭脳線を同時に照らす、一年で最高の月です。先延ばしのことを終わらせ、新しい機会をつかむのに最適です。",
+              "tip": "感謝を伝えたい人に言葉を届け、新しい取引や提案に積極的に動きましょう。"
+            },
+            {
+              "m": 11,
+              "label": "11月",
+              "emoji": "🍁",
+              "kw": "温かい締めくくり",
+              "score": 86,
+              "kind": "point",
+              "text": "{B}の気が一年で積み上げたものをしっかり束ねます。感情線がやわらぎ、家族や近しいご縁と時間を過ごすのに良い月です。",
+              "tip": "年末の予定が詰まる前に、1日は空けておきましょう。"
+            },
+            {
+              "m": 12,
+              "label": "12月",
+              "emoji": "🕯️",
+              "kw": "整理と準備",
+              "score": 80,
+              "kind": "point",
+              "text": "{A}の気が落ち着き、穏やかに一年を振り返る時期です。やり遂げたことと学んだことを整理すると、来年の下絵がはっきりします。",
+              "tip": "来年の計画は3つだけに絞って軽く始めましょう。"
+            }
+          ]
+        }
       },
       ganji: {
         stems: ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'],
@@ -2005,7 +2410,7 @@
       "tagFree": "免費",
       "tagStar1": "⭐ 星星 1 顆 · 990 韓元",
       "tagCompat": "⭐ 星星 2 顆 · 1,900 韓元",
-      "tagY2027": "⭐ 星星 1 顆 · 可體驗",
+      "tagY2027": "⭐ 星星 1 顆 · 990 韓元",
       "archiveTitle": "我的收藏庫",
       "archiveDesc": function (n) { return n > 0 ? '已儲存的解讀 ' + n + ' 則 · 不儲存照片' : '已儲存的解讀可以在這裡再看一次'; },
       "inviteTitle": "分享星星",
@@ -2287,7 +2692,142 @@
         "cautions": ["忍到最後一次爆發的語氣——小小的心情也要馬上說出口", "秋季行程超載——每個月留一天空白"],
         "note": "示範樣本解讀 · 正式上線時會依照我的手相個人化分析",
         "seasonHead": "四季走向",
-        "btnPalm": "看我的手相"
+        "btnPalm": "看我的手相",
+        "monthFlow": {
+          "title": "📅 {year} 12 個月運勢流",
+          "hint": "{yearShort} · {elPair}",
+          "lead": "手相四線之上，{yearLabel}的 {A}・{B} 之氣在十二個月裡如何流動，我們逐月為您解讀。每月附上關鍵字、分數與務必留意的重點。",
+          "bestLabel": "✨ 最佳月份 TOP 2",
+          "careLabel": "⚠️ 留意月份",
+          "chartTitle": "12 個月氣勢一覽",
+          "chartAria": "{year} 年 1 月至 12 月運勢分數長條圖",
+          "legendPeak": "最佳",
+          "legendCare": "留意",
+          "pointLabel": "重點",
+          "warnLabel": "留意",
+          "months": [
+            {
+              "m": 1,
+              "label": "1月",
+              "emoji": "❄️",
+              "kw": "整備與回歸",
+              "score": 79,
+              "kind": "point",
+              "text": "{A}之氣喚醒頭腦線，讓新年計畫清晰成形；{B}之氣慢慢把失序的生活節奏調回原位。",
+              "tip": "今年的目標別鋪太大，只寫三件事就好。"
+            },
+            {
+              "m": 2,
+              "label": "2月",
+              "emoji": "🌙",
+              "kw": "溫馨中整理",
+              "score": 81,
+              "kind": "point",
+              "text": "{A}之氣柔和地溫暖感情線，{B}之氣讓家人相聚更自在。適合向許久未聯絡的人送上一聲問候的月份。",
+              "tip": "連假行程排一半就好，其餘時間留給補充體力。"
+            },
+            {
+              "m": 3,
+              "label": "3月",
+              "emoji": "🌱",
+              "kw": "萌芽與出發",
+              "score": 85,
+              "kind": "point",
+              "text": "{A}之氣推動新的開始，{B}之氣穩穩托住腳下。最適合開始學習或準備證照的月份。",
+              "tip": "先為學習訂下小預算，才容易持久。"
+            },
+            {
+              "m": 4,
+              "label": "4月",
+              "emoji": "🌸",
+              "kw": "開花與實踐",
+              "score": 86,
+              "kind": "point",
+              "text": "{A}之氣筆直照亮頭腦線，讓決斷更快。把春天立下的計畫化為行動，進度會明顯加快。",
+              "tip": "擱置的聯絡或提案，這個月至少完成一件。"
+            },
+            {
+              "m": 5,
+              "label": "5月",
+              "emoji": "🌿",
+              "kw": "調整步調",
+              "score": 80,
+              "kind": "warn",
+              "text": "{A}之氣轉強的月份，幹勁衝在前面，體力卻容易跟不上。先留意生命線發出的疲勞與睡眠訊號。",
+              "tip": "行程之間留個十分鐘的休息空檔。"
+            },
+            {
+              "m": 6,
+              "label": "6月",
+              "emoji": "🌧️",
+              "kw": "心上的梅雨",
+              "score": 75,
+              "kind": "warn",
+              "text": "{A}之氣與 {B} 之氣相撞，心情容易急躁。感情線可能變得敏感，說話前先停一拍。",
+              "tip": "睡眠提早三十分鐘，先守住體力。"
+            },
+            {
+              "m": 7,
+              "label": "7月",
+              "emoji": "🌊",
+              "kw": "水面重整",
+              "score": 78,
+              "kind": "point",
+              "text": "{B}之氣轉重，身心都容易慢下來。財運線尚稱穩定，與其新增開銷，不如專注檢查固定支出。",
+              "tip": "休假與大筆支出請事先訂好上限。"
+            },
+            {
+              "m": 8,
+              "label": "8月",
+              "emoji": "🌡️",
+              "kw": "熱浪中減速",
+              "score": 74,
+              "kind": "warn",
+              "text": "{A}之氣最為熾熱的月份。一急，失誤與疲憊會一起到來，請用頭腦線的踏實把速度降下來。",
+              "tip": "重要合約・決定多確認一次，新的事宜延到 9 月。"
+            },
+            {
+              "m": 9,
+              "label": "9月",
+              "emoji": "🍂",
+              "kw": "收穫之門",
+              "score": 88,
+              "kind": "point",
+              "text": "涼意把 {A} 的熱轉化為實質成果。春天準備的事開始結果，財運線會帶來新的提案。",
+              "tip": "把準備好的那份提案拿出來試試看。"
+            },
+            {
+              "m": 10,
+              "label": "10月",
+              "emoji": "🌕",
+              "kw": "最豐盛的果實",
+              "score": 90,
+              "kind": "point",
+              "text": "{A}之氣同時照亮財運線與頭腦線，是一年中最棒的月份。完成擱置的事、抓住新機會都最合適。",
+              "tip": "向感謝的人表達心意，並積極迎接新的合作與提案。"
+            },
+            {
+              "m": 11,
+              "label": "11月",
+              "emoji": "🍁",
+              "kw": "溫暖收尾",
+              "score": 86,
+              "kind": "point",
+              "text": "{B}之氣把這一年累積的東西牢牢綁好。感情線柔軟下來，適合與家人和親近緣分共度時光。",
+              "tip": "年底行程塞滿之前，一定要留一天空白。"
+            },
+            {
+              "m": 12,
+              "label": "12月",
+              "emoji": "🕯️",
+              "kw": "整理與準備",
+              "score": 80,
+              "kind": "point",
+              "text": "{A}之氣漸收，是平靜回顧一年的時節。把做成的事和學到的事整理好，明年藍圖就會更清晰。",
+              "tip": "明年的計畫只挑三件，輕鬆起步。"
+            }
+          ]
+        }
       },
       ganji: {
         stems: ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'],
@@ -4078,7 +4618,7 @@
           '<span class="m-icon" aria-hidden="true">' + yearGanji(activeFortuneYear()).emoji + '</span>' +
           '<span class="m-title">' + esc(ganjiText('tileTitle', yearGanji(activeFortuneYear()))).replace(/\n/g, '<br>') + '</span>' +
           '<span class="m-desc">' + ganjiTileDescHtml(yearGanji(activeFortuneYear())) + '</span>' +
-          '<span class="m-tags"><span class="tag soft">' + esc(t.tagY2027) + '</span></span>' +
+          '<span class="m-tags"><span class="tag star">' + esc(t.tagY2027) + '</span></span>' +
         '</button>' +
       '</div>' +
       '<div class="sec-list">' +
@@ -5982,7 +6522,6 @@
           '<button class="btn soft" type="button" id="compatOtherBtn">💞 ' + esc(c.btnOther) + '</button>' +
         '</div>' +
       '</div>' +
-      '<p class="disclaimer">' + esc(t.disclaimer) + '</p>' +
       '<input type="file" id="compatCamInput" accept="image/*" capture="environment" hidden>' +
       '<input type="file" id="compatAlbumInput" accept="image/*" hidden>';
     bindCompat();
@@ -6128,6 +6667,17 @@
       .replace(/&lt;span class=&quot;nb&quot;&gt;/g, '<span class="nb">')
       .replace(/&lt;\/span&gt;/g, '</span>');
   }
+  /* v27 : 12개월별 운 흐름 — 최고 2달·조심할 달·막대 그래프·12장 카드 생성 */
+  function mfJump(month) {
+    var card = document.getElementById('mf-m-' + month);
+    if (!card) return;
+    if (card.tagName === 'DETAILS' && !card.open) card.open = true;
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+    card.classList.remove('mf-flash');
+    void card.offsetWidth;
+    card.classList.add('mf-flash');
+    window.setTimeout(function () { card.classList.remove('mf-flash'); }, 1800);
+  }
   function render2027() {
     var t = T[state.lang];
     var y = t.y2027;
@@ -6136,10 +6686,93 @@
     var yVars = ganjiVars(yg);
     var yrEyebrow = ganjiText('eyebrow', yg);
     var yrLabel = ganjiText('yearLabel', yg);
+    var yrShort = tplFill(gr.yearShort || '{year}', yVars);
     var yrZodiac = ganjiText('zodiac', yg);
     var groundTitle = ganjiText('groundTitle', yg);
     var groundIntro = ganjiText('groundIntro', yg);
     var elA = yVars.A, elB = yVars.B;
+    var mf = y.monthFlow || {};
+    var mfVars = {};
+    for (var mk in yVars) mfVars[mk] = yVars[mk];
+    mfVars.yearLabel = yrLabel;
+    mfVars.yearShort = yrShort;
+    var mfMonths = mf.months || [];
+    var mfPeak = {}, mfCare = null;
+    if (mfMonths.length) {
+      var mfSorted = mfMonths.slice().sort(function (a, b) { return b.score - a.score; });
+      mfSorted.slice(0, 2).forEach(function (x) { mfPeak[x.m] = true; });
+      mfCare = mfSorted[mfSorted.length - 1].m;
+      var mfMin = mfSorted[mfSorted.length - 1].score, mfMax = mfSorted[0].score;
+    }
+    function mfChip(mo, cls) {
+      return '<button class="mf-chip ' + cls + '" type="button" data-mf-jump="' + mo.m + '" aria-label="' + esc(mo.label + ' ' + mo.score) + '">' +
+        '<span class="mf-chip-emoji" aria-hidden="true">' + mo.emoji + '</span>' +
+        '<b>' + esc(mo.label) + '</b>' +
+        '<span class="mf-chip-score">' + mo.score + '</span>' +
+      '</button>';
+    }
+    var mfPeakChips = mfMonths.filter(function (x) { return mfPeak[x.m]; })
+      .sort(function (a, b) { return b.score - a.score; })
+      .map(function (x) { return mfChip(x, 'peak'); }).join('');
+    var mfCareChips = mfMonths.filter(function (x) { return x.m === mfCare; })
+      .map(function (x) { return mfChip(x, 'care'); }).join('');
+    var mfChart = mfMonths.map(function (mo) {
+      var h = mfMax === mfMin ? 70 : Math.round(16 + ((mo.score - mfMin) / (mfMax - mfMin)) * 78);
+      var cls = mfPeak[mo.m] ? ' peak' : (mo.m === mfCare ? ' care' : '');
+      return '<div class="mf-col' + cls + '" data-m="' + mo.m + '">' +
+        '<span class="mf-col-num">' + mo.score + '</span>' +
+        '<span class="mf-col-bar" style="height:' + h + 'px"></span>' +
+        '<span class="mf-col-lbl">' + esc(mo.label) + '</span>' +
+      '</div>';
+    }).join('');
+    var mfCards = mfMonths.map(function (mo) {
+      var cls = 'mf-card' + (mfPeak[mo.m] ? ' peak' : (mo.m === mfCare ? ' care' : ''));
+      var isWarn = mo.kind === 'warn';
+      var tipCls = isWarn ? ' warn' : ' point';
+      var tipTag = (isWarn ? '⚠️ ' + esc(mf.warnLabel || '') : '💡 ' + esc(mf.pointLabel || ''));
+      return '<details class="' + cls + '" id="mf-m-' + mo.m + '" data-m="' + mo.m + '" open>' +
+        '<summary class="mf-card-head">' +
+          '<span class="mf-mbadge">' + esc(mo.label) + '</span>' +
+          '<span class="mf-card-main">' +
+            '<span class="mf-card-row">' +
+              '<span class="mf-kw"><span class="mf-emoji" aria-hidden="true">' + mo.emoji + '</span>' + esc(mo.kw) + '</span>' +
+              '<span class="mf-score">' + mo.score + '</span>' +
+            '</span>' +
+            '<span class="mf-mini" aria-hidden="true"><i style="width:' + mo.score + '%"></i></span>' +
+          '</span>' +
+          '<span class="mf-chev" aria-hidden="true">⌄</span>' +
+        '</summary>' +
+        '<div class="mf-card-body">' +
+          '<p class="mf-text">' + esc(tplFill(mo.text, mfVars)) + '</p>' +
+          '<p class="mf-tip' + tipCls + '"><span class="mf-tip-tag">' + tipTag + '</span>' + esc(tplFill(mo.tip, mfVars)) + '</p>' +
+        '</div>' +
+      '</details>';
+    }).join('');
+    var mfSection = mfMonths.length ? (
+      '<section class="mf-sec" id="yrMonths" aria-labelledby="yrMonthsTitle">' +
+        '<div class="mf-top">' +
+          '<h3 class="mf-title" id="yrMonthsTitle">' + esc(tplFill(mf.title || '', mfVars)) + '</h3>' +
+          '<span class="mf-hint">' + esc(tplFill(mf.hint || '', mfVars)) + '</span>' +
+        '</div>' +
+        '<p class="mf-lead">' + esc(tplFill(mf.lead || '', mfVars)) + '</p>' +
+        '<div class="mf-hl" id="mfHighlights">' +
+          '<div class="mf-hl-row peak">' +
+            '<span class="mf-hl-label">' + esc(mf.bestLabel || '') + '</span>' +
+            '<div class="mf-hl-chips">' + mfPeakChips + '</div>' +
+          '</div>' +
+          '<div class="mf-hl-row care">' +
+            '<span class="mf-hl-label">' + esc(mf.careLabel || '') + '</span>' +
+            '<div class="mf-hl-chips">' + mfCareChips + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mf-chart-card">' +
+          '<div class="mf-chart-head"><strong>' + esc(mf.chartTitle || '') + '</strong>' +
+            '<span class="mf-legend"><i class="lg peak"></i>' + esc(mf.legendPeak || '') + '<i class="lg care"></i>' + esc(mf.legendCare || '') + '</span></div>' +
+          '<div class="mf-chart" role="img" aria-label="' + esc(tplFill(mf.chartAria || '', mfVars)) + '">' + mfChart + '</div>' +
+        '</div>' +
+        '<div class="mf-cards" id="mfCards">' + mfCards + '</div>' +
+      '</section>'
+    ) : '';
     var groundLines = (gr.groundLines || []).map(function (ln) {
       var ico = ({ life: '🌿', wealth: '🪙', head: '🧭', heart: '💗' })[ln.k] || '✦';
       return '<li class="yg-line yg-' + esc(ln.k) + '">' +
@@ -6172,6 +6805,10 @@
           '</div>' +
         '</div>' +
         '<p class="res-summary">' + esc(tplFill(y.summary, yVars)) + '</p>' +
+        '<div class="yr-pay" id="yrPay">' +
+          '<span class="yr-pay-pill">' + esc(t.tagStar1) + '</span>' +
+          '<span class="yr-pay-note">' + esc(t.priceNote) + '</span>' +
+        '</div>' +
       '</article>' +
       '<section class="yr-ground" id="yrGround" aria-labelledby="yrGroundTitle">' +
         '<div class="yg-head"><span class="yg-head-ico" aria-hidden="true">✋</span><h3 id="yrGroundTitle">' + esc(groundTitle) + '</h3></div>' +
@@ -6179,6 +6816,7 @@
         '<ul class="yg-list">' + groundLines + '</ul>' +
         '<p class="yg-note">' + esc(gr.groundNote || '') + '</p>' +
       '</section>' +
+      mfSection +
       '<div class="sec-head"><h2>' + esc(y.seasonHead) + '</h2><span>' + esc(t.scoreHint) + '</span></div>' +
       '<div class="flow-list">' +
         y.seasons.map(function (s, i) {
@@ -6204,8 +6842,10 @@
           '<a class="btn soft" href="#palm" id="y2027PalmLink">✋ ' + esc(y.btnPalm) + '</a>' +
           '<a class="btn soft" href="#daily" id="y2027DailyLink">✨ ' + esc(t.dailyTitle) + '</a>' +
         '</div>' +
-      '</div>' +
-      '<p class="disclaimer">' + esc(t.disclaimer) + '</p>';
+      '</div>';
+    $$('#view-2027 [data-mf-jump]').forEach(function (btn) {
+      btn.addEventListener('click', function () { mfJump(parseInt(btn.getAttribute('data-mf-jump'), 10)); });
+    });
   }
 
   /* =========================================================
