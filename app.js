@@ -171,6 +171,7 @@
       goDeep: '4선 심층 분석',
       goDeepSub: '선별 별 1개 · 990원부터',
       retakePalm: '다른 손 다시 보기',
+      retakeOtherRight: '오른손도 보기', retakeOtherLeft: '왼손도 보기',
       disclaimer: '본 손금 풀이는 AI 기반 전통 해석 참고용 콘텐츠이며, 의학적·과학적 진단이 아닙니다.',
       toastArchived: '보관함에 저장했어요 · 사진은 저장하지 않았어요',
       toastCardSaved: '결과 카드를 저장했어요',
@@ -749,6 +750,7 @@
       goDeep: 'Four-Line Deep Analysis',
       goDeepSub: '⭐ 1 Star · from ₩990',
       retakePalm: 'Retake the other hand',
+      retakeOtherRight: 'Read Right Hand', retakeOtherLeft: 'Read Left Hand',
       disclaimer: 'This palm reading is AI-generated reference content based on traditional interpretation, not medical or scientific advice.',
       toastArchived: 'Saved to Archive · no photo was stored',
       toastCardSaved: 'Result card saved',
@@ -1327,6 +1329,7 @@
       "goDeep": "4本の深掘り分析",
       "goDeepSub": "線ごとに星1個 · 990ウォンから",
       "retakePalm": "別の手をもう一度見る",
+      "retakeOtherRight": "右手も見る", "retakeOtherLeft": "左手も見る",
       "disclaimer": "本手相鑑定はAIを活用した伝統解釈ベースの参考コンテンツであり、医学的・科学的な診断ではありません。",
       "toastArchived": "保存ボックスに保存しました · 写真は保存していません",
       "toastCardSaved": "結果カードを保存しました",
@@ -2065,6 +2068,7 @@
       "goDeep": "4 線深度分析",
       "goDeepSub": "每線星星 1 顆 · 990 韓元起",
       "retakePalm": "重新看另一隻手",
+      "retakeOtherRight": "也看看右手", "retakeOtherLeft": "也看看左手",
       "disclaimer": "本手相解讀為基於 AI 的傳統詮釋參考內容，並非醫學或科學診斷。",
       "toastArchived": "已存到收藏庫 · 沒有儲存照片",
       "toastCardSaved": "已儲存結果卡片",
@@ -5334,6 +5338,7 @@
     var t = T[state.lang];
     var L = r.lang || state.lang;
     var modeLabel = r.label;
+    var otherHandLabel = r.hand === 'left' ? (t.retakeOtherRight || t.retakePalm) : (t.retakeOtherLeft || t.retakePalm);
     var isManual = r.source === 'manual';
     var el = $('#view-result');
     el.innerHTML =
@@ -5382,13 +5387,18 @@
           '<button class="btn soft col" id="saveArchiveBtn" type="button"' + (state.saved ? ' disabled' : '') + '>' + (state.saved ? '✓ ' + esc(t.savedArchive) : '🗂️ ' + esc(t.saveArchive)) + '</button>' +
           '<button class="btn gold col" id="goDeepBtn" type="button"><span>✨ ' + esc(t.goDeep) + '</span><small>' + esc(t.goDeepSub) + '</small></button>' +
         '</div>' +
-        '<button class="btn ghost" id="retakeBtn" type="button">↺ ' + esc(t.retakePalm) + '</button>' +
+        /* v25 : `↻ 다른 손 다시 보기` → 반대 손 이름이 붙는 또렷한 보조 버튼 */
+        '<button class="btn alt-hand" id="retakeBtn" type="button"><span class="alt-ico" aria-hidden="true">↻</span><span>' + esc(otherHandLabel) + '</span></button>' +
       '</div>' +
       '<p class="disclaimer">' + esc(T[L].disclaimer) + '</p>';
 
     var shareBtn = $('#shareCardBtn'); if (shareBtn) shareBtn.addEventListener('click', openShareCard);
     var saveBtn = $('#saveArchiveBtn'); if (saveBtn) saveBtn.addEventListener('click', saveResultToArchive);
-    var retake = $('#retakeBtn'); if (retake) retake.addEventListener('click', function () { go('palm'); });
+    var retake = $('#retakeBtn'); if (retake) retake.addEventListener('click', function () {
+      /* 반대 손으로 안내: 보던 손이 왼손이면 오른손, 오른손이면 왼손을 촬영 화면 기본값으로 */
+      if (r.hand === 'left' || r.hand === 'right') state.hand = r.hand === 'left' ? 'right' : 'left';
+      go('palm');
+    });
     var priceChip = $('#resPriceChip'); if (priceChip) priceChip.addEventListener('click', function () { openPaySheet(null); });
     var goDeep = $('#goDeepBtn'); if (goDeep) goDeep.addEventListener('click', function () {
       var sec = document.getElementById('deepUpsell');

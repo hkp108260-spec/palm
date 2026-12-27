@@ -3479,3 +3479,24 @@ html.large-text .dc-season { padding: 9px 10px 9px; }
   .du-price { padding: 2px 5px; }
   .du-price-big { padding: 4px 9px; }
 }
+
+/* ================= v25 : 결과 하단 `↻ 오른손도 보기 / 왼손도 보기` — 또렷한 보조 버튼 ================= */
+.btn.alt-hand {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #0B5A52;
+  background: linear-gradient(135deg, #F1FBF8 0%, #FFF8E6 100%);
+  border: 1.5px solid rgba(15, 118, 110, 0.4);
+  box-shadow: var(--shadow-sm);
+}
+.btn.alt-hand .alt-ico {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--emerald);
+  line-height: 1;
+}
+html.large-text .btn.alt-hand { min-height: 50px; }

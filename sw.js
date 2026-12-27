@@ -22,8 +22,9 @@
  * - v22: #daily `📜 수상학 근거` 7대 행성 언덕 다이어그램을 촬영 가이드(palmGuideSVG)와 같은 점선 손바닥 그림으로 통일(같은 손 모양·점선 테두리 rgba(15,118,110,.45) 5 5·#FFFFFF→#E4F6F0 그라디언트·바깥 점선 타원·호박색 4대 선) + 7언덕 마커·오늘 후광·알약 라벨 배치 조정(360×360) · 7언덕 범례 알약 모바일(≤420px) 간격 조정으로 KO·JA·ZH 4-3 두 줄 균형(3-3-1 해소) · #daily 하단 `✋ 내 손금 유형` 카드 삭제(4개 국어) · sw.js bbsongeum-shell-v22.
  * - v23: #daily `12개월 계절 한 줄` 레이어 추가 — DAILY[lang].months(12개월 × 라벨·계절 이모지·계절 손금 한 줄, 4개 국어 KO·EN·JA·ZH) · dc-cycle-row에 월 표시(`🔁 12월 · 매주 같은 언덕 · 8주 순환 리딩`) · 오늘의 한 줄 아래 은은한 계절 한 줄(#dcSeason) · #daily 안 면책 문구 중복 제거(전역 푸터에만 1회, 4개 국어) · sw.js bbsongeum-shell-v23.
  * - v24: 손바닥 안내선(palmGuideSVG)·#daily 7언덕 다이어그램(palmMountMapSVG)·앱 아이콘(goldPalmSVG·logoSVG·icon.svg PNG)의 4손가락을 왼쪽으로 당기고 조금 넓혀 손바닥 아치에 대칭 정렬(기울기 완화 -4/-1/+4/+10) · 결과 화면 히어로 아래 중복 `4선 심층 바로가기` 2×2 그리드 삭제(히어로 → 네 갈래 손금 → 4선 심층 분석) · `4선 심층 분석` 골드 `4선 전체 심층 묶음` 배너를 2×2 개별 카드 위(TOP)로 이동 · 개별 카드 가격 알약 `⭐ 별 1개 · 990원` 한 줄 고정(390·360px KO/EN/JA/ZH 무오버플로) · sw.js bbsongeum-shell-v24.
+ * - v25: 결과 하단 `↻ 다른 손 다시 보기`를 또렷한 보조 버튼(`.btn.alt-hand` · min-height 46px · 파스텔 민트/크림 테두리 · 보관함에 저장과 같은 라운드·그림자)으로 변경 + 보던 손의 반대 손을 가리키는 동적 라벨(KO 오른손도/왼손도 보기 · EN Read Right/Left Hand · JA 右手も/左手も見る · ZH 也看看右手/左手, 4개 국어) · 탭 시 촬영 화면 기본 손도 반대로 전환 · sw.js bbsongeum-shell-v25.
  */
-var CACHE = 'bbsongeum-shell-v24';
+var CACHE = 'bbsongeum-shell-v25';
 var SHELL = [
   './',
   './index.html',
