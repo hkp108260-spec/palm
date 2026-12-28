@@ -115,7 +115,23 @@
       inviteTitle: '별 나눠주기',
       inviteDesc: '친구 1명마다 둘 다 ⭐ 별 1개 · 최대 5개',
       inviteBadge: '정식 오픈 시',
-      installBtn: '📲 홈 화면에 추가',
+      installTitle: '홈 화면에 앱으로 설치',
+      installSub: '메뉴 찾을 필요 없이 한 번에 바로 열기',
+      installBtn: '📲 홈 화면에 앱으로 설치',
+      installSheetDesc: '메뉴 찾을 필요 없이 한 번에 바로 열기',
+      guideIosTitle: '아이폰(Safari)에서 설치하기',
+      guideIos1: '하단 ‘공유’ 버튼 탭',
+      guideIos2: '‘홈 화면에 추가’ 탭',
+      guideIosNote: '오른쪽 위 ‘추가’를 누르면 홈 화면에 생겨요.',
+      guideIosInApp: '카카오톡·인스타 등 앱 안이라면 먼저 ‘Safari로 열기’를 눌러 주세요.',
+      guideAndroidTitle: '안드로이드에서 설치하기',
+      guideAndroid1: '오른쪽 위 ‘⋮’ 또는 아래 ‘≡’ 메뉴',
+      guideAndroid2: '‘설치 및 바로가기 만들기’ 또는 ‘홈 화면에 추가’',
+      guideAndroidNote: '메뉴 이름은 브라우저마다 조금 다를 수 있어요.',
+      guideDesktopTitle: 'PC 브라우저에서 설치하기',
+      guideDesktop1: '주소창 오른쪽 설치 아이콘 또는 ‘⋮’ 메뉴',
+      guideDesktop2: '‘앱 설치’ 선택',
+      guideDesktopNote: '설치하면 앱처럼 열 수 있어요.',
       /* footer */
       footerTerms: '이용약관',
       footerPrivacy: '개인정보처리방침',
@@ -570,9 +586,9 @@
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>손금 사진은 분석 후 바로 삭제</strong><p>손금 사진은 서버에 저장하지 않습니다. 분석이 끝나는 순간 바로 사라져요. 결과 카드와 보관함에도 사진은 담기지 않아요.</p></div></div><p class="legal-updated">최종 업데이트: 2026년 12월 27일</p><p>별별손금(이하 \'서비스\', <a href="https://songeum.bbsaju.com" target="_blank" rel="noopener">https://songeum.bbsaju.com</a>)는 <strong>별별스튜디오</strong>가 운영하며, 별별사주·별별타로와 같은 로그인 계정과 ⭐ 별 지갑을 공유합니다. 개인정보는 아래와 같이 처리됩니다.</p><h3>1. 수집하는 정보 및 손금 사진 처리</h3><p><strong>손금 사진(이용자가 직접 촬영·선택한 경우)</strong>: AI 손금 풀이에만 사용하고 <strong>분석 직후 바로 삭제</strong>합니다. 서버·데이터베이스·보관함·결과 카드에 저장하지 않으며, 현재 시안 단계에서는 브라우저 메모리 안에서만 미리 보여요.<br /><strong>회원 가입·로그인(정식 오픈 시)</strong>: 이메일, 소셜 계정 식별자(UID), 닉네임, 프로필 사진(제공 시), 접속 기록(IP·기기·브라우저·접속 일시).<br /><strong>⭐ 별·초대·보관함(정식 오픈 시)</strong>: ⭐ 별 보유·적립·사용 내역, 초대 코드·관계, 보관함 저장 내역.<br /><strong>손금 궁합</strong>: 내 손금·상대 손금 사진(각각 분석 직후 즉시 삭제, 저장 안 함), 손 선택(왼손·오른손)과 비교 결과.<br /><strong>웹 푸시 알림(알림을 켤 때만)</strong>: 브라우저 푸시 구독 엔드포인트 주소, 알림 암호화 키(p256dh·auth), 시간대, 희망 알림 시각, 언어, 기기·브라우저 정보(User-Agent), 알림 켜기·끄기 및 발송 기록.<br /><strong>유료 결제 도입 시(PG 연동 후)</strong>: 구매 상품·금액, 결제·환불 내역(결제대행사 처리 정보).<br /><strong>문의</strong>: 이메일, 문의 내용.</p><p>현재는 정식 출시 전 무료 미리보기로 유료 결제가 없습니다. 보관함·화면 설정·알림 설정은 <strong>브라우저(localStorage)에만 저장</strong>됩니다(보관함은 풀이 글자만 최대 50건, 사진 0장). 정식 오픈 후 로그인·⭐ 별 정보와 웹 푸시 구독 정보는 Supabase에 저장되며, AI 손금 풀이 이용 시 손금 사진은 아래 4항과 같이 Google Gemini Vision API로 전송되어 분석 직후 파기됩니다.</p><h3>2. 개인정보의 수집·이용 목적</h3><p>AI 손금 풀이 결과 생성 및 화면 표시, 손금 궁합 비교, 결과 카드·보관함 기능, 로그인 유지·계정 관리, 별별사주·별별타로·별별손금 공용 ⭐ 별 확인·적립·사용, 친구 초대 기능, 아침 손금 알림 발송(알림을 켠 경우), 문의 응대, 부정 이용·초대 어뷰징 방지, 서비스 안정성 및 법령상 의무 이행, 유료 결제 도입 시 결제·환불 처리.</p><h3>3. 보유·이용 기간 및 파기</h3><p><strong>손금 사진</strong>: 분석이 끝나는 직후 즉시 파기하며 서버에 저장하지 않습니다. 이용자가 \'사진 바로 지우기\'를 누르거나 페이지를 나가도 즉시 메모리에서 삭제됩니다.<br /><strong>회원 정보·⭐ 별·초대 기록</strong>: 회원 탈퇴 시 지체 없이 파기합니다. 다만 관계 법령에 따라 계약·청약철회 기록 5년, 대금결제·재화공급 기록 5년, 소비자 불만·분쟁처리 기록 3년(전자상거래법), 웹사이트 접속 기록 3개월(통신비밀보호법)을 보존합니다.<br /><strong>보관함·화면 설정 등 브라우저 저장값</strong>: 화면에서 직접 삭제하거나 브라우저 사이트 데이터를 삭제하면 즉시 지워집니다.<br /><strong>웹 푸시 구독 정보</strong>: 알림을 끄면 발송이 중지(비활성화)되고, 회원 탈퇴 시 해당 계정의 구독 정보가 지체 없이 함께 파기됩니다. 브라우저 사이트 데이터를 지우면 브라우저 구독도 해지됩니다.<br />AI로 전송된 손금 사진은 회사가 별도로 저장하지 않습니다.</p><h3>4. 제3자 제공·처리위탁 및 국외 이전</h3><p>회사는 법령에 근거한 경우를 제외하고 개인정보를 제3자에게 제공하지 않습니다. 서비스 제공을 위해 아래와 같이 처리업무를 위탁하고 국외로 이전합니다(HTTPS 암호화 전송).<br /><strong>Supabase, Inc.</strong> — 로그인 인증, 계정·⭐ 별 DB, 웹 푸시 구독 정보 저장·조회 — 이메일·소셜 식별자·닉네임·프로필 사진·⭐ 별·초대 기록, 웹 푸시 구독 정보(푸시 엔드포인트·암호화 키·시간대·희망 알림 시각·언어·기기 정보) — Supabase 데이터센터 소재 국가(운영 리전), 탈퇴 시까지.<br /><strong>Google LLC (Gemini Vision API)</strong> — 손금 사진 AI 분석 — 손금(손바닥) 사진, 손 선택(왼손·오른손) — 미국 등 Google 데이터센터 소재 국가, 분석 직후 파기·회사 별도 보관 없음.<br /><strong>GitHub, Inc. (GitHub Pages)</strong> — 정적 웹사이트 호스팅 — 접속 IP·기기·브라우저 정보 — 미국 등 GitHub 데이터센터 소재 국가.<br /><strong>Cloudflare, Inc.</strong> — 도메인 DNS·CDN·보안(HTTPS) 전송 — 접속 IP·기기·브라우저 정보 — 미국 등 Cloudflare 데이터센터 소재 국가.<br /><strong>브라우저 푸시 서비스(Google FCM·Apple·Mozilla·Microsoft 등)</strong> — 웹 푸시 알림 전달(알림을 켠 경우) — 푸시 구독 엔드포인트·암호화된 알림 내용 — 각 사업자 인프라 소재 국가, 알림 발송 시점.</p><p>이용자는 국외 이전을 거부할 수 있으나, 이 경우 AI 손금 풀이·손금 궁합 등 사진 분석 기능 이용이 제한될 수 있습니다. 손금 사진을 전송하지 않는 무료 콘텐츠(오늘의 손금 기운 등)는 계속 이용할 수 있습니다. Google·카카오 로그인을 선택하면 해당 사업자가 인증을 수행하고 이메일·식별자·닉네임·프로필 사진을 회사에 제공합니다.</p><h3>5. AI 기반 자동 생성 고지</h3><p>모든 손금 풀이는 인적 상담이 아닌 <strong>AI 기반(Google Gemini Vision API 등)·전통 수상학 해석·알고리즘으로 자동 생성되는 콘텐츠</strong>입니다. 사람이 개별 검수하지 않으며 정확성·완전성을 보장하지 않습니다. 오락·자기 성찰·참고 목적이며 의료·법률·투자·재무 등 중대한 결정의 근거로 사용할 수 없습니다.</p><h3>6. 보관함(localStorage)·쿠키 및 웹 푸시 안내</h3><p><strong>보관함</strong>: 풀이 글자만 이용자의 기기(localStorage)에 최대 50건 저장되며, <strong>사진은 저장되지 않습니다(사진 저장 0장)</strong>. 큰 글씨·언어·오늘의 손금 유형·아침 알림 ON/OFF·시간 설정도 기기 localStorage에 저장되며 언제든 삭제할 수 있습니다.<br /><strong>쿠키·광고</strong>: 현재 광고 쿠키나 추적 도구를 사용하지 않습니다. Google AdSense 등 제3자 광고를 도입하는 경우 쿠키 사용, 제3자의 처리 방식, 맞춤형 광고 끄기 방법을 본 방침에 미리 안내하고 동의를 받습니다.<br /><strong>웹 푸시</strong>: 현재는 웹 푸시 알림을 발송하지 않으며, 아침 손금 알림 설정은 기기 localStorage에만 저장되어 외부 서버로 전송되지 않습니다. 정식 오픈 후 웹 푸시를 도입하는 경우 구독 정보의 수집 항목, 발송 서비스, 국외 이전 사항을 사전에 안내하고 동의를 받습니다.</p><h3>7. 이용자의 권리 및 삭제 요청 방법</h3><p>이용자는 언제든지 자신의 개인정보를 조회·수정·삭제하거나 처리 정지를 요청할 수 있습니다. 손금 사진은 화면의 \'사진 바로 지우기\' 또는 페이지 이탈 시 즉시 삭제되고, 보관함은 화면의 \'삭제\' 또는 브라우저 사이트 데이터 삭제로 직접 지울 수 있습니다. 회원 탈퇴(계정·개인정보 삭제)나 열람·수정·처리 정지 요청은 <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> 또는 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>으로 보내 주시면 본인 확인 후 <strong>영업일 기준 지체 없이</strong> 처리하고 결과를 알려 드립니다. 개인정보 침해 신고·상담은 개인정보침해신고센터(privacy.kisa.or.kr), 분쟁 조정은 개인정보분쟁조정위원회(kopico.go.kr)를 이용할 수 있습니다.</p><h3>8. 만 14세 미만 아동의 개인정보 보호</h3><p>회사는 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다. 만 14세 미만 아동이 회원으로 가입하려면 법정대리인의 동의가 필요하며, 법정대리인은 아동의 개인정보 열람·정정·삭제·처리 정지를 요청할 수 있습니다. 회사가 아동의 개인정보를 수집한 사실을 알게 된 경우 지체 없이 파기합니다.</p><h3>9. 개인정보의 안전성 확보 조치</h3><p>회사는 관리자 접근 최소화, HTTPS 암호화 전송, Supabase RLS(행 수준 보안) 접근 통제, 정기 보안 점검을 시행합니다. 손금 사진은 서버에 저장하지 않고 분석 직후 메모리에서 즉시 삭제하며, 웹 푸시 구독 정보는 RLS로 본인 행만 접근할 수 있고 회원 탈퇴 시 자동 삭제됩니다. 개인정보 처리 시스템의 접속 기록을 보관·점검하여 위변조·유출을 방지합니다.</p><h3>10. 개인정보 보호책임자 및 고객센터</h3><p>운영: <strong>별별스튜디오</strong> · 대표 및 개인정보 보호책임자: 박희경 · 사업자등록번호: 882-25-02271 · 주소: 인천광역시 연수구 앵고개로 262, 801호/802호(동춘동, 동경프라자) · 고객센터: <a href="tel:010-8082-9466">010-8082-9466</a> · <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>, <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>. 통신판매업신고번호는 발급 후 본 페이지에 즉시 기재됩니다.</p><h3>11. 시행일 및 변경 고지</h3><p>본 방침은 2026년 12월 27일부터 시행됩니다. 본 방침은 서비스 기능이나 관계 법령 변경에 따라 개정될 수 있으며, 변경 시 이 페이지에 게시합니다. 이용자 권리에 중대한 변경은 시행일 7일 전(중대한 변경은 30일 전)부터 공지합니다.</p>',
       sheetInviteTitle: '별 나눠주기',
       sheetInviteBody: '<div class="sheet-hero"><span class="sheet-emoji">🎁</span><h3>친구에게 별을 나눠주세요</h3><p>친구가 내 링크로 들어오면 <strong>둘 다 ⭐ 별 1개</strong>를 받아요. 초대한 쪽은 최대 5개까지 받을 수 있어요.</p></div><button class="btn primary" type="button" disabled>초대 링크 만들기 (정식 오픈 시)</button><p class="sheet-small">로그인이 열리면 바로 쓸 수 있어요.</p>',
-      installHeroTitle: '홈 화면에 별별손금 추가하기', installNowBtn: '📲 지금 바로 추가하기', installNowNote: '버튼 한 번이면 홈 화면에 추가돼요.', toastInstalled: '✅ 홈 화면에 추가되었어요!', installInAppTitle: '지금은 앱 안 미리보기 창이에요', installInAppDesc: '오른쪽 위 ⋮ → Chrome에서 열기 후 홈 화면에 추가하면 돼요.', installOpenChrome: 'Chrome에서 열기',
-      sheetInstallTitle: '홈 화면에 추가',
-      sheetInstallBody: '<div class="install-steps"><h4>안드로이드 (Chrome)</h4><ol><li>오른쪽 위 <strong>⋮</strong> 메뉴를 눌러요.</li><li><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 골라요.</li><li>이름을 확인하고 <strong>추가</strong>를 누르면 끝!</li></ol></div><div class="install-steps"><h4>아이폰 (Safari)</h4><ol><li>아래쪽 <strong>공유</strong> 버튼을 눌러요.</li><li><strong>홈 화면에 추가</strong>를 골라요.</li><li>오른쪽 위 <strong>추가</strong>를 누르면 끝!</li></ol></div><p class="sheet-small">에메랄드빛 황금 손바닥 아이콘이 홈 화면에 생겨요.</p>',
+      installHeroTitle: '홈 화면에 앱으로 설치', installNowBtn: '📲 지금 바로 설치하기', installNowNote: '아래 버튼을 누르면 설치 창이 바로 떠요.', toastInstalled: '✅ 홈 화면에 앱으로 설치했어요!', installInAppTitle: '앱 안에서는 바로 설치할 수 없어요', installInAppDesc: '지금 보시는 앱(카카오톡·인스타 등)에서는 홈 화면 추가가 막혀 있어요. 크롬으로 열면 한 번에 설치할 수 있어요.', installOpenChrome: '크롬으로 바로 열기 →', installInAppTip: '버튼을 눌러도 크롬이 안 열리면 오른쪽 위 ‘⋮’ → ‘다른 브라우저로 열기’ → Chrome을 선택해 주세요.', installConfirm: '확인',
+      sheetInstallTitle: '📲 홈 화면에 앱으로 설치',
+      sheetInstallBody: '',
       sheetOk: '확인',
       deep: {
         eyebrow: '✨ 더 깊이 보는',
@@ -851,7 +867,23 @@
       inviteTitle: 'Share a Star',
       inviteDesc: 'Both get ⭐ 1 Star per friend · up to 5',
       inviteBadge: 'At launch',
-      installBtn: '📲 Add to Home Screen',
+      installTitle: 'Install App on Home Screen',
+      installSub: 'Open in one tap — no app store needed',
+      installBtn: '📲 Install App on Home Screen',
+      installSheetDesc: 'Open in one tap — no app store needed',
+      guideIosTitle: 'Install on iPhone (Safari)',
+      guideIos1: 'Tap the Share button at the bottom',
+      guideIos2: 'Tap Add to Home Screen',
+      guideIosNote: 'Tap Add at the top right and it appears on your Home Screen.',
+      guideIosInApp: "If you're inside KakaoTalk or Instagram, first tap Share → Open in Safari.",
+      guideAndroidTitle: 'Install on Android',
+      guideAndroid1: 'Top-right ⋮ or bottom ≡ menu',
+      guideAndroid2: 'Install and create shortcut, or Add to Home screen',
+      guideAndroidNote: 'Menu names may vary slightly between browsers.',
+      guideDesktopTitle: 'Install on your computer',
+      guideDesktop1: 'Install icon at the right of the address bar, or the ⋮ menu',
+      guideDesktop2: 'Choose Install app',
+      guideDesktopNote: 'It opens like an app from your desktop or app list.',
       footerTerms: 'Terms of Use',
       footerPrivacy: 'Privacy Policy',
       footerDisclaimer: 'This palm reading is AI-generated reference content based on traditional interpretation, not medical or scientific advice.',
@@ -1298,9 +1330,9 @@
       sheetPrivacyBody: '<div class="policy-highlight"><span>🔒</span><div><strong>Palm photos are deleted right after analysis</strong><p>Palm photos are never stored on a server. They vanish the moment the reading ends. Neither the result card nor the Archive holds a photo.</p></div></div><p class="legal-updated">Last updated: December 27, 2026</p><p>Byeolbyeol Palm (the "Service", <a href="https://songeum.bbsaju.com" target="_blank" rel="noopener">https://songeum.bbsaju.com</a>) is operated by <strong>Byeolbyeol Studio</strong> and shares one sign-in account and ⭐ Star wallet with Byeolbyeol Saju and Byeolbyeol Tarot. We handle personal information as follows.</p><h3>1. Information we collect and how palm photos are handled</h3><p><strong>Palm photos (when you take or choose a photo)</strong>: used only for the AI palm reading and <strong>deleted immediately after analysis</strong>. They are not stored on any server, database, Archive or result card; in this draft they are previewed only inside your browser memory.<br /><strong>Sign-in (at official launch)</strong>: email address, social account identifier (UID), nickname, profile photo (if provided), access records (IP address, device, browser, time of access).<br /><strong>⭐ Stars, invites and Archive (at official launch)</strong>: Star balance and earn/use history, invite code and referral records, Archive save history.<br /><strong>Palm Match</strong>: your and the other person’s palm photos (each deleted immediately after analysis, never stored), hand selection (left or right) and the comparison result.<br /><strong>Web push notifications (only when you turn notifications on)</strong>: browser push subscription endpoint URL, encryption keys (p256dh and auth), time zone, preferred notification time, language, device and browser information (User-Agent), and notification on/off and delivery records.<br /><strong>Paid payments (once a PG is connected)</strong>: product, amount, payment and refund records (details processed by the payment gateway).<br /><strong>Inquiries</strong>: email address and message.</p><p>There are no paid charges during the free preview before official launch. Archive items, display settings and alert settings are <strong>stored only in your browser (localStorage)</strong> (Archive: reading text only, up to 50 items, 0 photos). After official launch, sign-in and ⭐ Star details and web push subscription details are stored in Supabase, and when you use AI palm reading your palm photo is sent to the Google Gemini Vision API and discarded right after analysis, as described in section 4.</p><h3>2. Purposes of collection and use</h3><p>To generate and display AI palm readings, compare palms for Palm Match, provide result cards and the Archive, keep you signed in and manage your account, check, earn and use Stars shared by Byeolbyeol Saju, Byeolbyeol Tarot and Byeolbyeol Palm, provide friend invites, send the morning palm alert (when enabled), answer inquiries, prevent fraudulent use and invite abuse, keep the Service stable and comply with law, and process payments and refunds once paid payments launch.</p><h3>3. Retention, use period and deletion</h3><p><strong>Palm photos</strong>: discarded immediately after analysis and never stored on a server. They are also removed from memory at once when you tap “Clear photo” or leave the page.<br /><strong>Member details, Stars and invite records</strong>: deleted without delay when you withdraw your membership. However, we keep records for the periods required by law: contract or withdrawal-of-offer records 5 years, payment and supply records 5 years, consumer complaints or dispute records 3 years (E-Commerce Act), and website access logs 3 months (Protection of Communications Secrets Act).<br /><strong>Archive and settings stored in your browser</strong>: deleted immediately when you clear them on screen or clear browser site data.<br /><strong>Web push subscription details</strong>: delivery stops (is disabled) when you turn notifications off, and they are deleted without delay together with your account when you withdraw your membership. Clearing browser site data also cancels the browser subscription.<br />Palm photos sent for AI analysis are not stored separately by us.</p><h3>4. Third-party sharing, processing entrustment and overseas transfer</h3><p>We do not share personal information with third parties except as required by law. We entrust processing and transfer overseas as below (over encrypted HTTPS).<br /><strong>Supabase, Inc.</strong> — sign-in authentication, account and Star database, storing web push subscription details — email, social identifier, nickname, profile photo, Star records, invite records, web push subscription details (push endpoint, encryption keys, time zone, preferred notification time, language, device information) — Supabase cloud data centers (serving region), until account deletion.<br /><strong>Google LLC (Gemini Vision API)</strong> — AI analysis of palm photos — palm (hand) photo, hand selection (left or right) — Google data centers including the US; discarded right after analysis and not stored separately by us.<br /><strong>GitHub, Inc. (GitHub Pages)</strong> — static website hosting — access IP, device and browser information — GitHub data centers including the US.<br /><strong>Cloudflare, Inc.</strong> — domain DNS, CDN and security (HTTPS) delivery — access IP, device and browser information — Cloudflare data centers including the US.<br /><strong>Browser push services (Google FCM, Apple, Mozilla, Microsoft, etc.)</strong> — delivery of web push notifications (when enabled) — push subscription endpoint, encrypted notification content — each provider’s infrastructure countries, at the time of sending.</p><p>You may refuse overseas transfer; in that case photo-based features such as AI palm reading and Palm Match may be unavailable. Free content that does not send a palm photo (such as Today’s Palm Energy) remains available. When you choose Google or Kakao sign-in, that provider authenticates you and shares your email, identifier, nickname and profile photo with us.</p><h3>5. AI-generated content notice</h3><p>All palm readings are <strong>AI-based content generated automatically by AI (Google Gemini Vision API, etc.), traditional palmistry and algorithms</strong>, not a human consultation. No person reviews each reading, and we do not guarantee accuracy or completeness. They are for entertainment, self-reflection and reference only and must not be used as a basis for medical, legal, investment or financial decisions.</p><h3>6. Archive (localStorage), cookies and web push</h3><p><strong>Archive</strong>: reading text only is stored on your device (localStorage), up to 50 items, and <strong>no photos are stored (0 photos stored)</strong>. Large text, language, today’s palm type and morning alert on/off and time settings are also stored in your device’s localStorage and can be deleted at any time.<br /><strong>Cookies and ads</strong>: we currently use no advertising cookies or tracking tools. If we introduce Google AdSense or other third-party advertising, we will explain the cookies used, the third party’s practices and how to turn off personalized ads in this policy and obtain your consent beforehand.<br /><strong>Web push</strong>: we do not currently send web push notifications; the morning palm alert setting is stored only in your device’s localStorage and is not sent to any server. If we introduce web push after official launch, we will explain the subscription details collected, the delivery service and overseas transfer beforehand and obtain your consent.</p><h3>7. Your rights and how to request deletion</h3><p>You may access, correct or delete your personal information or request suspension of processing at any time. Palm photos are deleted immediately when you tap “Clear photo” or leave the page; Archive items can be deleted directly with “Delete” or by clearing browser site data. For membership withdrawal (account and personal data deletion) or access, correction or suspension requests, email <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> or <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>; after verifying your identity we will process it without delay within business days and let you know the result. You may also contact the Personal Information Infringement Report Center (privacy.kisa.or.kr) or the Personal Information Dispute Mediation Committee (kopico.go.kr).</p><h3>8. Children under 14</h3><p>We do not intentionally collect personal information from children under 14. A child under 14 needs a legal guardian’s consent to sign up, and the guardian may request access, correction, deletion or suspension of processing of the child’s personal information. If we learn that we have collected a child’s personal information, we delete it without delay.</p><h3>9. Safety measures</h3><p>We restrict administrator access, encrypt data in transit (HTTPS), apply Supabase row-level security (RLS) and review security regularly. Palm photos are not stored on a server and are deleted from memory right after analysis; web push subscription details are protected by RLS so only your own row can be accessed, and are deleted automatically when you withdraw your membership. We keep and review access logs of our personal data systems to prevent alteration and leakage.</p><h3>10. Privacy officer and customer center</h3><p>Operator: <strong>Byeolbyeol Studio</strong> (별별스튜디오) · Representative and privacy officer: Park Hee-kyung · Business Registration No.: 882-25-02271 · Address: 801/802, Donggyeong Plaza, 262 Aenggogae-ro, Yeonsu-gu, Incheon, Republic of Korea · Customer center: <a href="tel:+821080829466">+82-10-8082-9466</a> · <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>, <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>. The mail-order sales report number will be posted on this page immediately after issuance.</p><h3>11. Effective date and changes</h3><p>This policy is effective from December 27, 2026. It may be revised as the Service or applicable laws change, and updates are posted on this page. Material changes affecting your rights will be announced at least 7 days before they take effect (30 days for significant changes).</p>',
       sheetInviteTitle: 'Share a Star',
       sheetInviteBody: '<div class="sheet-hero"><span class="sheet-emoji">🎁</span><h3>Share a star with a friend</h3><p>When a friend joins through your link, <strong>you both get ⭐ 1 Star</strong>. The inviter earns up to 5.</p></div><button class="btn primary" type="button" disabled>Create invite link (at launch)</button><p class="sheet-small">Available as soon as sign-in opens.</p>',
-      installHeroTitle: 'Add Byeolbyeol Palm to your home screen', installNowBtn: '📲 Add it now', installNowNote: 'One tap adds it to your Home Screen.', toastInstalled: '✅ Added to your Home Screen!', installInAppTitle: 'You’re in an in-app preview', installInAppDesc: 'Tap ⋮ → Open in Chrome, then add it to your Home Screen.', installOpenChrome: 'Open in Chrome',
-      sheetInstallTitle: 'Add to Home Screen',
-      sheetInstallBody: '<div class="install-steps"><h4>Android (Chrome)</h4><ol><li>Tap the <strong>⋮</strong> menu at the top right.</li><li>Choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li><li>Confirm the name and tap <strong>Add</strong>.</li></ol></div><div class="install-steps"><h4>iPhone (Safari)</h4><ol><li>Tap the <strong>Share</strong> button at the bottom.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> at the top right.</li></ol></div><p class="sheet-small">An emerald-and-gold palm icon will appear on your home screen.</p>',
+      installHeroTitle: 'Install App on Home Screen', installNowBtn: '📲 Install now', installNowNote: 'Tap the button below and the install prompt appears right away.', toastInstalled: '✅ Installed on your Home Screen!', installInAppTitle: "You can't install from inside this app", installInAppDesc: 'In-app browsers (KakaoTalk, Instagram, etc.) block adding to the Home Screen. Open in Chrome and you can install in one tap.', installOpenChrome: 'Open in Chrome →', installInAppTip: "If Chrome doesn't open, tap ⋮ at the top right → Open in browser → Chrome.", installConfirm: 'OK',
+      sheetInstallTitle: '📲 Install App on Home Screen',
+      sheetInstallBody: '',
       sheetOk: 'OK',
       deep: {
         eyebrow: '✨ Go Deeper',
@@ -1579,7 +1611,23 @@
       "inviteTitle": "星をシェア",
       "inviteDesc": "友だち1人につき二人とも ⭐ 星1個 · 最大5個",
       "inviteBadge": "正式オープン時",
-      "installBtn": "📲 ホーム画面に追加",
+      "installTitle": "ホーム画面にアプリを追加",
+      "installSub": "ストア不要・ワンタップですぐ開けます",
+      "installBtn": "📲 ホーム画面にアプリを追加",
+      "installSheetDesc": "ストア不要・ワンタップですぐ開けます",
+      "guideIosTitle": "iPhone（Safari）で追加する方法",
+      "guideIos1": "下の「共有」ボタンをタップ",
+      "guideIos2": "「ホーム画面に追加」をタップ",
+      "guideIosNote": "右上の「追加」を押すとホーム画面に追加されます。",
+      "guideIosInApp": "カカオトーク・Instagramなどのアプリ内の場合は、先に共有 →「Safariで開く」を押してください。",
+      "guideAndroidTitle": "Androidで追加する方法",
+      "guideAndroid1": "右上の「⋮」または下の「≡」メニュー",
+      "guideAndroid2": "「インストールとショートカットの作成」または「ホーム画面に追加」",
+      "guideAndroidNote": "メニュー名はブラウザによって少し異なる場合があります。",
+      "guideDesktopTitle": "パソコンのブラウザで追加する方法",
+      "guideDesktop1": "アドレスバー右のインストールアイコン、または「⋮」メニュー",
+      "guideDesktop2": "「アプリをインストール」を選択",
+      "guideDesktopNote": "デスクトップからアプリのように開けます。",
       "footerTerms": "利用規約",
       "footerPrivacy": "プライバシーポリシー",
       "footerDisclaimer": "本手相鑑定はAIを活用した伝統解釈ベースの参考コンテンツであり、医学的・科学的な診断ではありません。",
@@ -2040,9 +2088,9 @@
       "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>手相写真は分析後すぐ削除</strong><p>手相写真はサーバーに保存しません。分析が終わる瞬間にすぐ消えます。結果カードや保管庫にも写真は入りません。</p></div></div><p class=\"legal-updated\">最終更新：2026年12月27日</p><p>星々手相（以下「本サービス」、<a href=\"https://songeum.bbsaju.com\" target=\"_blank\" rel=\"noopener\">https://songeum.bbsaju.com</a>）は <strong>星々スタジオ</strong> が運営し、星々四柱・星々タロットと同じログインアカウントおよび⭐星ウォレットを共有します。個人情報は以下のとおり取り扱います。</p><h3>1. 取得する情報および手相写真の扱い</h3><p><strong>手相写真（利用者が撮影・選択した場合）</strong>：AI手相鑑定にのみ使用し、<strong>分析直後すぐに削除</strong>します。サーバー・データベース・保管庫・結果カードに保存せず、現在の試作段階ではブラウザのメモリ内でのみプレビューされます。<br /><strong>会員登録・ログイン（正式オープン時）</strong>：メールアドレス、ソーシャルアカウント識別子（UID）、ニックネーム、プロフィール画像（提供がある場合）、接続記録（IPアドレス・端末・ブラウザ・接続日時）。<br /><strong>⭐星・招待・保管庫（正式オープン時）</strong>：星の保有・獲得・使用履歴、招待コード・関係、保管庫の保存内容。<br /><strong>手相相性</strong>：自分の手相・相手の手相写真（それぞれ分析直後に即時削除、保存なし）、手の選択（左手・右手）と比較結果。<br /><strong>ウェブプッシュ通知（通知をオンにした場合のみ）</strong>：ブラウザが発行するプッシュ購読エンドポイントURL、通知用暗号鍵（p256dh・auth）、タイムゾーン、希望通知時刻、言語、端末・ブラウザ情報（User-Agent）、通知のオン・オフおよび配信記録。<br /><strong>有料決済導入後（PG連携後）</strong>：商品・金額、決済・返金履歴（決済代行会社が処理する情報）。<br /><strong>お問い合わせ</strong>：メールアドレス、お問い合わせ内容。</p><p>現在は正式リリース前の無料プレビューで有料決済はありません。保管庫・画面設定・お知らせ設定は<strong>ブラウザ（localStorage）にのみ保存</strong>されます（保管庫は鑑定文のみ最大50件、写真0枚）。正式オープン後はログイン・⭐星情報とウェブプッシュ購読情報がSupabaseに保存され、AI手相鑑定を使う際は手相写真が下記4のとおりGoogle Gemini Vision APIへ送信され、分析直後に破棄されます。</p><h3>2. 個人情報の取得・利用目的</h3><p>AI手相鑑定結果の生成および画面表示、手相相性の比較、結果カード・保管庫機能、ログイン状態の維持・アカウント管理、星々四柱・星々タロット・星々手相共通の⭐星の確認・獲得・使用、友だち招待機能、朝の手相お知らせの配信（通知をオンにした場合）、お問い合わせ対応、不正利用・招待あぶりの防止、サービス安定と法令上の義務の履行、有料決済導入後の決済・返金処理。</p><h3>3. 保管・利用期間および削除</h3><p><strong>手相写真</strong>：分析が終わり次第即時破棄し、サーバーには保存しません。利用者が「写真をすぐ消す」を押した場合やページを離れた場合もメモリから即時削除されます。<br /><strong>会員情報・⭐星・招待記録</strong>：会員退会時に遅滞なく破棄します。ただし法令により、契約・申込撤回の記録5年、代金決済・商品供給の記録5年、消費者苦情・紛争処理の記録3年（電子商取引法）、ウェブサイト訪問記録3か月（通信秘密保護法）を保存します。<br /><strong>保管庫・画面設定などのブラウザ保存値</strong>：画面やブラウザのサイトデータ削除ですぐに消去できます。<br /><strong>ウェブプッシュ購読情報</strong>：通知をオフにすると配信が停止（無効化）され、会員退会時に当該アカウントの購読情報が遅滞なく一緒に破棄されます。ブラウザのサイトデータを削除するとブラウザ側の購読も解除されます。<br />AIへ送信された手相写真は当社が別途保存しません。</p><h3>4. 第三者提供・業務委託・国外移転</h3><p>当社は法令に基づく場合を除き、個人情報を第三者へ提供しません。サービス提供のため以下に処理を委託し、国外へ移転します（HTTPS暗号化通信）。<br /><strong>Supabase, Inc.</strong> — ログイン認証、アカウント・⭐星DB、ウェブプッシュ購読情報の保存・照会 — メール・ソーシャル識別子・ニックネーム・プロフィール画像・⭐星・招待記録、ウェブプッシュ購読情報（プッシュエンドポイント・暗号鍵・タイムゾーン・希望通知時刻・言語・端末情報） — Supabaseデータセンター所在国（運用リージョン）、退会まで。<br /><strong>Google LLC（Gemini Vision API）</strong> — 手相写真のAI分析 — 手相（手のひら）写真、手の選択（左手・右手） — 米国などGoogleデータセンター所在国、分析直後に破棄・当社は別途保存しません。<br /><strong>GitHub, Inc.（GitHub Pages）</strong> — 静的ウェブサイトのホスティング — 接続IP・端末・ブラウザ情報 — 米国などGitHubデータセンター所在国。<br /><strong>Cloudflare, Inc.</strong> — ドメインDNS・CDN・セキュリティ（HTTPS）配信 — 接続IP・端末・ブラウザ情報 — 米国などCloudflareデータセンター所在国。<br /><strong>ブラウザのプッシュサービス（Google FCM・Apple・Mozilla・Microsoftなど）</strong> — ウェブプッシュ通知の配信（通知をオンにした場合） — プッシュ購読エンドポイント・暗号化された通知内容 — 各事業者のインフラ所在国、通知送信時点。</p><p>利用者は国外移転を拒否できますが、その場合、AI手相鑑定・手相相性など写真分析機能の利用が制限されることがあります。手相写真を送信しない無料コンテンツ（今日の手相エネルギーなど）は引き続き利用できます。Google・Kakaoログインを選ぶと、各社が認証を行いメール・識別子・ニックネーム・プロフィール画像が当社に提供されます。</p><h3>5. AI自動生成コンテンツについて</h3><p>すべての手相鑑定は、人による相談ではなく<strong>AI活用（Google Gemini Vision APIなど）・伝統的な手相学の解釈・アルゴリズムにより自動生成されるコンテンツ</strong>です。個別の文章を人が検収することはなく、正確性・完全性を保証しません。娯楽・自己省察・参考のための情報であり、医療・法律・投資・財務などの重大な決定の根拠として使用できません。</p><h3>6. 保管庫（localStorage）・クッキー・ウェブプッシュについて</h3><p><strong>保管庫</strong>：鑑定文のみを利用者の端末（localStorage）に最大50件保存し、<strong>写真は保存されません（写真保存0枚）</strong>。大きな文字・言語・今日の手相タイプ・朝のお知らせON/OFF・時刻設定も端末のlocalStorageに保存され、いつでも削除できます。<br /><strong>クッキー・広告</strong>：現在、広告クッキーや利用者追跡ツールは使用していません。Google AdSenseなどの第三者広告を導入する場合は、使用するクッキー、第三者の処理方式、パーソナライズ広告の停止方法を本ポリシーで事前に説明し同意を得ます。<br /><strong>ウェブプッシュ</strong>：現在はウェブプッシュ通知を配信しておらず、朝の手相お知らせ設定は端末のlocalStorageにのみ保存され、外部サーバーには送信されません。正式オープン後にウェブプッシュを導入する場合は、購読情報の取得項目、配信サービス、国外移転について事前に説明し同意を得ます。</p><h3>7. 利用者の権利および削除の請求方法</h3><p>利用者はいつでも自分の個人情報を閲覧・訂正・削除し、処理停止を請求できます。手相写真は画面の「写真をすぐ消す」またはページ離脱時に即時削除され、保管庫は画面の「削除」またはブラウザのサイトデータ削除で直接消去できます。会員退会（アカウント・個人情報の削除）や閲覧・訂正・処理停止の請求は <a href=\"mailto:help.bbstudio@gmail.com\">help.bbstudio@gmail.com</a> または <a href=\"mailto:bbsaju.help@gmail.com\">bbsaju.help@gmail.com</a> まで。本人確認後、<strong>営業日基準ですみやかに</strong>処理し結果をお知らせします。個人情報侵害の申告・相談は個人情報侵害申告センター（privacy.kisa.or.kr）、紛争調停は個人情報紛争調停委員会（kopico.go.kr）も利用できます。</p><h3>8. 14歳未満の児童の個人情報保護</h3><p>当社は14歳未満の児童の個人情報を意図的に収集しません。14歳未満の児童が会員登録するには法定代理人の同意が必要で、法定代理人は児童の個人情報の閲覧・訂正・削除・処理停止を請求できます。児童の個人情報を収集した事実を知った場合は遅滞なく破棄します。</p><h3>9. 個人情報の安全確保措置</h3><p>当社は管理者アクセスの最小化、HTTPS暗号化通信、Supabaseの行レベルセキュリティ（RLS）によるアクセス制御、定期的なセキュリティ点検を行います。手相写真はサーバーに保存せず分析直後にメモリから即時削除し、ウェブプッシュ購読情報はRLSにより本人の行のみアクセスでき、会員退会時に自動で削除されます。個人情報処理システムの接続記録を保管・点検し、改ざん・漏えいを防ぎます。</p><h3>10. 個人情報保護責任者およびカスタマーセンター</h3><p>運営：<strong>별별스튜디오</strong>（星々スタジオ） · 代表および個人情報保護責任者：박희경（パク・ヒギョン） · 事業者登録番号：882-25-02271 · 所在地：仁川広域市延寿区エンゴゲロ262 東慶プラザ 801号/802号 · カスタマーセンター：<a href=\"tel:+821080829466\">+82-10-8082-9466</a> · <a href=\"mailto:help.bbstudio@gmail.com\">help.bbstudio@gmail.com</a>、<a href=\"mailto:bbsaju.help@gmail.com\">bbsaju.help@gmail.com</a>。通信販売業届出番号は発給後すみやかに本ページに記載されます。</p><h3>11. 施行日および変更のお知らせ</h3><p>本ポリシーは2026年12月27日から施行されます。本ポリシーはサービス機能や関係法令の変更に応じて改定されることがあり、変更時はこのページに掲載します。利用者の権利に重大な変更がある場合は施行日の7日前（重大な変更は30日前）からお知らせします。</p>",
       "sheetInviteTitle": "星をシェア",
       "sheetInviteBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">🎁</span><h3>友だちに星をシェアしましょう</h3><p>友だちが私のリンクから入ると<strong>二人とも ⭐ 星1個</strong>をもらえます。招待した側は最大5個まで受け取れます。</p></div><button class=\"btn primary\" type=\"button\" disabled>招待リンクを作る（正式オープン時）</button><p class=\"sheet-small\">ログインがひらいたらすぐ使えます。</p>",
-      "installHeroTitle": "星々手相をホーム画面に追加", "installNowBtn": "📲 今すぐ追加する", "installNowNote": "1回タップするだけでホーム画面に追加されます。", "toastInstalled": "✅ ホーム画面に追加しました！", "installInAppTitle": "アプリ内のプレビューで開いています", "installInAppDesc": "右上の ⋮ →「Chrome で開く」を選んでから、ホーム画面に追加してください。", "installOpenChrome": "Chrome で開く",
-      "sheetInstallTitle": "ホーム画面に追加",
-      "sheetInstallBody": "<div class=\"install-steps\"><h4>Android（Chrome）</h4><ol><li>右上の <strong>⋮</strong> メニューを押します。</li><li><strong>ホーム画面に追加</strong> または <strong>アプリをインストール</strong> を選びます。</li><li>名前を確認して <strong>追加</strong> を押せば完了！</li></ol></div><div class=\"install-steps\"><h4>iPhone（Safari）</h4><ol><li>下の <strong>共有</strong> ボタンを押します。</li><li><strong>ホーム画面に追加</strong> を選びます。</li><li>右上の <strong>追加</strong> を押せば完了！</li></ol></div><p class=\"sheet-small\">エメラルド色に輝く金色の手のひらアイコンがホーム画面に現れます。</p>",
+      "installHeroTitle": "ホーム画面にアプリを追加", "installNowBtn": "📲 今すぐ追加する", "installNowNote": "下のボタンを押すと、インストール画面がすぐに表示されます。", "toastInstalled": "✅ ホーム画面に追加しました！", "installInAppTitle": "アプリ内からはインストールできません", "installInAppDesc": "今見ているアプリ（カカオトーク・Instagramなど）ではホーム画面への追加ができません。Chromeで開くとワンタップで追加できます。", "installOpenChrome": "Chromeで開く →", "installInAppTip": "ボタンを押してもChromeが開かない場合は、右上の「⋮」→「他のブラウザで開く」→ Chrome を選んでください。", "installConfirm": "確認",
+      "sheetInstallTitle": "📲 ホーム画面にアプリを追加",
+      "sheetInstallBody": "",
       "sheetOk": "OK",
       "deep": {
         "eyebrow": "✨ もっと深く見る",
@@ -2472,7 +2520,23 @@
       "inviteTitle": "分享星星",
       "inviteDesc": "每邀請 1 位朋友雙方各得 ⭐ 星星 1 顆 · 最多 5 顆",
       "inviteBadge": "正式上線時",
-      "installBtn": "📲 加到主畫面",
+      "installTitle": "安裝到手機主畫面",
+      "installSub": "免下載商店，一點就能直接打開",
+      "installBtn": "📲 安裝到手機主畫面",
+      "installSheetDesc": "免下載商店，一點就能直接打開",
+      "guideIosTitle": "在 iPhone（Safari）安裝",
+      "guideIos1": "點下方「分享」按鈕",
+      "guideIos2": "點「加入主畫面」",
+      "guideIosNote": "再按右上角「新增」就會出現在主畫面。",
+      "guideIosInApp": "若在 KakaoTalk、Instagram 等 App 內，請先點分享 →「在 Safari 中開啟」。",
+      "guideAndroidTitle": "在 Android 安裝",
+      "guideAndroid1": "點右上角「⋮」或下方「≡」選單",
+      "guideAndroid2": "選「安裝並建立捷徑」或「加入主畫面」",
+      "guideAndroidNote": "選單名稱可能因瀏覽器而略有不同。",
+      "guideDesktopTitle": "在電腦瀏覽器安裝",
+      "guideDesktop1": "點網址列右側的安裝圖示或「⋮」選單",
+      "guideDesktop2": "選擇「安裝應用程式」",
+      "guideDesktopNote": "之後就能像 App 一樣從桌面開啟。",
       "footerTerms": "服務條款",
       "footerPrivacy": "隱私權政策",
       "footerDisclaimer": "本手相解讀為基於 AI 的傳統詮釋參考內容，並非醫學或科學診斷。",
@@ -2933,9 +2997,9 @@
       "sheetPrivacyBody": "<div class=\"policy-highlight\"><span>🔒</span><div><strong>手相照片於分析後立即刪除</strong><p>手相照片不會存到伺服器。分析結束的瞬間就立即消失。結果卡片與收藏庫也不會放入照片。</p></div></div><p class=\"legal-updated\">最後更新：2026年12月27日</p><p>星辰手相（以下稱「本服務」，<a href=\"https://songeum.bbsaju.com\" target=\"_blank\" rel=\"noopener\">https://songeum.bbsaju.com</a>）由 <strong>星辰工作室</strong> 營運，與 星辰八字・星辰塔羅 共用同一登入帳號與 ⭐ 星星錢包。個人資料依下列方式處理。</p><h3>1. 蒐集的資訊及手相照片處理</h3><p><strong>手相照片（使用者自行拍攝・選擇時）</strong>：僅用於 AI 手相解讀，<strong>於分析後立即刪除</strong>。不會儲存在伺服器・資料庫・收藏庫・結果卡片，目前試作階段僅在瀏覽器記憶體內預覽。<br /><strong>會員註冊・登入（正式上線時）</strong>：電子郵件、社群帳號識別碼（UID）、暱稱、個人頭像（若提供）、連線紀錄（IP 位址・裝置・瀏覽器・連線時間）。<br /><strong>⭐ 星星・邀請・收藏庫（正式上線時）</strong>：星星持有・獲得・使用紀錄，邀請代碼・關係，收藏庫儲存內容。<br /><strong>手相速配</strong>：自己與對方的手相照片（各於分析後立即刪除，不儲存）、手部選擇（左手・右手）與比較結果。<br /><strong>網頁推播通知（僅於開啟通知時）</strong>：瀏覽器推播訂閱端點網址、通知加密金鑰（p256dh・auth）、時區、希望通知時間、語言、裝置與瀏覽器資訊（User-Agent）、通知開關與發送紀錄。<br /><strong>導入付費付款後（串接 PG 後）</strong>：商品・金額、付款・退款紀錄（由付款代辦業者處理的資訊）。<br /><strong>聯絡詢問</strong>：電子郵件與詢問內容。</p><p>目前為正式上市前的免費預覽，不會收取任何付款。收藏庫・畫面設定・提醒設定<strong>僅儲存在您的瀏覽器（localStorage）</strong>（收藏庫僅解讀文字最多 50 則、照片 0 張）。正式上線後，登入資訊・⭐ 星星資訊與網頁推播訂閱資訊儲存在 Supabase；使用 AI 手相解讀時，手相照片會依下述第 4 點傳送至 Google Gemini Vision API，並於分析後立即銷毀。</p><h3>2. 個人資料的蒐集・利用目的</h3><p>產生並顯示 AI 手相解讀結果、手相速配比較、結果卡片・收藏庫功能、維持登入狀態與管理帳號、確認・獲得・使用星辰八字・星辰塔羅・星辰手相共用的 ⭐ 星星、提供朋友邀請功能、發送早晨手相提醒（開啟通知時）、回覆詢問、防止不當使用與邀請濫用、維持服務穩定及履行法令義務、導入付費付款後的付款與退款處理。</p><h3>3. 保存・利用期間及刪除</h3><p><strong>手相照片</strong>：於分析結束後立即銷毀，不儲存在伺服器。使用者按下「立即清除照片」或離開頁面時，亦會立即從記憶體刪除。<br /><strong>會員資訊・⭐ 星星・邀請紀錄</strong>：會員退會時將不延遲地銷毀。但依相關法令保存：契約・撤回申請紀錄 5 年，付款・商品供應紀錄 5 年，消費者申訴・爭議處理紀錄 3 年（電子商務法），網站訪問紀錄 3 個月（通訊秘密保護法）。<br /><strong>收藏庫・畫面設定等瀏覽器儲存值</strong>：透過畫面或清除瀏覽器網站資料即可立即刪除。<br /><strong>網頁推播訂閱資訊</strong>：於關閉通知時停止發送（停用），會員退會時該帳號的訂閱資訊將不延遲地一併刪除。清除瀏覽器網站資料也會解除瀏覽器端的訂閱。<br />傳送至 AI 的手相照片，本公司不另行保存。</p><h3>4. 第三方提供・委託處理・跨境傳輸</h3><p>除法令要求外，本公司不向第三方提供個人資料。為提供服務，委託處理並跨境傳輸予以下業者（HTTPS 加密傳輸）。<br /><strong>Supabase, Inc.</strong> — 登入認證、帳號・⭐ 星星資料庫、網頁推播訂閱資訊儲存・查詢 — 電子郵件・社群識別碼・暱稱・頭像・⭐ 星星・邀請紀錄、網頁推播訂閱資訊（推播端點・加密金鑰・時區・希望通知時間・語言・裝置資訊） — Supabase 資料中心所在國家（營運區域），至退會為止。<br /><strong>Google LLC（Gemini Vision API）</strong> — 手相照片 AI 分析 — 手相（手掌）照片、手部選擇（左手・右手） — 美國等 Google 資料中心所在國家，分析後立即銷毀・本公司不另行保存。<br /><strong>GitHub, Inc.（GitHub Pages）</strong> — 靜態網站代管 — 連線 IP・裝置・瀏覽器資訊 — 美國等 GitHub 資料中心所在國家。<br /><strong>Cloudflare, Inc.</strong> — 網域 DNS・CDN・安全（HTTPS）傳送 — 連線 IP・裝置・瀏覽器資訊 — 美國等 Cloudflare 資料中心所在國家。<br /><strong>瀏覽器推播服務（Google FCM、Apple、Mozilla、Microsoft 等）</strong> — 網頁推播通知發送（開啟通知時） — 推播訂閱端點・加密後的通知內容 — 各業者基礎設施所在國家、通知發送時點。</p><p>您可拒絕跨境傳輸，但此時手相照片分析功能（AI 手相解讀、手相速配等）可能受限。不傳送手相照片的免費內容（如今日手相能量）仍可繼續使用。選擇 Google・Kakao 登入時，各該業者會完成認證並向本公司提供電子郵件・識別碼・暱稱・頭像。</p><h3>5. AI 自動生成內容告知</h3><p>所有手相解讀皆非人工諮詢，而是<strong>由 AI 技術（Google Gemini Vision API 等）、傳統手相學詮釋與演算法自動生成的內容</strong>。不會逐篇由人工檢視，亦不保證正確性與完整性。僅供娛樂、自我省思與參考，不得作為醫療、法律、投資、財務等重大決定的依據。</p><h3>6. 收藏庫（localStorage）・Cookie 及網頁推播</h3><p><strong>收藏庫</strong>：僅將解讀文字儲存在您的裝置（localStorage），最多 50 則，<strong>不會儲存照片（照片儲存 0 張）</strong>。大字體・語言・今日手相類型・早晨提醒開關與時間設定亦儲存在裝置的 localStorage，可隨時刪除。<br /><strong>Cookie・廣告</strong>：目前不使用廣告 Cookie 或使用者追蹤工具。未來導入 Google AdSense 等第三方廣告時，將於本政策事先說明使用的 Cookie、第三方的處理方式及關閉個人化廣告的方法並取得同意。<br /><strong>網頁推播</strong>：目前不發送網頁推播通知，早晨手相提醒設定僅儲存在裝置的 localStorage，不會傳送至外部伺服器。正式上線後若導入網頁推播，將事先說明訂閱資訊的蒐集項目、發送服務及跨境傳輸並取得同意。</p><h3>7. 使用者的權利及刪除申請方式</h3><p>使用者可隨時查閱・更正・刪除自己的個人資料或請求停止處理。手相照片於按下畫面的「立即清除照片」或離開頁面時立即刪除；收藏庫可直接用畫面的「刪除」或清除瀏覽器網站資料刪除。會員退會（刪除帳號・個人資料）或查閱・更正・停止處理申請，請寄至 <a href=\"mailto:help.bbstudio@gmail.com\">help.bbstudio@gmail.com</a> 或 <a href=\"mailto:bbsaju.help@gmail.com\">bbsaju.help@gmail.com</a>；本公司在確認身分後於<strong>營業日基準不延遲地</strong>處理並告知結果。個人資料侵害申訴可洽個人資料侵害申訴中心（privacy.kisa.or.kr），爭議調解可洽個人資料爭議調解委員會（kopico.go.kr）。</p><h3>8. 未滿 14 歲兒童的個人資料保護</h3><p>本公司不會刻意蒐集未滿 14 歲兒童的個人資料。未滿 14 歲兒童註冊會員須取得法定代理人同意，法定代理人得請求查閱・更正・刪除・停止處理兒童的個人資料。本公司知悉已蒐集兒童個人資料時，將不延遲地銷毀。</p><h3>9. 個人資料安全措施</h3><p>本公司最小化管理員存取權限、HTTPS 加密傳輸、以 Supabase 列層級安全（RLS）控管存取，並定期進行安全檢查。手相照片不儲存在伺服器並於分析後立即從記憶體刪除；網頁推播訂閱資訊以 RLS 控管，僅本人列可存取，會員退會時自動刪除。本公司保管並檢視個人資料處理系統的存取紀錄，以防範竄改與外洩。</p><h3>10. 個人資料保護負責人及客服中心</h3><p>營運：<strong>별별스튜디오</strong>（星辰工作室） · 代表人及個人資料保護負責人：박희경（Park Hee-kyung） · 商業登記號碼：882-25-02271 · 地址：仁川廣域市延壽區鸚哥蓋路262 東慶廣場 801室/802室 · 客服中心：<a href=\"tel:+821080829466\">+82-10-8082-9466</a> · <a href=\"mailto:help.bbstudio@gmail.com\">help.bbstudio@gmail.com</a>、<a href=\"mailto:bbsaju.help@gmail.com\">bbsaju.help@gmail.com</a>。通訊販售業申報號碼將於核發後立即記載於本頁面。</p><h3>11. 生效日及變更公告</h3><p>本政策自 2026 年 12 月 27 日起生效。本政策可能因服務功能或相關法令變更而修訂，修訂時將公告於本頁面。若變更對使用者權利有重大影響，將於生效日至少 7 日前（重大變更為 30 日前）公告。</p>",
       "sheetInviteTitle": "分享星星",
       "sheetInviteBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">🎁</span><h3>把星星分享給朋友吧</h3><p>朋友透過我的連結進入時，<strong>雙方各得 ⭐ 星星 1 顆</strong>。邀請的一方最多可獲得 5 顆。</p></div><button class=\"btn primary\" type=\"button\" disabled>製作邀請連結（正式上線時）</button><p class=\"sheet-small\">登入開放後就能馬上使用。</p>",
-      "installHeroTitle": "把星辰手相加到主畫面", "installNowBtn": "📲 立即加入", "installNowNote": "按一下就能加到主畫面。", "toastInstalled": "✅ 已加入主畫面！", "installInAppTitle": "目前在 App 內的預覽視窗開啟", "installInAppDesc": "點右上角 ⋮ →「在 Chrome 中開啟」，再加入到主畫面即可。", "installOpenChrome": "在 Chrome 中開啟",
-      "sheetInstallTitle": "加到主畫面",
-      "sheetInstallBody": "<div class=\"install-steps\"><h4>Android（Chrome）</h4><ol><li>點右上角的 <strong>⋮</strong> 選單。</li><li>選擇 <strong>加到主畫面</strong> 或 <strong>安裝應用程式</strong>。</li><li>確認名稱後按 <strong>新增</strong> 就完成了！</li></ol></div><div class=\"install-steps\"><h4>iPhone（Safari）</h4><ol><li>點下方的 <strong>分享</strong> 按鈕。</li><li>選擇 <strong>加到主畫面</strong>。</li><li>按右上角的 <strong>新增</strong> 就完成了！</li></ol></div><p class=\"sheet-small\">翡翠色調的金色手掌圖示會出現在主畫面上。</p>",
+      "installHeroTitle": "安裝到手機主畫面", "installNowBtn": "📲 立即安裝", "installNowNote": "按下下方按鈕，就會立刻跳出安裝視窗。", "toastInstalled": "✅ 已安裝到主畫面！", "installInAppTitle": "在 App 內無法直接安裝", "installInAppDesc": "目前所在的 App（KakaoTalk、Instagram 等內建瀏覽器）不允許加入主畫面。用 Chrome 開啟就能一鍵安裝。", "installOpenChrome": "用 Chrome 開啟 →", "installInAppTip": "按下按鈕仍沒開啟 Chrome 時，請點右上角「⋮」→「以其他瀏覽器開啟」→ 選擇 Chrome。", "installConfirm": "確認",
+      "sheetInstallTitle": "📲 安裝到手機主畫面",
+      "sheetInstallBody": "",
       "sheetOk": "確認",
       "deep": {
         "eyebrow": "✨ 看得更深",
@@ -4737,7 +4801,16 @@
         '</button>' +
       '</div>' +
       dailyNotifyHtml(t.daily, loadDailyNotify()) +
-      '<button class="home-add-btn" type="button" data-sheet="install">' + esc(t.installBtn) + '</button>';
+      ((isStandaloneMode() || installAccepted)
+        ? ''
+        : '<button class="home-install-pill" id="homeInstallBtn" type="button" aria-label="' + esc(t.installBtn) + '">' +
+            '<span class="home-install-pill-ico" aria-hidden="true">📲</span>' +
+            '<span class="home-install-pill-copy">' +
+              '<span class="home-install-pill-title">' + esc(t.installTitle) + '</span>' +
+              '<span class="home-install-pill-sub">' + esc(t.installSub) + '</span>' +
+            '</span>' +
+            '<span class="home-install-pill-go" aria-hidden="true">›</span>' +
+          '</button>');
     bindDailyNotify(t.daily);
   }
 
@@ -7086,9 +7159,10 @@
     toastTimer = window.setTimeout(function () { el.hidden = true; }, 2400);
   }
 
-  /* ---------------- PWA 홈 화면에 추가 (beforeinstallprompt · Android Chrome intent) ---------------- */
+  /* ---------------- PWA 홈 화면에 앱으로 설치 (2026-12-28 개편 · beforeinstallprompt · Android Chrome intent) ---------------- */
   var deferredInstallPrompt = null;
   var installSheetOpen = false;
+  var installAccepted = false;   // 방금 설치를 수락(accepted · appinstalled) → 홈 버튼 자동 숨김
   var CHROME_INTENT = 'intent://songeum.bbsaju.com/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fsongeum.bbsaju.com%2F;end';
 
   function isStandaloneMode() {
@@ -7096,42 +7170,84 @@
       return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
     } catch (e) { return false; }
   }
+  function isIOSMobile() {
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  }
   function isAndroidMobile() { return /Android/i.test(navigator.userAgent || ''); }
   function isInAppBrowser() { return /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|Twitter|WebView|; wv\)/i.test(navigator.userAgent || ''); }
+  function installPlatform() {
+    if (isIOSMobile()) return 'ios';
+    if (isAndroidMobile()) return isInAppBrowser() ? 'intent' : 'android';
+    return 'desktop';
+  }
+  function hideHomeInstallBtn() {
+    var b = document.getElementById('homeInstallBtn');
+    if (b) b.hidden = true;
+  }
 
   function installSheetHtml() {
     var t = T[state.lang];
-    var hero = '<div class="sheet-hero"><span class="sheet-emoji">📲</span><h3>' + esc(t.installHeroTitle) + '</h3></div>';
-    var extra = '';
-    if (deferredInstallPrompt) {
-      extra = '<button class="install-now-btn" id="installNowBtn" type="button">' + esc(t.installNowBtn) + '</button>' +
+    var plat = installPlatform();
+    var inApp = isInAppBrowser();
+    var html = '';
+    if (deferredInstallPrompt && plat !== 'intent') {
+      html += '<button class="install-now-btn" id="installNowBtn" type="button">' + esc(t.installNowBtn) + '</button>' +
               '<p class="install-now-note">' + esc(t.installNowNote) + '</p>';
-    } else if (isAndroidMobile() && (isInAppBrowser() || isStandaloneMode())) {
-      extra = '<div class="install-steps install-inapp" id="installInAppBox"><h4>' + esc(t.installInAppTitle) + '</h4><p>' + esc(t.installInAppDesc) + '</p>' +
-              '<a class="install-now-btn" id="installOpenChrome" href="' + CHROME_INTENT + '">' + esc(t.installOpenChrome) + '</a></div>';
     }
-    return hero + extra + t.sheetInstallBody;
+    if (plat === 'intent') {
+      return html + '<div class="install-steps install-inapp" id="installInAppBox"><h4>' + esc(t.installInAppTitle) + '</h4><p>' + esc(t.installInAppDesc) + '</p>' +
+              '<a class="install-now-btn" id="installOpenChrome" href="' + CHROME_INTENT + '">' + esc(t.installOpenChrome) + '</a>' +
+              '<p class="install-inapp-tip">' + esc(t.installInAppTip) + '</p></div>';
+    }
+    var label, s1, s2, note;
+    if (plat === 'ios') { label = t.guideIosTitle; s1 = t.guideIos1; s2 = t.guideIos2; note = inApp ? t.guideIosInApp : t.guideIosNote; }
+    else if (plat === 'desktop') { label = t.guideDesktopTitle; s1 = t.guideDesktop1; s2 = t.guideDesktop2; note = t.guideDesktopNote; }
+    else { label = t.guideAndroidTitle; s1 = t.guideAndroid1; s2 = t.guideAndroid2; note = t.guideAndroidNote; }
+    html += '<div class="install-guide-head"><span class="install-guide-ico" aria-hidden="true">📲</span><span class="install-guide-label">' + esc(label) + '</span></div>' +
+            '<ol class="install-guide-steps">' +
+              '<li><b>1</b><span>' + esc(s1) + '</span></li>' +
+              '<li><b>2</b><span>' + esc(s2) + '</span></li>' +
+            '</ol>' +
+            '<p class="install-guide-note">' + esc(note) + '</p>';
+    return html;
   }
   function openInstallSheet() {
     var t = T[state.lang];
-    openSheetContent(t.sheetInstallTitle, installSheetHtml());
+    openSheetContent(t.sheetInstallTitle, '<p class="install-guide-desc">' + esc(t.installSheetDesc) + '</p>' + installSheetHtml() +
+      '<div class="install-guide-actions"><button class="btn primary install-confirm-btn" id="installConfirmBtn" type="button">' + esc(t.installConfirm || t.sheetOk) + '</button></div>');
     installSheetOpen = true;
     var btn = document.getElementById('installNowBtn');
     if (btn) btn.addEventListener('click', promiseInstall);
+    var cf = document.getElementById('installConfirmBtn');
+    if (cf) cf.addEventListener('click', closeSheet);
   }
   function promiseInstall() {
     var p = deferredInstallPrompt;
-    if (!p || typeof p.prompt !== 'function') return;
+    if (!p || typeof p.prompt !== 'function') { closeSheet(); openInstallSheet(); return; }
     deferredInstallPrompt = null;
     try {
       p.prompt();
       if (p.userChoice && typeof p.userChoice.then === 'function') {
         p.userChoice.then(function (c) {
-          if (c && c.outcome === 'accepted') { try { toast(T[state.lang].toastInstalled); } catch (e) {} }
+          if (c && c.outcome === 'accepted') {
+            installAccepted = true;
+            hideHomeInstallBtn();
+            try { toast(T[state.lang].toastInstalled); } catch (e) {}
+          }
         }).catch(function () {});
       }
     } catch (e) {}
     closeSheet();
+  }
+  // '📲 홈 화면에 앱으로 설치' 홈 필 카드 클릭 분기
+  //  1) beforeinstallprompt 준비됨 → 즉시 원탭 prompt() (accepted → 숨김 + 토스트 / dismissed → 유지)
+  //  2) iOS Safari · Android Chrome/Samsung Internet · PC → 2단계 안내 시트
+  //  3) Android 인앱 브라우저 → 크롬으로 열기 안내 시트
+  function handleInstallClick() {
+    if (isStandaloneMode() || installAccepted) return;
+    if (deferredInstallPrompt) { promiseInstall(); return; }
+    openInstallSheet();
   }
   try {
     window.addEventListener('beforeinstallprompt', function (e) {
@@ -7141,6 +7257,8 @@
     });
     window.addEventListener('appinstalled', function () {
       deferredInstallPrompt = null;
+      installAccepted = true;
+      hideHomeInstallBtn();
       try { toast(T[state.lang].toastInstalled); } catch (e) {}
       if (installSheetOpen) closeSheet();
     });
@@ -7413,8 +7531,14 @@
       if (!$('#sheetBackdrop').hidden) closeSheet();
     });
 
-    /* delegated clicks for data-go / data-sheet buttons across dynamic views */
+    /* delegated clicks for home install pill + data-go / data-sheet buttons across dynamic views */
     document.addEventListener('click', function (e) {
+      var inst = e.target && e.target.closest ? e.target.closest('#homeInstallBtn') : null;
+      if (inst) {
+        e.preventDefault();
+        handleInstallClick();
+        return;
+      }
       var tgt = e.target && e.target.closest ? e.target.closest('[data-go],[data-sheet]') : null;
       if (!tgt) return;
       if (tgt.hasAttribute('data-go')) {
@@ -7493,6 +7617,7 @@
     openDeepSheet: openDeepSheet,
     openPaySheet: openPaySheet,
     installSheetHtml: installSheetHtml,
-    installState: function () { return { ready: !!deferredInstallPrompt, standalone: isStandaloneMode(), inApp: isInAppBrowser() }; }
+    handleInstallClick: handleInstallClick,
+    installState: function () { return { ready: !!deferredInstallPrompt, standalone: isStandaloneMode(), inApp: isInAppBrowser(), accepted: installAccepted, platform: installPlatform() }; }
   };
 })();

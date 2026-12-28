@@ -30,8 +30,9 @@
  * - v30: `#2027 ↔ 내 손금` 연결 게이트 — 내 손금 풀이(메모리 state.result·state.lastResult 또는 보관함의 비-심층 손금 풀이)가 없으면 따뜻한 온보딩 게이트 카드(`🐑 2027 정미년 운 흐름` 배지 · `내 손금을 먼저 봐야 1년 운이 딱 맞아요` · 4선×연도 기운 설명 · `① 내 손금 보기(⭐ 별 1개) → ② 2027 12개월 매칭(⭐ 별 1개)` 흐름 알약 · 금색 주 CTA `✋ 내 손금 먼저 보기`(→ #palm) · 보조 링크 `👀 샘플 미리보기`(이번 방문 데모 12개월 풀이 펼침 · `데모 샘플 풀이` 배지 유지)) · 내 손금 풀이가 있으면 게이트를 건너뛰고 바로 12개월 운세 + 히어로 안 `✅ 내 손금(왼손 · 84점) 기준 매칭` 알약과 정직한 데모 문구 안내 · 4개 국어 KO·EN·JA·ZH · sw.js bbsongeum-shell-v30.
  * - v31: 사업자정보 반영 — 이용약관 15조·개인정보처리방침 10조에 사업자등록번호 `882-25-02271` · 사업장 주소(인천광역시 연수구 앵고개로 262, 801호/802호(동춘동, 동경프라자)) · 4개 국어 KO·EN·JA·ZH 반영(통신판매업신고번호는 발급 후 기재 예정 유지) · sw.js bbsongeum-shell-v31.
  * - v32: 고객센터 전화번호 `010-8082-9466`(EN/JA/ZH `+82-10-8082-9466`) 반영 — 이용약관 15조·개인정보처리방침 10조 4개 국어 KO·EN·JA·ZH · 앱 아이콘 v3(손 그림 66% 축소·중앙 정렬 → 66% 안전 원 안, 스쿼클/마스커블 무잘림 · icon-192/512·maskable·apple-touch·favicon·tab-palm 재생성 · 캐시버스터 `?v=3`) · sw.js bbsongeum-shell-v32.
+ * - v33: 📲 `홈 화면에 앱으로 설치` 필 카드 개편(민트 테마 · 2줄 라벨 · standalone/accepted 자동 숨김 · beforeinstallprompt 원탭 prompt — accepted 숨김+토스트 / dismissed 유지) · iOS·Android Chrome/Samsung Internet·PC 2단계 안내 시트 · 4개 국어 KO·EN·JA·ZH · sw.js bbsongeum-shell-v33.
  */
-var CACHE = 'bbsongeum-shell-v32';
+var CACHE = 'bbsongeum-shell-v33';
 var SHELL = [
   './',
   './index.html',
