@@ -1392,6 +1392,9 @@ html.large-text .row2 { grid-template-columns: minmax(0, 1fr); }
 .sheet-emoji { display: block; font-size: 2.3rem; margin-bottom: 6px; }
 .sheet-hero h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .sheet-hero p { margin: 0 0 8px; font-size: 0.82rem; line-height: 1.65; }
+.invite-daily { display: flex; justify-content: center; margin: 6px 0 6px; }
+.invite-daily-badge { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #DDF2EA; border: 1.5px dashed rgba(15, 118, 110, 0.45); color: #0F5B52; font-size: 0.84rem; font-weight: 900; line-height: 1.4; }
+.invite-cond { margin: 0; font-size: 0.72rem; font-weight: 700; color: #4B6B64; line-height: 1.5; word-break: keep-all; }
 
 .sheet-hero-mini {
   display: flex;

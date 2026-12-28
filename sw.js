@@ -32,8 +32,9 @@
  * - v32: 고객센터 전화번호 `010-8082-9466`(EN/JA/ZH `+82-10-8082-9466`) 반영 — 이용약관 15조·개인정보처리방침 10조 4개 국어 KO·EN·JA·ZH · 앱 아이콘 v3(손 그림 66% 축소·중앙 정렬 → 66% 안전 원 안, 스쿼클/마스커블 무잘림 · icon-192/512·maskable·apple-touch·favicon·tab-palm 재생성 · 캐시버스터 `?v=3`) · sw.js bbsongeum-shell-v32.
  * - v33: 📲 `홈 화면에 앱으로 설치` 필 카드 개편(민트 테마 · 2줄 라벨 · standalone/accepted 자동 숨김 · beforeinstallprompt 원탭 prompt — accepted 숨김+토스트 / dismissed 유지) · iOS·Android Chrome/Samsung Internet·PC 2단계 안내 시트 · 4개 국어 KO·EN·JA·ZH · sw.js bbsongeum-shell-v33.
  * - v34: 📊 Google Analytics 4(GA4 · G-R2QB28SVJ1) 설치 — CSP에 googletagmanager 스크립트·google-analytics 수집 최소 허용 · 인라인 스크립트 불가라 로컬 `ga-init.js`로 초기화(셸 프리캐시 포함) · 개인정보처리방침 4개 국어 GA4 고지 반영 · sw.js bbsongeum-shell-v34.
+ * - v35: 🎁 친구초대 '하루 최대 3명' 개편 — 초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정(KST) 초기화 · 누적 제한 없음 · 홈 카드·시트 4개 국어 문구·약관(무상 지급 ⭐ 별) 반영.
  */
-var CACHE = 'bbsongeum-shell-v34';
+var CACHE = 'bbsongeum-shell-v35';
 var SHELL = [
   './',
   './index.html',
