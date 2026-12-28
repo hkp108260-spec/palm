@@ -26,9 +26,10 @@ python3 -m http.server 8765
 | `app.js` | 해시 라우터(`#home #palm #daily #result #archive #compat #2027`), **4개 국어(KO·EN·JA·ZH)**, 데모 콘텐츠, localStorage 보관함, 1080×1350 캔버스 결과 카드, **사진 품질 체크·선명도 보정·손금 유형 직접 고르기(v2)**, **오늘의 손금 운세·결제 예정 시트·4선 심층 분석 업셀(v3)** |
 | `manifest.webmanifest` | PWA 매니페스트 (theme `#0B3B36`, standalone, 아이콘 4종) — 이름 `별별손금 — 정밀 손금 풀이` |
 | `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v17`, https에서만 등록) |
-| `icons/icon-192-v2.png` · `icon-512-v2.png` | 앱 아이콘 v2 (딥 에메랄드 → 틸 그라디언트 + 황금 열린 손바닥 + 별 스파클) |
-| `icons/apple-touch-icon-v2.png` · `favicon.png` | 180×180 터치 아이콘, 192×192 파비콘 |
-| `icons/icon-maskable-192-v2.png` · `icon-maskable-512-v2.png` | 마스커블용(안전 영역 확보된 풀블리드) |
+| `icons/icon-192-v2.png` · `icon-512-v2.png` | 앱 아이콘 v3 (딥 에메랄드 → 틸 그라디언트 + 황금 열린 손바닥 + 별 스파클 · 손 그림 66% 축소·중앙 정렬 → 66% 안전 원 안 · 2026-12-28) |
+| `icons/apple-touch-icon-v2.png` · `favicon.png` | 180×180 터치 아이콘, 192×192 파비콘 (아이콘 v3에서 생성) |
+| `icons/icon-maskable-192-v2.png` · `icon-maskable-512-v2.png` | 마스커블용(같은 v3 아트가 66% 안전 원 안에 들어가 스쿼클/원 마스크에서 무잘림) |
+| `icons/tab-palm.png` | 헤더 3탭용 64×64 아이콘 (v3에서 64px로 축소) |
 | `README.md` | 이 문서 |
 
 ## 구현된 기능

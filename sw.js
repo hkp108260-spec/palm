@@ -29,21 +29,22 @@
  * - v29: `4선 심층 분석` 바텀시트 안에 `🗂️ 보관함에 저장` 버튼 추가(4개 국어 KO·EN·JA·ZH · 글자만 저장·사진 저장 0 · 저장 후 `✓ 보관함에 저장됨` 상태 · 시트 안에서 바로 토스트) · 내 보관함에 심층 전용 항목(`심층 · 생명선` / `4선 전체 심층` 골드·세이지 배지, 날짜·사진 저장 0 표시)으로 렌더 · `다시 보기` 탭 시 잠금 해제된 전체 심층 풀이 시트를 바로 열기(뒤로가기 1번이면 보관함으로 복귀 · 다음 선 이동도 열린 상태 유지 · 현재 언어로 자동 번역) · sw.js bbsongeum-shell-v29.
  * - v30: `#2027 ↔ 내 손금` 연결 게이트 — 내 손금 풀이(메모리 state.result·state.lastResult 또는 보관함의 비-심층 손금 풀이)가 없으면 따뜻한 온보딩 게이트 카드(`🐑 2027 정미년 운 흐름` 배지 · `내 손금을 먼저 봐야 1년 운이 딱 맞아요` · 4선×연도 기운 설명 · `① 내 손금 보기(⭐ 별 1개) → ② 2027 12개월 매칭(⭐ 별 1개)` 흐름 알약 · 금색 주 CTA `✋ 내 손금 먼저 보기`(→ #palm) · 보조 링크 `👀 샘플 미리보기`(이번 방문 데모 12개월 풀이 펼침 · `데모 샘플 풀이` 배지 유지)) · 내 손금 풀이가 있으면 게이트를 건너뛰고 바로 12개월 운세 + 히어로 안 `✅ 내 손금(왼손 · 84점) 기준 매칭` 알약과 정직한 데모 문구 안내 · 4개 국어 KO·EN·JA·ZH · sw.js bbsongeum-shell-v30.
  * - v31: 사업자정보 반영 — 이용약관 15조·개인정보처리방침 10조에 사업자등록번호 `882-25-02271` · 사업장 주소(인천광역시 연수구 앵고개로 262, 801호/802호(동춘동, 동경프라자)) · 4개 국어 KO·EN·JA·ZH 반영(통신판매업신고번호는 발급 후 기재 예정 유지) · sw.js bbsongeum-shell-v31.
+ * - v32: 고객센터 전화번호 `010-8082-9466`(EN/JA/ZH `+82-10-8082-9466`) 반영 — 이용약관 15조·개인정보처리방침 10조 4개 국어 KO·EN·JA·ZH · 앱 아이콘 v3(손 그림 66% 축소·중앙 정렬 → 66% 안전 원 안, 스쿼클/마스커블 무잘림 · icon-192/512·maskable·apple-touch·favicon·tab-palm 재생성 · 캐시버스터 `?v=3`) · sw.js bbsongeum-shell-v32.
  */
-var CACHE = 'bbsongeum-shell-v31';
+var CACHE = 'bbsongeum-shell-v32';
 var SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
-  './favicon.png',
-  './icons/icon-192-v2.png',
-  './icons/icon-512-v2.png',
-  './icons/apple-touch-icon-v2.png',
+  './favicon.png?v=4',
+  './icons/icon-192-v2.png?v=3',
+  './icons/icon-512-v2.png?v=3',
+  './icons/apple-touch-icon-v2.png?v=3',
   './icons/tab-saju.png',
   './icons/tab-tarot.png',
-  './icons/tab-palm.png'
+  './icons/tab-palm.png?v=3'
 ];
 var NETWORK_TIMEOUT_MS = 4000;
 var TIMEOUT = '__BBS_TIMEOUT__';
