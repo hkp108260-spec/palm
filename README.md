@@ -25,7 +25,8 @@ python3 -m http.server 8765
 | `app.js` (v4) | 4선 심층 분석 6섹션(핵심 훅 2줄 · 시기별 흐름 3 · 강점 TOP 3 · 함정 패턴 2 · 실전 체크리스트 3 · 다음 선 연결 카드) + `styles.css` v4 (`.ds-hook`·`.ds-sec`·`.ds-next`·잠금 320px 미리보기) |
 | `app.js` | 해시 라우터(`#home #palm #daily #result #archive #compat #2027`), **4개 국어(KO·EN·JA·ZH)**, 데모 콘텐츠, localStorage 보관함, 1080×1350 캔버스 결과 카드, **사진 품질 체크·선명도 보정·손금 유형 직접 고르기(v2)**, **오늘의 손금 운세·결제 예정 시트·4선 심층 분석 업셀(v3)** |
 | `manifest.webmanifest` | PWA 매니페스트 (theme `#0B3B36`, standalone, 아이콘 4종) — 이름 `별별손금 — 정밀 손금 풀이` |
-| `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v17`, https에서만 등록) |
+| `sw.js` | 오프라인 앱 셸 캐시 서비스 워커 (network-first, 캐시 `bbsongeum-shell-v34`, https에서만 등록 · `ga-init.js` 셸 프리캐시) |
+| `ga-init.js` | Google Analytics 4(GA4 · `G-R2QB28SVJ1`) 초기화 — CSP 인라인 스크립트 금지 대응 로컬 파일. 개인식별 정보·손금 사진·입력값 전송 없음 |
 | `icons/icon-192-v2.png` · `icon-512-v2.png` | 앱 아이콘 v3 (딥 에메랄드 → 틸 그라디언트 + 황금 열린 손바닥 + 별 스파클 · 손 그림 66% 축소·중앙 정렬 → 66% 안전 원 안 · 2026-12-28) |
 | `icons/apple-touch-icon-v2.png` · `favicon.png` | 180×180 터치 아이콘, 192×192 파비콘 (아이콘 v3에서 생성) |
 | `icons/icon-maskable-192-v2.png` · `icon-maskable-512-v2.png` | 마스커블용(같은 v3 아트가 66% 안전 원 안에 들어가 스쿼클/원 마스크에서 무잘림) |
@@ -78,7 +79,7 @@ python3 -m http.server 8765
 
 - **얼굴 사진 안 받음** — 손금(손바닥) 사진만 받습니다. 화면 어디에도 얼굴 사진 입력 경로가 없습니다.
 - 선택한 손금 사진은 `URL.createObjectURL`로 **메모리에서만** 미리보기. 서버 전송·저장 없음.
-- 품질 점검·선명도 보정도 **브라우저 메모리 `<canvas>` 안에서만** 계산합니다(최대 200px 품질용 사본 / 720px 보정용 사본). 외부 전송 0건이며 CSP `connect-src 'none'` 그대로입니다.
+- 품질 점검·선명도 보정도 **브라우저 메모리 `<canvas>` 안에서만** 계산합니다(최대 200px 품질용 사본 / 720px 보정용 사본). 분석을 위한 외부 전송은 0건이며, 사이트 방문 통계용 GA4(Google 애널리틱스 · 2026-12-28 · v34)만 예외입니다(손금 사진·입력값은 전송하지 않음 · CSP는 GA4 스크립트·수집 도메인만 최소 허용).
 - 분석이 끝나는 즉시 `clearPhoto()`가 상태·DOM(`<img>`·`<canvas>`)·blob URL을 모두 제거합니다. 결과 화면과 보관함에는 사진이 남지 않습니다.
 - 결과 카드는 사진을 읽지 않고 텍스트 필드만으로 그립니다.
 - 보관함에는 풀이 JSON만 저장하며 `blob:`/`data:image` 문자열이 섞이지 않습니다.

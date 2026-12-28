@@ -31,13 +31,15 @@
  * - v31: 사업자정보 반영 — 이용약관 15조·개인정보처리방침 10조에 사업자등록번호 `882-25-02271` · 사업장 주소(인천광역시 연수구 앵고개로 262, 801호/802호(동춘동, 동경프라자)) · 4개 국어 KO·EN·JA·ZH 반영(통신판매업신고번호는 발급 후 기재 예정 유지) · sw.js bbsongeum-shell-v31.
  * - v32: 고객센터 전화번호 `010-8082-9466`(EN/JA/ZH `+82-10-8082-9466`) 반영 — 이용약관 15조·개인정보처리방침 10조 4개 국어 KO·EN·JA·ZH · 앱 아이콘 v3(손 그림 66% 축소·중앙 정렬 → 66% 안전 원 안, 스쿼클/마스커블 무잘림 · icon-192/512·maskable·apple-touch·favicon·tab-palm 재생성 · 캐시버스터 `?v=3`) · sw.js bbsongeum-shell-v32.
  * - v33: 📲 `홈 화면에 앱으로 설치` 필 카드 개편(민트 테마 · 2줄 라벨 · standalone/accepted 자동 숨김 · beforeinstallprompt 원탭 prompt — accepted 숨김+토스트 / dismissed 유지) · iOS·Android Chrome/Samsung Internet·PC 2단계 안내 시트 · 4개 국어 KO·EN·JA·ZH · sw.js bbsongeum-shell-v33.
+ * - v34: 📊 Google Analytics 4(GA4 · G-R2QB28SVJ1) 설치 — CSP에 googletagmanager 스크립트·google-analytics 수집 최소 허용 · 인라인 스크립트 불가라 로컬 `ga-init.js`로 초기화(셸 프리캐시 포함) · 개인정보처리방침 4개 국어 GA4 고지 반영 · sw.js bbsongeum-shell-v34.
  */
-var CACHE = 'bbsongeum-shell-v33';
+var CACHE = 'bbsongeum-shell-v34';
 var SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './ga-init.js',
   './manifest.webmanifest',
   './favicon.png?v=4',
   './icons/icon-192-v2.png?v=3',
