@@ -163,9 +163,11 @@
       tagCompat: '⭐ 별 2개 · 1,900원',
       tagY2027: '⭐ 별 1개 · 990원',
       archiveTitle: '내 보관함',
+      archiveCountFmt: '{n}개',
+      archiveHomeSub: '저장한 손금 풀이 · 사진은 저장 안 해요',
       archiveDesc: function (n) { return n > 0 ? '저장한 풀이 ' + n + '개 · 사진은 저장 안 해요' : '저장한 풀이를 여기서 다시 볼 수 있어요'; },
       inviteTitle: '별 나눠주기',
-      inviteDesc: '친구 1명마다 둘 다 ⭐ 별 1개 · 하루 최대 3명',
+      inviteDesc: '친구 1명당 둘 다 ⭐ 별 1개! · 하루 최대 3명',
       inviteBadge: '정식 오픈 시',
       installTitle: '홈 화면에 앱으로 설치',
       installSub: '메뉴 찾을 필요 없이 한 번에 바로 열기',
@@ -188,7 +190,9 @@
       footerTerms: '이용약관',
       footerPrivacy: '개인정보처리방침',
       footerDisclaimer: '본 손금 풀이는 AI 기반 전통 해석 참고용 콘텐츠이며, 의학적·과학적 진단이 아닙니다.',
-      footerCopy: '© 2026 별별스튜디오 · 사진은 저장하지 않아요',
+      footerPrivacyNote: '손금 사진은 분석 직후 바로 삭제 · 저장하지 않아요',
+      footerContact: '문의 help.bbstudio@gmail.com',
+      footerCopy: '© 2026 별별손금 (songeum.bbsaju.com)',
       /* capture */
       palmEyebrow: '✋ 내 손금 정밀 풀이',
       palmCaptureH: '손바닥을 안내선에 맞춰 주세요',
@@ -915,9 +919,11 @@
       tagCompat: '⭐ 2 Stars · ₩1,900',
       tagY2027: '⭐ 1 Star · ₩990',
       archiveTitle: 'My Archive',
+      archiveCountFmt: '{n} saved',
+      archiveHomeSub: 'Saved palm readings · no photos saved',
       archiveDesc: function (n) { return n > 0 ? n + ' saved reading' + (n > 1 ? 's' : '') + ' · no photos' : 'Your saved readings come back here'; },
       inviteTitle: 'Share a Star',
-      inviteDesc: 'Both get ⭐ 1 Star per friend · max 3/day',
+      inviteDesc: '1 Star for both of you! · Max 3/day',
       inviteBadge: 'At launch',
       installTitle: 'Install App on Home Screen',
       installSub: 'Open in one tap — no app store needed',
@@ -939,7 +945,9 @@
       footerTerms: 'Terms of Use',
       footerPrivacy: 'Privacy Policy',
       footerDisclaimer: 'This palm reading is AI-generated reference content based on traditional interpretation, not medical or scientific advice.',
-      footerCopy: '© 2026 Byeolbyeol Studio · We never store your photos',
+      footerPrivacyNote: 'Palm photos are deleted right after analysis — never stored',
+      footerContact: 'Contact help.bbstudio@gmail.com',
+      footerCopy: '© 2026 Byeolbyeol Palm (songeum.bbsaju.com)',
       palmEyebrow: '✋ My Precision Palm Reading',
       palmCaptureH: 'Fit your palm inside the guide',
       palmCaptureSub: 'Open your hand so the lines show clearly',
@@ -1659,9 +1667,11 @@
       "tagCompat": "⭐ 星2個 · 1,900ウォン",
       "tagY2027": "⭐ 星1個 · 990ウォン",
       "archiveTitle": "保存ボックス",
+      "archiveCountFmt": "{n}件",
+      "archiveHomeSub": "保存した手相鑑定 · 写真は保存しません",
       "archiveDesc": function (n) { return n > 0 ? '保存した鑑定 ' + n + '件 · 写真は保存しません' : '保存した鑑定はここでいつでも読み返せます'; },
       "inviteTitle": "星をシェア",
-      "inviteDesc": "友だち1人につき二人とも ⭐ 星1個 · 1日最大3人",
+      "inviteDesc": "1人ごとに両方 ⭐ 星1個！ · 1日最大3人",
       "inviteBadge": "正式オープン時",
       "installTitle": "ホーム画面にアプリを追加",
       "installSub": "ストア不要・ワンタップですぐ開けます",
@@ -1683,7 +1693,9 @@
       "footerTerms": "利用規約",
       "footerPrivacy": "プライバシーポリシー",
       "footerDisclaimer": "本手相鑑定はAIを活用した伝統解釈ベースの参考コンテンツであり、医学的・科学的な診断ではありません。",
-      "footerCopy": "© 2026 星々スタジオ · 写真は保存しません",
+      "footerPrivacyNote": "手相写真は分析後すぐに削除 · 保存しません",
+      "footerContact": "お問い合わせ help.bbstudio@gmail.com",
+      "footerCopy": "© 2026 星々手相 (songeum.bbsaju.com)",
       "palmEyebrow": "✋ 自分の手相を精密鑑定",
       "palmCaptureH": "手のひらをガイドに合わせてください",
       "palmCaptureSub": "手相の線がよく見えるように手を広げてください",
@@ -2568,9 +2580,11 @@
       "tagCompat": "⭐ 星星 2 顆 · 1,900 韓元",
       "tagY2027": "⭐ 星星 1 顆 · 990 韓元",
       "archiveTitle": "我的收藏庫",
+      "archiveCountFmt": "{n}篇",
+      "archiveHomeSub": "已儲存的手相解讀 · 不儲存照片",
       "archiveDesc": function (n) { return n > 0 ? '已儲存的解讀 ' + n + ' 則 · 不儲存照片' : '已儲存的解讀可以在這裡再看一次'; },
       "inviteTitle": "分享星星",
-      "inviteDesc": "每邀請 1 位朋友雙方各得 ⭐ 星星 1 顆 · 每天最多3位",
+      "inviteDesc": "每邀1位雙方各得 ⭐ 1顆星！ · 每天最多3位",
       "inviteBadge": "正式上線時",
       "installTitle": "安裝到手機主畫面",
       "installSub": "免下載商店，一點就能直接打開",
@@ -2592,7 +2606,9 @@
       "footerTerms": "服務條款",
       "footerPrivacy": "隱私權政策",
       "footerDisclaimer": "本手相解讀為基於 AI 的傳統詮釋參考內容，並非醫學或科學診斷。",
-      "footerCopy": "© 2026 星辰工作室 · 不儲存照片",
+      "footerPrivacyNote": "手相照片於分析後立即刪除 · 不儲存",
+      "footerContact": "聯絡 help.bbstudio@gmail.com",
+      "footerCopy": "© 2026 星辰手相 (songeum.bbsaju.com)",
       "palmEyebrow": "✋ 我的精密手相解讀",
       "palmCaptureH": "請把手心對準引導框",
       "palmCaptureSub": "把手張開，讓手相紋路看得更清楚",
@@ -4792,14 +4808,21 @@
 
   function renderFooter() {
     var t = T[state.lang];
+    /* 3개 앱(사주·타로·손금) 공통 푸터 순서 (2026-12-30):
+       면책·사진 안내 → ─── → 개인정보처리방침 · 이용약관 → 문의 help.bbstudio@gmail.com → © 2026 별별손금 (songeum.bbsaju.com)
+       (손금은 아직 가이드 페이지가 없어 링크 줄에는 개인정보처리방침 · 이용약관만 둔다) */
     $('#siteFooter').innerHTML =
-      '<div class="footer-links">' +
-      '<button class="link-btn" type="button" data-sheet="terms">' + esc(t.footerTerms) + '</button>' +
-      '<span aria-hidden="true">·</span>' +
-      '<button class="link-btn" type="button" data-sheet="privacy">' + esc(t.footerPrivacy) + '</button>' +
-      '</div>' +
       '<p class="footer-disclaimer">' + esc(t.footerDisclaimer) + '</p>' +
-      '<p class="footer-copy">' + esc(t.footerCopy) + '</p>';
+      '<p class="footer-privacy-note">' + esc(t.footerPrivacyNote) + '</p>' +
+      '<div class="footer-main">' +
+        '<div class="footer-links">' +
+          '<button class="link-btn" type="button" data-sheet="privacy">' + esc(t.footerPrivacy) + '</button>' +
+          '<span aria-hidden="true">·</span>' +
+          '<button class="link-btn" type="button" data-sheet="terms">' + esc(t.footerTerms) + '</button>' +
+        '</div>' +
+        '<p class="footer-contact"><a href="mailto:help.bbstudio@gmail.com">' + esc(t.footerContact) + '</a></p>' +
+        '<p class="footer-copy">' + esc(t.footerCopy) + '</p>' +
+      '</div>';
   }
 
   /* =========================================================
@@ -4842,12 +4865,12 @@
         '</button>' +
       '</div>' +
       '<div class="sec-list">' +
-        '<button class="sec-card" type="button" data-go="archive">' +
-          '<span class="s-icon" aria-hidden="true">🗂️</span>' +
-          '<span class="s-copy"><strong>' + esc(t.archiveTitle) + (n ? '<span class="s-badge mint">' + n + '</span>' : '') + '</strong><small>' + esc(t.archiveDesc(n)) + '</small></span>' +
+        '<button class="sec-card sec-archive" type="button" data-go="archive">' +
+          '<span class="s-icon" aria-hidden="true">📚</span>' +
+          '<span class="s-copy"><strong>' + esc(t.archiveTitle) + '<span class="s-badge mint">' + esc(String(t.archiveCountFmt || '{n}개').replace('{n}', String(n))) + '</span></strong><small>' + esc(t.archiveHomeSub) + '</small></span>' +
           '<span class="s-arrow" aria-hidden="true">→</span>' +
         '</button>' +
-        '<button class="sec-card rose" type="button" data-sheet="invite">' +
+        '<button class="sec-card sec-invite" type="button" data-sheet="invite">' +
           '<span class="s-icon" aria-hidden="true">🎁</span>' +
           '<span class="s-copy"><strong>' + esc(t.inviteTitle) + '<span class="s-badge">' + esc(t.inviteBadge) + '</span></strong><small>' + esc(t.inviteDesc) + '</small></span>' +
           '<span class="s-arrow" aria-hidden="true">→</span>' +
