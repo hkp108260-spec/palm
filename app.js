@@ -26,6 +26,58 @@
 
   var VIEWS = ['home', 'palm', 'daily', 'result', 'archive', 'compat', '2027'];
 
+  /* 🌐 언어 초기화 우선순위: ① URL ?lang= ② 저장된 선택(localStorage) ③ 브라우저 언어(첫 방문) ④ ko */
+  function normalizeLangValue(v) {
+    var s = String(v == null ? '' : v).trim().toLowerCase().replace(/_/g, '-');
+    if (!s) return '';
+    var base = s.split('-')[0];
+    if (base === 'zh') return 'zh';
+    if (base === 'ko' || base === 'ja' || base === 'en') return base;
+    return '';
+  }
+  function detectBrowserLang() {
+    var list = [];
+    try {
+      if (navigator && navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages);
+      else if (navigator && navigator.language) list = [navigator.language];
+    } catch (e) {}
+    if (!list.length) return 'ko';
+    for (var i = 0; i < list.length; i++) {
+      var m = normalizeLangValue(list[i]);
+      if (m) return m;
+    }
+    return 'en';
+  }
+  function resolveBootLang() {
+    var urlLang = '';
+    try { urlLang = normalizeLangValue(new URLSearchParams(window.location.search).get('lang')); } catch (e) {}
+    if (urlLang && LANGS.indexOf(urlLang) !== -1) return urlLang;
+    var saved = '';
+    try { saved = normalizeLangValue(localStorage.getItem(LS.lang)); } catch (e) {}
+    if (saved && LANGS.indexOf(saved) !== -1) return saved;
+    return detectBrowserLang();
+  }
+  /* 🌐 다른 별별 앱으로 이동할 때 현재 언어를 ?lang= 로 이어 준다 (ko 는 기본값이라 생략) */
+  function sisterLangQuery() {
+    return (state.lang && state.lang !== 'ko') ? ('?lang=' + encodeURIComponent(state.lang)) : '';
+  }
+  function syncSisterLinks() {
+    var q = sisterLangQuery();
+    var s1 = document.getElementById('sib1');
+    if (s1) s1.setAttribute('href', 'https://bbsaju.com' + q);
+    var s2 = document.getElementById('sib2');
+    if (s2) s2.setAttribute('href', 'https://tarot.bbsaju.com' + q);
+  }
+  /* 사용자가 언어 메뉴에서 직접 바꾸면 주소의 ?lang= 는 치운다(다른 쿼리·해시는 유지) */
+  function dropUrlLangParam() {
+    try {
+      var u = new URL(window.location.href);
+      if (!u.searchParams.has('lang')) return;
+      u.searchParams.delete('lang');
+      window.history.replaceState(window.history.state, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch (e) {}
+  }
+
   var state = {
     lang: 'ko',
     large: false,
@@ -4728,6 +4780,7 @@
     var sib1Lbl = $('#sib1Label'), sib2Lbl = $('#sib2Label');
     if (sib1Lbl) sib1Lbl.textContent = t.sib1;
     if (sib2Lbl) sib2Lbl.textContent = t.sib2;
+    syncSisterLinks();
     var bigIco = $('#topBigIco'); if (bigIco) bigIco.textContent = BIG_ICO[state.lang] || '가+';
     var bigLbl = $('#topBigLabel'); if (bigLbl) bigLbl.textContent = t.bigTitle;
     var bigBtn = $('#topBigBtn'); if (bigBtn) bigBtn.setAttribute('aria-label', t.bigAria);
@@ -7489,11 +7542,9 @@
      INIT
      ========================================================= */
   function init() {
-    try {
-      var savedLang = localStorage.getItem(LS.lang);
-      state.lang = LANGS.indexOf(savedLang) !== -1 ? savedLang : 'ko';
-      state.large = localStorage.getItem(LS.large) === '1';
-    } catch (e) {}
+    state.lang = resolveBootLang();
+    try { localStorage.setItem(LS.lang, state.lang); } catch (e) {}
+    try { state.large = localStorage.getItem(LS.large) === '1'; } catch (e) {}
     document.documentElement.classList.toggle('large-text', state.large);
     document.documentElement.lang = T[state.lang].htmlLang;
 
@@ -7517,6 +7568,7 @@
         btn.addEventListener('click', function (e) {
           if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
           applyLang(btn.getAttribute('data-lang'));
+          dropUrlLangParam();
         });
       });
     }
