@@ -36,8 +36,9 @@
  * - v36: 🏷️ '데모 / Demo / デモ / 示範' 문구 전체 정리 — 별별사주와 같은 `출시 전 무료 미리보기`(EN Pre-launch free preview · JA リリース前の無料プレビュー · ZH 上市前免費預覽) 톤으로 4개 국어 통일(가격 배지·촬영 안내·분석 중·결과 칩·2027 게이트·궁합·4선 심층 시트·로그인 시트·약관 제5조·개인정보처리방침 4개 국어) · 정식 오픈 시 Gemini Vision AI 안내 등 사실 고지는 유지 · sw.js bbsongeum-shell-v36.
  * - v37: 📊 익명 방문 카운터(visit-beacon.js) 추가 — 페이지 열림 1회 익명 방문 1건을 별별스튜디오 Supabase record_visit RPC 로 전송(개인정보 없음 · 하루마다 바뀌는 무작위 키 bb_vk_d · 실패해도 조용히 무시) · 셸 프리캐시에 visit-beacon.js 포함 · CSP connect-src 에 supabase.co 허용 · sw.js bbsongeum-shell-v37.
  * - v38: 🌐 언어 자동감지·?lang= 우선 적용 — 첫 방문 브라우저 언어(ko/ja/zh→해당 언어 · 그 외→en) · URL ?lang=(ko/en/ja/zh/zh-Hant/zh-TW/zh-HK/zh-MO, zh*→繁體中文) 최우선·localStorage 저장 · 상단 탭 교차 링크에 현재 언어 ?lang= 유지 · visit-beacon p_lang 반영(URL ?lang= 우선) · 셸 프리캐시 visit-beacon.js?v=2 · sw.js bbsongeum-shell-v38.
+ * - v39: 🌍 언어별 공유 버튼·뒤로가기·로그인 정리 (2026-12-30) — 별 나눠주기 초대 시트에 내 초대 코드·링크 카드와 언어별 공유 버튼(ko KakaoTalk·Naver·SMS / en WhatsApp·Telegram·X / ja LINE·X·SMS / zh LINE·WhatsApp·FB + Copy·More, 5개) 추가 · 시트가 열린 채 언어를 바꾸면 새 언어로 다시 그림 · EN/JA/ZH 로그인(미리보기)에서 Kakao 칩 제거 · (뒤로가기로 시트 닫기는 v26 History 라우터 유지) · sw.js bbsongeum-shell-v39.
  */
-var CACHE = 'bbsongeum-shell-v38';
+var CACHE = 'bbsongeum-shell-v39';
 var SHELL = [
   './',
   './index.html',

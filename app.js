@@ -1375,7 +1375,7 @@
         groundNote: 'A reference reading that layers traditional heavenly-stem and earthly-branch energy over your four palm lines.'
       },
       sheetLoginTitle: 'Sign in',
-      sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>Connected at official launch</h3><p>One <strong>Byeolbyeol account</strong> signs you in to Byeolbyeol Saju, Byeolbyeol Tarot and Byeolbyeol Palm. This is a pre-launch free preview, so every menu works without signing in.</p></div><div class="auth-chips"><span>G Google</span><span>💬 Kakao</span><span>✉️ Email</span></div><p class="sheet-small">At launch this connects through Supabase auth, and the ⭐ Star wallet is shared by all three apps.</p>',
+      sheetLoginBody: '<div class="sheet-hero"><span class="sheet-emoji">✨</span><h3>Connected at official launch</h3><p>One <strong>Byeolbyeol account</strong> signs you in to Byeolbyeol Saju, Byeolbyeol Tarot and Byeolbyeol Palm. This is a pre-launch free preview, so every menu works without signing in.</p></div><div class="auth-chips"><span>G Google</span><span>✉️ Email</span></div><p class="sheet-small">At launch this connects through Supabase auth, and the ⭐ Star wallet is shared by all three apps.</p>',
       sheetTermsTitle: 'Terms of Use',
       sheetTermsBody: '<p class="legal-updated">Effective: December 27, 2026</p><p>These terms set the conditions and procedures for using Byeolbyeol Palm (the "Service", <a href="https://songeum.bbsaju.com" target="_blank" rel="noopener">https://songeum.bbsaju.com</a>), operated by <strong>Byeolbyeol Studio</strong> (the "Company"), and the rights, duties and liabilities between the Company and users. Byeolbyeol Palm shares one sign-in account and ⭐ Star wallet with Byeolbyeol Saju and Byeolbyeol Tarot, and these terms apply to the Byeolbyeol Palm service.</p><h3>1. Purpose and definitions</h3><p>These terms govern the rights, duties and responsibilities of the Company and users in connection with use of the Service. <strong>User</strong>: a person using the Service under these terms. <strong>Account</strong>: sign-in identity created via email, Google or Kakao login and shared across the Byeolbyeol family of services. <strong>⭐ Stars</strong>: in-service currency purchased or granted free (e.g. friend invites) and used for paid readings. <strong>Paid content</strong>: digital content opened with Stars, such as the Precision Palm Reading, Deep Dive analyses, Palm Match and yearly flow readings.</p><h3>2. Effect and changes of these terms</h3><p>These terms take effect when posted on the Service. The Company may revise them within the limits of applicable law and will announce revisions on this page at least 7 days before the effective date (30 days before for changes that are disadvantageous or material to users). If you do not agree to a revision, you may stop using the Service and request withdrawal.</p><h3>3. What the Service provides</h3><p>Byeolbyeol Palm is an AI-based precision palm reading service from one palm (hand) photo. It includes Today’s Palm Energy (free), My Precision Palm Reading (four lines), Deep Dive analysis, Palm Match (comparing two people’s palms), the yearly flow reading, the Archive (reading text saved on your device, up to 50 items), result cards (1080×1350 PNG) to save and share, and the morning palm alert setting. The Service is offered in Korean, English, Japanese and Traditional Chinese. The Company may change, add to or suspend the content, features or pricing of the Service.</p><h3>4. AI-based content notice and disclaimer</h3><p>All palm readings are <strong>AI-based (Google Gemini Vision API, etc.) entertainment, self-reflection and reference content generated automatically from traditional palmistry and algorithms</strong>, not a human consultation. No person reviews each reading, and we do not guarantee accuracy or completeness. They are <strong>not medical or health diagnosis, treatment or prescription, psychological counseling, or legal, investment, financial or tax advice</strong>; they are non-medical, non-investment and non-legal reference content. They must not be used as a basis for major decisions requiring professional judgment in health, law, investment or finance; please consult the relevant professional for important decisions. The Company is not liable for decisions or damages based on readings except in cases of intent or gross negligence, and remains liable for damages caused by its own fault under applicable law.</p><h3>5. Current status (free preview)</h3><p>Before official launch the Service is provided as a <strong>free preview</strong>; no payment is charged at present. Prices and payment integration for paid items shown (e.g. 1 Star ₩990, 2 Stars ₩1,900, 10+1 Stars ₩9,900) will apply at official launch, and the withdrawal and refund provisions below apply from the launch of paid payments. During the free preview you can try the Service with sample palm readings.</p><h3>6. Accounts</h3><p>At official launch you may sign up with email, Google or Kakao login. Children under 14 may not sign up without a legal guardian’s consent. You are responsible for keeping your account safe and may not transfer, lend or fraudulently use it. Losses caused by failure to manage your account are your responsibility.</p><h3>7. Stars: purchase and use</h3><p>Stars can be used across Byeolbyeol Saju, Byeolbyeol Tarot and Byeolbyeol Palm. Prices and packs of paid Stars (e.g. 1 Star ₩990, 2 Stars ₩1,900, 10+1 Stars ₩9,900) follow the payment screen. Free Stars (events, invite bonuses; up to 3 friends per day for the inviter) are not refundable, and the Company may deduct free Stars first when refunding. Stars have no separate expiry date; unused paid Stars are handled under the refund rules when you withdraw your membership.</p><h3>8. Withdrawal of offer and refunds (Article 17 of the E-Commerce Act)</h3><p><strong>(1) Unused paid Stars</strong>: You may withdraw your offer (full refund) within <strong>7 days of purchase</strong> if the Stars are unused. If some were used, we refund the <strong>unused balance in proportion to the amount paid</strong> (e.g. bought 11 Stars for ₩9,900, used 3 → refund ₩7,200 for the remaining 8).<br /><strong>(2) Digital content already opened</strong>: <strong>Withdrawal is in principle restricted once provision (viewing) of the reading result has begun</strong>, including the Precision Palm Reading, Deep Dive analyses and Palm Match. The Company informs you before payment and obtains your consent. If a system error or other fault of the Company prevents normal viewing, we restore all Stars or refund 100% of the payment. If the reading never started or generation failed, Stars are not deducted or are fully restored.<br /><strong>(3) How to request</strong>: Email <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> or <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> with the purchase time, payment method and reason. We process requests without delay within business days; the time for a refund to appear may vary by card issuer or payment gateway.</p><h3>9. Palm photos: handling and submission rules</h3><p>Your palm (hand) photo is used only for the reading and is <strong>deleted immediately after analysis</strong>, never stored on a server (see the Privacy Policy for details). You may upload only <strong>your own palm photo or one taken with proper consent</strong>; you may not upload photos that infringe another person’s portrait or copyright, or photos containing faces, ID documents or sensitive personal information. When you upload another person’s palm photo for Palm Match, you must have their consent; rights and responsibility for the photo you upload rest with you. The Company may refuse analysis or limit results if a photo appears to infringe rights or is inappropriate. Photos are never saved on result cards or in the Archive.</p><h3>10. Prohibited conduct</h3><p>You must not: (1) use another person’s information or photos without permission or infringe their rights; (2) earn or use Stars through fraudulent means such as repeated or duplicate sign-ups, another person’s identity, false or self-invites, or automated entry of invite codes; (3) interfere with the Service or access or use it abnormally; (4) copy, distribute, modify, reverse engineer, scrape or commercially use the Service’s software or content without authorization; (5) upload photos or information for illegal, obscene, violent, discriminatory or defamatory purposes; or (6) violate applicable law or public order and morals. For violations, after advance notice (or afterward in urgent cases) the Company may restrict use, reclaim fraudulently earned Stars or terminate the agreement, and may take civil or criminal action.</p><h3>11. Youth protection</h3><p>Byeolbyeol Palm’s content is wholesome reference content for users of all ages. Children under 14 may not sign up without a legal guardian’s consent, and users under 19 should talk with a guardian before relying on a reading for an important decision.</p><h3>12. Intellectual property and no unauthorized copying</h3><p>All intellectual property in the Service — design, illustrations, logo, trademarks, palm diagrams, palmistry explanations, reading text, result cards and software — belongs to the Company or its rightful owners. Apart from personal, non-commercial use, you may not copy, distribute, modify, create derivative works from, scrape or commercially use the content or provide it to third parties without the Company’s prior written consent; violations may lead to restrictions and civil or criminal action. Result cards you save personally may be used for personal purposes only.</p><h3>13. Changes, suspension and limitation of liability</h3><p>The Company may change the content, features or pricing of the Service or suspend it, announcing this in advance where possible. The Service may be interrupted by events beyond our control such as natural disasters, system maintenance, network failures or outages of external AI services such as Google Gemini. The Company is not liable for damages from use of the Service except in cases of intent or gross negligence, and remains liable for damages caused by its own fault under applicable law. The Company follows the Consumer Dispute Resolution Standards (Fair Trade Commission).</p><h3>14. Disputes and governing law</h3><p>These terms are governed by and construed under the laws of the Republic of Korea. Disputes arising from use of the Service will be resolved in good faith; if unresolved, either party may bring the matter before the competent court under applicable law. Users may also apply for consumer dispute mediation under the Consumer Framework Act (including the Consumer Dispute Mediation Committee).</p><h3>15. Business information and customer center</h3><p>Trade name: <strong>Byeolbyeol Studio</strong> (별별스튜디오) · Representative: Park Hee-kyung · Service: Byeolbyeol Palm (songeum.bbsaju.com) · Business Registration No.: 882-25-02271 · Address: 801/802, Donggyeong Plaza, 262 Aenggogae-ro, Yeonsu-gu, Incheon, Republic of Korea · Mail-Order Sales Report No.: to be entered after issuance · Customer center: <a href="tel:+821080829466">+82-10-8082-9466</a> · <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> / <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>. The mail-order sales report number will be updated on this page as soon as it is complete.</p>',
       sheetPrivacyTitle: 'Privacy Policy',
@@ -2133,7 +2133,7 @@
         groundNote: '伝統的な干支の気を手相の4本線に重ねて読む参考コンテンツです。'
       },
       "sheetLoginTitle": "ログイン",
-      "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式オープン時に連携予定です</h3><p>星々四柱・星々タロットと同じ<strong>星々アカウント</strong>ひとつでログインできます。いまはリリース前の無料プレビューなので、ログインなしでもすべてのメニューを試せます。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ メール</span></div><p class=\"sheet-small\">正式オープン時はSupabase認証で連携し、⭐ 星ウォレットも3つのアプリで共通です。</p>",
+      "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式オープン時に連携予定です</h3><p>星々四柱・星々タロットと同じ<strong>星々アカウント</strong>ひとつでログインできます。いまはリリース前の無料プレビューなので、ログインなしでもすべてのメニューを試せます。</p></div><div class=\"auth-chips\"><span>G Google</span><span>✉️ メール</span></div><p class=\"sheet-small\">正式オープン時はSupabase認証で連携し、⭐ 星ウォレットも3つのアプリで共通です。</p>",
       "sheetTermsTitle": "利用規約",
       "sheetTermsBody": "<p class=\"legal-updated\">施行日：2026年12月27日</p><p>本規約は、<strong>星々スタジオ</strong>（以下「当社」）が運営する 星々手相（以下「本サービス」、<a href=\"https://songeum.bbsaju.com\" target=\"_blank\" rel=\"noopener\">https://songeum.bbsaju.com</a>）の利用条件・手続きおよび当社と利用者との権利・義務・責任を定めます。星々手相は星々四柱・星々タロットと同じログインアカウントと⭐星ウォレットを共有しており、本規約は星々手相のサービスに適用されます。</p><h3>1. 目的および定義</h3><p>本規約は、本サービスの利用に関し当社と利用者の権利・義務および責任事項を定めることを目的とします。<strong>利用者</strong>：本規約に従い本サービスを利用する人。<strong>アカウント</strong>：メール・Google・Kakaoログインで作られ、星々ファミリーのサービスに共通する識別情報。<strong>⭐星</strong>：有料購入またはサービスが定める方法（友だち招待など）で無償付与され、有料鑑定に使うサービス内の通貨。<strong>有料コンテンツ</strong>：⭐星を使って閲覧する手相精密鑑定・4本線の深掘り分析・手相相性・年の運気などのデジタルコンテンツ。</p><h3>2. 規約の効力および変更</h3><p>本規約はサービス画面に掲載することで効力を生じます。当社は法令に反しない範囲で規約を改定でき、施行日の7日前（利用者に不利または重大な変更は30日前）からこのページでお知らせします。変更に同意しない場合は利用を中止し退会を申請できます。</p><h3>3. サービス内容</h3><p>星々手相は、手相（手のひら）写真1枚で見るAI活用の精密手相鑑定サービスで、今日の手相エネルギー（無料）、自分の手相精密鑑定（4本線）、4本線の深掘り分析、手相相性（二人の手相の比較）、年の運気の流れ、保管庫（端末に鑑定文のみ最大50件保存）、結果カード（1080×1350 PNG）の保存・共有、朝の手相お知らせ設定などで構成されます。本サービスは韓国語・英語・日本語・繁体字中国語で提供されます。当社は本サービスの内容・機能・料金を変更し、追加または停止することがあります。</p><h3>4. AI活用コンテンツの告知および免責</h3><p>すべての手相鑑定は、人による相談ではなく<strong>AI活用（Google Gemini Vision APIなど）・伝統的な手相学の解釈・アルゴリズムにより自動生成される娯楽・自己省察・参考コンテンツ</strong>です。個別の文章を人が検収することはなく、正確性・完全性を保証しません。<strong>医学的・健康上の診断や治療・処方、心理相談、法律・投資・財務・税務の助言ではなく</strong>、非医療・非投資・非法律の参考コンテンツです。医療・法律・投資・財務など専門的な判断が必要な重大な決定の根拠として使用できず、重要な決定は必ず関連する専門家にご相談ください。当社は、鑑定を信頼して行った決定やそれによる損害について故意または重大な過失がない限り責任を負いません。ただし当社の帰責事由による損害は法令に従い責任を負います。</p><h3>5. 現在の提供状況（無料プレビュー）</h3><p>正式リリース前の<strong>無料プレビュー</strong>として提供され、現在はいかなる決済も請求されません。画面に表示される有料商品（⭐星1個 990ウォン・⭐星2個 1,900ウォン・10+1個 9,900ウォンなど）の価格と決済連携は正式リリース時に適用され、有料決済導入時から下記の申込撤回・返金規定が適用されます。現在はリリース前の無料プレビューのサンプル鑑定で本サービスを体験できます。</p><h3>6. 会員登録・アカウント管理</h3><p>正式オープン時はメール・Google・Kakaoログインで登録でき、14歳未満の児童は法定代理人の同意なしに登録できません。利用者はアカウントを安全に管理する責任があり、第三者への譲渡・貸与・不正利用はできません。アカウント管理の不注意による損失は利用者本人の責任です。</p><h3>7. ⭐星の購入・使用</h3><p>⭐星は星々四柱・星々タロット・星々手相で共通に使えます。有料⭐星の価格・構成（例：⭐星1個 990ウォン、⭐星2個 1,900ウォン、10+1個 9,900ウォン）は決済画面の表示に従います。無償付与の⭐星（イベント・友だち招待ボーナスなど、招待した側は1日最大3人）は返金対象外で、返金時は無償分から優先的に差し引くことがあります。⭐星に別途の有効期限は定めず、退会時の未使用の有料⭐星は返金規定に従い処理されます。</p><h3>8. 申込撤回および返金（電子商取引法第17条基準）</h3><p><strong>① 未使用の有料⭐星</strong>：購入後使っていない有料⭐星は<strong>購入日から7日以内</strong>に全額の申込撤回（返金）ができます。一部使用した場合は、使用した⭐星を除いた<strong>残高を支払額に比例して返金</strong>します（例：9,900ウォンで11個購入し3個使用 → 残り8個分の7,200ウォンを返金）。<br /><strong>② 閲覧・提供が開始されたデジタルコンテンツ</strong>：手相精密鑑定・4本線の深掘り分析・手相相性など、鑑定結果の提供（閲覧）が開始された後は原則として申込撤回が制限されます。当社は決済前にこの旨を説明し同意を得ます。システムエラーなど当社の帰責事由で正常に閲覧できない場合は⭐星を全額復元するか決済額を100%返金します。鑑定開始前または生成失敗時は⭐星を差し引かないか全額復元します。<br /><strong>③ 請求方法</strong>：<a href=\"mailto:help.bbstudio@gmail.com\">help.bbstudio@gmail.com</a> または <a href=\"mailto:bbsaju.help@gmail.com\">bbsaju.help@gmail.com</a> へ購入日時・決済手段・理由をお送りください。営業日基準ですみやかに処理し、カード会社・PGの事情により実際の反映には時間がかかることがあります。</p><h3>9. 手相写真の扱いおよび入力ルール</h3><p>手相（手のひら）写真は鑑定の目的にのみ使用し、<strong>分析が終わり次第すぐに削除</strong>してサーバーには保存しません（詳細はプライバシーポリシーをご参照ください）。利用者は<strong>本人または適法な同意を得た人の手相写真</strong>のみアップロードでき、<strong>他人の写真・肖像権・著作権を侵害するもの</strong>や、顔・身分証・センシティブな個人情報が写った写真はアップロードできません。手相相性のため相手の手相写真をアップロードする場合も相手の同意が必要で、入力した写真に関する権利と責任は利用者本人にあります。当社は権利侵害や不適切な写真と判断した場合、分析を拒否したり結果の提供を制限したりすることがあります。結果カードや保管庫に写真は保存されません。</p><h3>10. 禁止行為</h3><p>利用者は次の行為をしてはなりません。① 他人の情報・写真の盗用や権利侵害、② 重複・反復登録、他人名義、虚偽・自己招待、自動化プログラムによる招待コード入力など不正な方法での⭐星の獲得・使用、③ サービス運営の妨害や異常なアクセス・利用、④ 本サービスのソフトウェア・コンテンツの無断複製・配布・改変・リバースエンジニアリング・自動収集（クローリング）・商業利用、⑤ 違法・わいせつ・暴力・差別・名誉毀損目的の写真や情報のアップロード、⑥ 関係法令または公序良俗に反する行為。違反時は事前通知後（緊急時は事後通知）に利用制限、不正獲得⭐星の回収、契約解除を行うことがあり、必要に応じて民事・刑事上の法的措置を取ることがあります。</p><h3>11. 青少年保護</h3><p>星々手相のコンテンツはすべての年代の方が利用できる健全な参考コンテンツです。14歳未満の児童は法定代理人の同意なしに会員登録できず、19歳未満の青少年は鑑定結果を重要な決定の根拠にする前に保護者と相談してください。</p><h3>12. 知的財産権および無断複製の禁止</h3><p>本サービスのデザイン・イラスト・ロゴ・商標・手のひら図・手相解説・鑑定文・結果カード・ソフトウェアなどの知的財産権は、当社または正当な権利者に帰属します。個人的・非商業的な目的以外に、当社の事前の書面同意なく複製・配布・改変・二次的著作物の作成・自動収集（クローリング）・商業利用・第三者提供はできません。違反時は利用制限および民事・刑事上の法的措置を取ることがあります。利用者が個人的に保存した結果カードは個人的な用途にのみ使用できます。</p><h3>13. サービスの変更・中断および責任の制限</h3><p>当社は本サービスの内容・機能・料金を変更したり提供を中断したりすることがあり、可能な限り事前にお知らせします。災害・システムメンテナンス・通信障害・外部AIサービス（Google Geminiなど）の障害など当社の制御を超えた事由で中断することがあります。当社は故意または重大な過失がない限り、本サービスの利用により生じた損害に責任を負わず、当社の帰責事由による損害は法令に従い責任を負います。消費者紛争解決基準（公正取引委員会告示）に従います。</p><h3>14. 紛争解決および準拠法</h3><p>本規約は大韓民国の法令に従い解釈・適用されます。本サービスの利用に関し紛争が生じた場合は、当社と利用者は誠実に協議し、解決しない場合は法令に定める管轄裁判所に提訴できます。利用者は消費者基本法に基づく消費者紛争の調停（消費者紛争調停委員会など）を申請できます。</p><h3>15. 事業者情報およびお問い合わせ</h3><p>商号：<strong>별별스튜디오</strong>（星々スタジオ） · 代表者：박희경（パク・ヒギョン） · サービス名：星々手相（songeum.bbsaju.com） · 事業者登録番号：882-25-02271 · 所在地：仁川広域市延寿区エンゴゲロ262 東慶プラザ 801号/802号 · 通信販売業届出番号：発給後記載予定 · カスタマーセンター：<a href=\"tel:+821080829466\">+82-10-8082-9466</a> · <a href=\"mailto:help.bbstudio@gmail.com\">help.bbstudio@gmail.com</a> / <a href=\"mailto:bbsaju.help@gmail.com\">bbsaju.help@gmail.com</a>。通信販売業の届出完了後、直ちに本ページへ反映します。</p>",
       "sheetPrivacyTitle": "プライバシーポリシー",
@@ -3042,7 +3042,7 @@
         groundNote: '把傳統干支之氣疊在手相四線上的參考內容。'
       },
       "sheetLoginTitle": "登入",
-      "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式上線時將開放連結</h3><p>用與星辰八字・星辰塔羅相同的<strong>星辰帳號</strong>一個就能登入。目前是上市前免費預覽，不用登入也能點開所有選單。</p></div><div class=\"auth-chips\"><span>G Google</span><span>💬 Kakao</span><span>✉️ 電子郵件</span></div><p class=\"sheet-small\">正式上線時會以 Supabase 驗證連結，⭐ 星星錢包也由三個 App 共用。</p>",
+      "sheetLoginBody": "<div class=\"sheet-hero\"><span class=\"sheet-emoji\">✨</span><h3>正式上線時將開放連結</h3><p>用與星辰八字・星辰塔羅相同的<strong>星辰帳號</strong>一個就能登入。目前是上市前免費預覽，不用登入也能點開所有選單。</p></div><div class=\"auth-chips\"><span>G Google</span><span>✉️ 電子郵件</span></div><p class=\"sheet-small\">正式上線時會以 Supabase 驗證連結，⭐ 星星錢包也由三個 App 共用。</p>",
       "sheetTermsTitle": "服務條款",
       "sheetTermsBody": "<p class=\"legal-updated\">生效日：2026年12月27日</p><p>本條款訂定 <strong>星辰工作室</strong>（以下稱「本公司」）所營運之 星辰手相（以下稱「本服務」，<a href=\"https://songeum.bbsaju.com\" target=\"_blank\" rel=\"noopener\">https://songeum.bbsaju.com</a>）的使用條件・程序及本公司與使用者間的權利・義務・責任。星辰手相與星辰八字・星辰塔羅共用同一登入帳號與 ⭐ 星星錢包，本條款適用於星辰手相服務。</p><h3>1. 目的及定義</h3><p>本條款旨在規範本公司與使用者就本服務使用所生的權利・義務及責任事項。<strong>使用者</strong>：依本條款使用本服務的人。<strong>帳號</strong>：以 Email・Google・Kakao 登入建立，於星辰系列服務共用的識別資訊。<strong>⭐ 星星</strong>：付費購買或由服務依指定方式（邀請朋友等）免費發送，用於付費解讀的服務內貨幣。<strong>付費內容</strong>：以星星開啟的手相精密解讀、4 線深度分析、手相速配、年度運勢等數位內容。</p><h3>2. 條款的效力及變更</h3><p>本條款於服務畫面公告時生效。本公司在不違反相關法令的範圍內得修訂條款，並於生效日至少 7 日前（對使用者不利或重大的變更為 30 日前）在本頁面公告。若不同意變更，可停止使用並申請退會。</p><h3>3. 服務內容</h3><p>星辰手相是以一張手相（手掌）照片進行 AI 精密手相解讀的服務，包含今日手相能量（免費）、我的精密手相解讀（4 線）、4 線深度分析、手相速配（比較兩人的手相）、年度運勢流、收藏庫（僅將解讀文字存在您的裝置，最多 50 則）、結果卡片（1080×1350 PNG）儲存・分享，以及早晨手相提醒設定等。本服務提供韓文・英文・日文・繁體中文。本公司得變更、新增或暫停本服務的內容・功能・費用。</p><h3>4. AI 內容告知及免責</h3><p>所有手相解讀皆非人工諮詢，而是<strong>由 AI 技術（Google Gemini Vision API 等）、傳統手相學詮釋與演算法自動生成的娛樂、自我省思與參考內容</strong>。不會逐篇由人工檢視，亦不保證正確性與完整性。<strong>並非醫學或健康上的診斷、治療・處方、心理諮商，也不是法律・投資・財務・稅務建議</strong>，屬於非醫療、非投資、非法律的參考內容。不得作為醫療、法律、投資、財務等需專業判斷之重大決定的依據；重要決定請務必諮詢相關專業人士。除故意或重大過失外，本公司對信任解讀結果所作的決定或損害不負責任；但因本公司歸責事由造成的損害，將依相關法令負責。</p><h3>5. 目前提供狀態（免費預覽）</h3><p>正式上市前以<strong>免費預覽</strong>狀態提供，目前不會收取任何款項。畫面上顯示的付費商品（⭐ 星星 1 顆 990 韓元・⭐ 星星 2 顆 1,900 韓元・10+1 顆 9,900 韓元等）之價格與付款串接將於正式上市時適用，導入付費付款時起適用下述撤回申請・退款規定。目前可以透過上市前免費預覽的範例手相解讀體驗本服務。</p><h3>6. 會員註冊・帳號管理</h3><p>正式上線時可使用 Email・Google・Kakao 登入註冊，未滿 14 歲兒童須經法定代理人同意方得註冊。使用者有責任妥善管理帳號，不得轉讓、出借或非法使用。因疏於管理帳號所造成的損失由使用者本人負責。</p><h3>7. ⭐ 星星的購買・使用</h3><p>⭐ 星星可於星辰八字・星辰塔羅・星辰手相共用。付費 ⭐ 星星的價格・組合（例：⭐ 星星 1 顆 990 韓元、⭐ 星星 2 顆 1,900 韓元、10+1 顆 9,900 韓元）依付款畫面顯示為準。免費發送的 ⭐ 星星（活動・邀請獎勵等，邀請方每天最多 3 位）不在退款範圍內，退款時本公司得優先扣除免費部分。⭐ 星星不另訂有效期限；退會時未使用的付費 ⭐ 星星依退款規定處理。</p><h3>8. 撤回申請及退款（依電子商務法第 17 條）</h3><p><strong>① 未使用的付費 ⭐ 星星</strong>：購買後未使用的付費 ⭐ 星星，可於<strong>購買日起 7 日內</strong>申請全額撤回（退款）。若已部分使用，將就扣除已使用 ⭐ 星星後的<strong>剩餘部分依付款金額比例退款</strong>（例：以 9,900 韓元購買 11 顆並使用 3 顆 → 剩餘 8 顆部分退還 7,200 韓元）。<br /><strong>② 已開始閱覽・提供的數位內容</strong>：手相精密解讀、4 線深度分析、手相速配等解讀結果開始提供（閱覽）後，原則上限制撤回申請。本公司於付款前告知並取得您的同意。若因系統錯誤等本公司歸責事由導致無法正常閱覽，將全額復原 ⭐ 星星或 100% 退還付款金額。解讀未開始或生成失敗時，將不扣除 ⭐ 星星或全額復原。<br /><strong>③ 申請方式</strong>：請將購買時間・付款方式・事由寄至 <a href=\"mailto:help.bbstudio@gmail.com\">help.bbstudio@gmail.com</a> 或 <a href=\"mailto:bbsaju.help@gmail.com\">bbsaju.help@gmail.com</a>。於營業日基準不延遲地處理；實際退款入帳時間可能因發卡行或 PG 而異。</p><h3>9. 手相照片的處理及上傳規則</h3><p>手相（手掌）照片僅用於解讀，<strong>於分析結束後立即刪除</strong>，不儲存在伺服器（詳見隱私權政策）。使用者僅可上傳<strong>本人或取得合法同意者的手相照片</strong>，不得上傳<strong>侵害他人照片・肖像權・著作權</strong>，或含有臉部・身分證件・敏感個人資料的照片。為手相速配上傳對方的手相照片時，亦須取得對方同意；所上傳照片的權利與責任由使用者本人承擔。本公司判認為權利侵害或不適當的照片時，得拒絕分析或限制提供結果。結果卡片與收藏庫不會儲存照片。</p><h3>10. 禁止行為</h3><p>使用者不得有下列行為：① 盜用他人資訊・照片或侵害他人權利；② 以重複註冊、冒用他人名義、虛假或自我邀請、自動化程式輸入邀請代碼等不當方式獲得・使用 ⭐ 星星；③ 妨礙服務營運或異常存取・使用；④ 未經授權複製・散布・修改・逆向工程・自動蒐集（爬蟲）或商業利用本服務的軟體・內容；⑤ 上傳違法・猥褻・暴力・歧視・毀謗目的的照片或資訊；⑥ 違反相關法令或公序良俗。違反時，本公司於事先通知後（緊急時事後通知）得限制使用、回收不當獲得的 ⭐ 星星或解除契約，必要時得採取民事・刑事法律措施。</p><h3>11. 青少年保護</h3><p>星辰手相的內容為不分年齡皆可使用的健全參考內容。未滿 14 歲兒童須經法定代理人同意方得註冊會員；未滿 19 歲青少年在將解讀結果作為重要決定依據前，請先與監護人討論。</p><h3>12. 智慧財產權及禁止無權複製</h3><p>本服務的設計・插畫・標誌・商標・手掌圖示・手相解說・解讀文字・結果卡片・軟體等一切智慧財產權，屬於本公司或正當權利人。除個人且非商業目的外，未經本公司事前書面同意，不得重製・散布・修改・製作衍生著作・自動蒐集（爬蟲）・商業利用或提供第三人。違反時本公司得限制使用並採取民事・刑事法律措施。使用者個人儲存的結果卡片僅得用於個人用途。</p><h3>13. 服務變更・中斷及責任限制</h3><p>本公司得變更本服務的內容・功能・費用或暫停提供，並儘可能事先公告。因天災・系統維護・通訊障礙・外部 AI 服務（Google Gemini 等）障礙等無法控制之事由可能中斷。除故意或重大過失外，本公司對使用本服務所生損害不負責任；因本公司歸責事由造成的損害，將依相關法令負責。並依消費者爭議解決基準（公平交易委員會告示）處理。</p><h3>14. 爭議解決及準據法</h3><p>本條款依大韓民國法令解釋・適用。因使用本服務發生爭議時，本公司與使用者應誠信協商；協商不成時，得向相關法令所定之管轄法院起訴。使用者亦得依消費者基本法申請消費者爭議調解（消費者爭議調解委員會等）。</p><h3>15. 事業者資訊及客服中心</h3><p>商號：<strong>별별스튜디오</strong>（星辰工作室） · 代表人：박희경（Park Hee-kyung） · 服務名稱：星辰手相（songeum.bbsaju.com） · 商業登記號碼：882-25-02271 · 地址：仁川廣域市延壽區鸚哥蓋路262 東慶廣場 801室/802室 · 通訊販售業申報號碼：核發後補上 · 客服中心：<a href=\"tel:+821080829466\">+82-10-8082-9466</a> · <a href=\"mailto:help.bbstudio@gmail.com\">help.bbstudio@gmail.com</a> / <a href=\"mailto:bbsaju.help@gmail.com\">bbsaju.help@gmail.com</a>。通訊販售業申報完成後將立即更新於本頁面。</p>",
       "sheetPrivacyTitle": "隱私權政策",
@@ -7323,6 +7323,7 @@
     sheetClosing = false;
     sheetScrollY = 0;
     installSheetOpen = false;
+    currentSheetType = '';
     $('#sheetBackdrop').hidden = true;
     document.body.style.overflow = '';
     /* v26 : overflow:hidden 으로 풀린 스크롤을 보던 자리로 되돌린다 (뒤로가기로 시트를 닫을 때 보던 화면 유지) */
@@ -7379,12 +7380,189 @@
     if (typeof fn === 'function') { try { fn(); } catch (e) {} }
   }
 
+  /* =========================================================
+     🌍 초대(별 나눠주기) — 언어별 공유 버튼 (2026-12-30)
+     ko KakaoTalk·Naver·SMS / en WhatsApp·Telegram·X / ja LINE·X·SMS / zh LINE·WhatsApp·FB (+ Copy·More)
+     ========================================================= */
+  var currentSheetType = '';
+  var INVITE_SHARE_SETS = {
+    ko: ['kakao', 'naver', 'sms', 'copy', 'more'],
+    en: ['whatsapp', 'telegram', 'x', 'copy', 'more'],
+    ja: ['line', 'x', 'sms', 'copy', 'more'],
+    zh: ['line', 'whatsapp', 'fb', 'copy', 'more']
+  };
+  var INVITE_SHARE_ICONS = {
+    kakao: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#3B1A1A" d="M12 4.1c-4.75 0-8.6 3.02-8.6 6.75 0 2.35 1.53 4.43 3.86 5.62l-.97 3.28c-.08.26.2.49.44.34l3.92-2.6c.44.07.9.11 1.35.11 4.75 0 8.6-3.02 8.6-6.75S16.75 4.1 12 4.1z"/></svg>',
+    naver: '<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="#FFFFFF" d="M6.6 5h3.3l4.2 6.2V5h3.3v14h-3.3l-4.2-6.2V19H6.6z"/></svg>',
+    line: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M12 3.9c-4.8 0-8.7 3.05-8.7 6.8 0 3.36 3.02 6.18 7.1 6.7.28.06.65.19.75.43.1.22.06.56.03.78l-.13.77c-.04.23-.18.9.78.49 3.3-1.83 4.7-3.15 5.8-4.2 1.35-1.24 1.97-2.68 1.97-4.27 0-3.75-3.8-6.8-8.6-6.8z"/><text x="12" y="13.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.2" font-weight="900" fill="#06C755">LINE</text></svg>',
+    sms: '<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="#FFFFFF" d="M4.3 5.4h15.4c.94 0 1.7.76 1.7 1.7v8c0 .94-.76 1.7-1.7 1.7h-6.9l-4.4 3.2c-.4.29-.9.01-.9-.48V16.8H4.3c-.94 0-1.7-.76-1.7-1.7v-8c0-.94.76-1.7 1.7-1.7z"/><path d="M7.2 9.4h9.6M7.2 12.4h6.4" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.4 13.6a4 4 0 0 0 5.66 0l2.5-2.5a4 4 0 0 0-5.66-5.66l-1.3 1.3"/><path d="M13.6 10.4a4 4 0 0 0-5.66 0l-2.5 2.5a4 4 0 0 0 5.66 5.66l1.3-1.3"/></svg>',
+    more: '<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="6" cy="12" r="1.9" fill="#6B7280"/><circle cx="12" cy="12" r="1.9" fill="#6B7280"/><circle cx="18" cy="12" r="1.9" fill="#6B7280"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.34A9.8 9.8 0 1 0 12 2.2zm0 17.85c-1.45 0-2.9-.39-4.16-1.13l-.3-.18-2.93.8.79-2.85-.2-.3a8.05 8.05 0 1 1 6.8 3.66zm4.5-6.02c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.15.17-.29.19-.54.07-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.1-.51.12-.12.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.44.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.68 4.25 3.76.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M21.6 3.4 2.9 10.6c-1.1.4-1.1 1.1-.2 1.4l4.7 1.5 1.8 5.5c.2.6.4.8 1 .8.5 0 .8-.2 1.1-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.7l3-14c.3-1.2-.5-1.8-1.1-1.5zM9.5 13.5l8.9-5.6c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.2-1.8-4.4z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path fill="#FFFFFF" d="M17.7 3h3.3l-7.2 8.2L22 21h-6.6l-5.2-6.8L4.2 21H.9l7.7-8.8L.5 3h6.8l4.7 6.2L17.7 3zm-1.2 16h1.8L6.9 4.9H5L16.5 19z"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6V14h2.8v8h3.1z"/></svg>'
+  };
+  var PALM_SHARE_LINK_KINDS = { naver: 1, line: 1, sms: 1, whatsapp: 1, telegram: 1, x: 1, fb: 1 };
+  var INVITE_SHARE_I18N = {
+    ko: {
+      rowAria: '카톡·SNS로 공유', codeLabel: '내 초대 코드', linkAria: '내 초대 링크',
+      chips: { kakao: '카톡', naver: '네이버', line: '라인', sms: 'SMS', copy: '복사', more: '더보기', whatsapp: '와츠앱', telegram: '텔레그램', x: 'X', fb: '페이스북' },
+      shareTitle: '별별손금 · 무료 별 선물',
+      shareText: '별별손금 무료 별 선물했어요! 🎁 아래 링크로 들어오면 오늘의 손금 기운과 정밀 손금 풀이를 무료로 볼 수 있어요.',
+      linkCopied: '링크가 복사됐어요!', linkFail: '링크를 복사하지 못했어요', shareCopied: '메시지가 복사됐어요! SNS에 붙여넣어 주세요',
+      previewNote: '출시 전 무료 미리보기예요 · 실제 친구 초대 집계와 별 지급은 정식 오픈 후 연결돼요.'
+    },
+    en: {
+      rowAria: 'Share via messaging apps', codeLabel: 'My invite code', linkAria: 'My invite link',
+      chips: { kakao: 'KakaoTalk', naver: 'Naver', line: 'LINE', sms: 'SMS', copy: 'Copy', more: 'More', whatsapp: 'WhatsApp', telegram: 'Telegram', x: 'X', fb: 'FB' },
+      shareTitle: 'Byeolbyeol Palm · Free Star Gift',
+      shareText: 'I am gifting you a free Star on Byeolbyeol Palm! 🎁 Open the link to view today\'s palm reading for free.',
+      linkCopied: 'Link copied!', linkFail: 'Couldn\'t copy the link', shareCopied: 'Message copied! Paste it into any app.',
+      previewNote: 'Pre-launch free preview · Real invite tracking and Star rewards turn on at official launch.'
+    },
+    ja: {
+      rowAria: 'アプリで共有', codeLabel: '私の招待コード', linkAria: '私の招待リンク',
+      chips: { kakao: 'KakaoTalk', naver: 'Naver', line: 'LINE', sms: 'SMS', copy: 'コピー', more: 'その他', whatsapp: 'WhatsApp', telegram: 'Telegram', x: 'X', fb: 'Facebook' },
+      shareTitle: '星々手相 · 星のプレゼント',
+      shareText: '星々手相の星をプレゼント！🎁 下のリンクから、今日の手相の気と精密手相鑑定を無料で見られます。',
+      linkCopied: 'リンクをコピーしました！', linkFail: 'リンクをコピーできませんでした', shareCopied: 'メッセージをコピーしました！SNSに貼り付けてください。',
+      previewNote: 'リリース前の無料プレビューです · 実際の招待集計と星の付与は正式オープン後に連動します。'
+    },
+    zh: {
+      rowAria: '透過通訊軟體分享', codeLabel: '我的邀請碼', linkAria: '我的邀請連結',
+      chips: { kakao: 'KakaoTalk', naver: 'Naver', line: 'LINE', sms: 'SMS', copy: '複製', more: '更多', whatsapp: 'WhatsApp', telegram: 'Telegram', x: 'X', fb: 'FB' },
+      shareTitle: '星辰手相 · 星星禮物',
+      shareText: '送你一顆星辰手相星星！🎁 點開下方連結，就能免費查看今日手相運勢與精準手相解讀。',
+      linkCopied: '已複製連結！', linkFail: '無法複製連結', shareCopied: '已複製訊息！請貼到 SNS 傳送。',
+      previewNote: '上市前免費預覽 · 實際邀請統計與星星發放將於正式上線後串接。'
+    }
+  };
+  function palmInviteCode() {
+    var code = '';
+    try { code = localStorage.getItem('bbsaju_ref_code') || ''; } catch (e) {}
+    if (/^[A-Z0-9]{6}$/.test(code)) return code;
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = 'BB', i = 0;
+    try {
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        var arr = new Uint32Array(4); window.crypto.getRandomValues(arr);
+        for (i = 0; i < 4; i++) out += chars[arr[i] % chars.length];
+      } else {
+        for (i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      }
+    } catch (e) { for (i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)]; }
+    try { localStorage.setItem('bbsaju_ref_code', out); } catch (e) {}
+    return out;
+  }
+  function palmInviteUrl() { return 'https://songeum.bbsaju.com/?ref=' + encodeURIComponent(palmInviteCode()); }
+  function palmInvitePayload() {
+    var c = INVITE_SHARE_I18N[state.lang] || INVITE_SHARE_I18N.ko;
+    return { title: c.shareTitle, text: c.shareText, url: palmInviteUrl() };
+  }
+  function palmShareHref(kind, p) {
+    var enc = encodeURIComponent;
+    var full = p.text + '\n' + p.url;
+    if (kind === 'naver') return 'https://share.naver.com/web/shareView?url=' + enc(p.url) + '&title=' + enc(p.title);
+    if (kind === 'line') return 'https://line.me/R/msg/text/?' + enc(full);
+    if (kind === 'sms') return 'sms:?&body=' + enc(full);
+    if (kind === 'whatsapp') return 'https://wa.me/?text=' + enc(full);
+    if (kind === 'telegram') return 'https://t.me/share/url?url=' + enc(p.url) + '&text=' + enc(p.text);
+    if (kind === 'x') return 'https://twitter.com/intent/tweet?text=' + enc(p.text) + '&url=' + enc(p.url);
+    if (kind === 'fb') return 'https://www.facebook.com/sharer/sharer.php?u=' + enc(p.url);
+    return '#';
+  }
+  function palmShareRowHtml() {
+    var c = INVITE_SHARE_I18N[state.lang] || INVITE_SHARE_I18N.ko;
+    var kinds = INVITE_SHARE_SETS[state.lang] || INVITE_SHARE_SETS.ko;
+    var p = palmInvitePayload();
+    return '<div class="invite-share-row" role="group" aria-label="' + esc(c.rowAria) + '">' + kinds.map(function (kind) {
+      var badge = '<span class="invite-share-badge ' + kind + '" aria-hidden="true">' + (INVITE_SHARE_ICONS[kind] || '') + '</span>';
+      var lab = '<span class="invite-share-label">' + esc(c.chips[kind] || '') + '</span>';
+      if (PALM_SHARE_LINK_KINDS[kind]) {
+        var ext = kind !== 'sms';
+        return '<a class="invite-share-item" data-invite-share="' + kind + '" href="' + esc(palmShareHref(kind, p)) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + badge + lab + '</a>';
+      }
+      return '<button class="invite-share-item" data-invite-share="' + kind + '" type="button">' + badge + lab + '</button>';
+    }).join('') + '</div>';
+  }
+  function palmInviteHeroHtml(t) {
+    var raw = String((t && t.sheetInviteBody) || '');
+    var cut = raw.indexOf('</div><button');
+    return cut > 0 ? raw.slice(0, cut + 6) : raw;
+  }
+  function buildInviteSheetBody(t) {
+    var c = INVITE_SHARE_I18N[state.lang] || INVITE_SHARE_I18N.ko;
+    var code = palmInviteCode();
+    var link = palmInviteUrl();
+    return palmInviteHeroHtml(t) +
+      '<div class="invite-link-card">' +
+        '<div class="invite-code-line"><span>' + esc(c.codeLabel) + '</span> <strong class="invite-code-val" id="inviteCodeText">' + esc(code) + '</strong></div>' +
+        '<input class="invite-link-text" id="inviteLinkText" type="text" readonly value="' + esc(link) + '" aria-label="' + esc(c.linkAria) + '" />' +
+      '</div>' +
+      palmShareRowHtml() +
+      '<p class="sheet-small" style="text-align:center">' + esc(c.previewNote) + '</p>';
+  }
+  function palmIsMobile() {
+    try {
+      return /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent || '') ||
+        ((navigator.maxTouchPoints || 0) > 1 && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
+    } catch (e) { return false; }
+  }
+  function palmCopyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return palmCopyTextFallback(text); });
+    }
+    return Promise.resolve(palmCopyTextFallback(text));
+  }
+  function palmCopyTextFallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function palmCopyInviteLink() {
+    var c = INVITE_SHARE_I18N[state.lang] || INVITE_SHARE_I18N.ko;
+    palmCopyText(palmInviteUrl()).then(function (ok) { toast(ok ? c.linkCopied : c.linkFail); });
+  }
+  function palmShareMore() {
+    var c = INVITE_SHARE_I18N[state.lang] || INVITE_SHARE_I18N.ko;
+    var p = palmInvitePayload();
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      return Promise.resolve(navigator.share({ title: p.title, text: p.text, url: p.url })).then(function () {}, function (err) {
+        if (err && err.name === 'AbortError') return;
+        palmCopyText(p.text + '\n' + p.url).then(function (ok) { toast(ok ? c.shareCopied : c.linkFail); });
+      });
+    }
+    palmCopyText(p.text + '\n' + p.url).then(function (ok) { toast(ok ? c.shareCopied : c.linkFail); });
+  }
+  function onInviteShareClick(e) {
+    var chip = e.target && e.target.closest ? e.target.closest('[data-invite-share]') : null;
+    if (!chip) return;
+    var kind = chip.getAttribute('data-invite-share');
+    var c = INVITE_SHARE_I18N[state.lang] || INVITE_SHARE_I18N.ko;
+    if (kind === 'copy') { e.preventDefault(); palmCopyInviteLink(); return; }
+    if (kind === 'more') { e.preventDefault(); palmShareMore(); return; }
+    if (kind === 'sms') {
+      if (palmIsMobile()) return; /* sms:?&body=... 링크가 문자 앱을 열어요 */
+      e.preventDefault();
+      palmCopyText(palmInvitePayload().text + '\n' + palmInviteUrl()).then(function (ok) { toast(ok ? c.shareCopied : c.linkFail); });
+      return;
+    }
+    /* 네이버·라인·왓츠앱·텔레그램·X·FB — 링크 이동은 기본 동작 그대로 */
+  }
+
   function openSheet(type) {
     var t = T[state.lang];
+    currentSheetType = type;
     if (type === 'login') openSheetContent(t.sheetLoginTitle, t.sheetLoginBody);
     else if (type === 'terms') openSheetContent(t.sheetTermsTitle, t.sheetTermsBody);
     else if (type === 'privacy') openSheetContent(t.sheetPrivacyTitle, t.sheetPrivacyBody);
-    else if (type === 'invite') openSheetContent(t.sheetInviteTitle, t.sheetInviteBody);
+    else if (type === 'invite') openSheetContent(t.sheetInviteTitle, buildInviteSheetBody(t));
     else if (type === 'install') openInstallSheet();
   }
 
@@ -7531,6 +7709,8 @@
       state.saved = !!r.savedAt;
     }
     applyView();
+    /* 🌍 시트(로그인·초대)가 열린 채 언어를 바꾸면 새 언어로 다시 그린다 */
+    if (sheetIsOpen() && (currentSheetType === 'invite' || currentSheetType === 'login')) { try { openSheet(currentSheetType); } catch (e) {} }
   }
 
   function closeLangMenu() {
@@ -7582,6 +7762,9 @@
       if (langMenu && langMenu.classList.contains('open')) { closeLangMenu(); return; }
       if (!$('#sheetBackdrop').hidden) closeSheet();
     });
+
+    /* 🌍 초대 시트 공유 버튼 (언어별로 다시 그려지므로 위임 처리) */
+    document.addEventListener('click', onInviteShareClick);
 
     /* delegated clicks for home install pill + data-go / data-sheet buttons across dynamic views */
     document.addEventListener('click', function (e) {
