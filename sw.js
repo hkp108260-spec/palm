@@ -33,8 +33,9 @@
  * - v33: 📲 `홈 화면에 앱으로 설치` 필 카드 개편(민트 테마 · 2줄 라벨 · standalone/accepted 자동 숨김 · beforeinstallprompt 원탭 prompt — accepted 숨김+토스트 / dismissed 유지) · iOS·Android Chrome/Samsung Internet·PC 2단계 안내 시트 · 4개 국어 KO·EN·JA·ZH · sw.js bbsongeum-shell-v33.
  * - v34: 📊 Google Analytics 4(GA4 · G-R2QB28SVJ1) 설치 — CSP에 googletagmanager 스크립트·google-analytics 수집 최소 허용 · 인라인 스크립트 불가라 로컬 `ga-init.js`로 초기화(셸 프리캐시 포함) · 개인정보처리방침 4개 국어 GA4 고지 반영 · sw.js bbsongeum-shell-v34.
  * - v35: 🎁 친구초대 '하루 최대 3명' 개편 — 초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정(KST) 초기화 · 누적 제한 없음 · 홈 카드·시트 4개 국어 문구·약관(무상 지급 ⭐ 별) 반영.
+ * - v36: 🏷️ '데모 / Demo / デモ / 示範' 문구 전체 정리 — 별별사주와 같은 `출시 전 무료 미리보기`(EN Pre-launch free preview · JA リリース前の無料プレビュー · ZH 上市前免費預覽) 톤으로 4개 국어 통일(가격 배지·촬영 안내·분석 중·결과 칩·2027 게이트·궁합·4선 심층 시트·로그인 시트·약관 제5조·개인정보처리방침 4개 국어) · 정식 오픈 시 Gemini Vision AI 안내 등 사실 고지는 유지 · sw.js bbsongeum-shell-v36.
  */
-var CACHE = 'bbsongeum-shell-v35';
+var CACHE = 'bbsongeum-shell-v36';
 var SHELL = [
   './',
   './index.html',
