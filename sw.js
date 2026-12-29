@@ -34,14 +34,16 @@
  * - v34: 📊 Google Analytics 4(GA4 · G-R2QB28SVJ1) 설치 — CSP에 googletagmanager 스크립트·google-analytics 수집 최소 허용 · 인라인 스크립트 불가라 로컬 `ga-init.js`로 초기화(셸 프리캐시 포함) · 개인정보처리방침 4개 국어 GA4 고지 반영 · sw.js bbsongeum-shell-v34.
  * - v35: 🎁 친구초대 '하루 최대 3명' 개편 — 초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정(KST) 초기화 · 누적 제한 없음 · 홈 카드·시트 4개 국어 문구·약관(무상 지급 ⭐ 별) 반영.
  * - v36: 🏷️ '데모 / Demo / デモ / 示範' 문구 전체 정리 — 별별사주와 같은 `출시 전 무료 미리보기`(EN Pre-launch free preview · JA リリース前の無料プレビュー · ZH 上市前免費預覽) 톤으로 4개 국어 통일(가격 배지·촬영 안내·분석 중·결과 칩·2027 게이트·궁합·4선 심층 시트·로그인 시트·약관 제5조·개인정보처리방침 4개 국어) · 정식 오픈 시 Gemini Vision AI 안내 등 사실 고지는 유지 · sw.js bbsongeum-shell-v36.
+ * - v37: 📊 익명 방문 카운터(visit-beacon.js) 추가 — 페이지 열림 1회 익명 방문 1건을 별별스튜디오 Supabase record_visit RPC 로 전송(개인정보 없음 · 하루마다 바뀌는 무작위 키 bb_vk_d · 실패해도 조용히 무시) · 셸 프리캐시에 visit-beacon.js 포함 · CSP connect-src 에 supabase.co 허용 · sw.js bbsongeum-shell-v37.
  */
-var CACHE = 'bbsongeum-shell-v36';
+var CACHE = 'bbsongeum-shell-v37';
 var SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './ga-init.js',
+  './visit-beacon.js',
   './manifest.webmanifest',
   './favicon.png?v=4',
   './icons/icon-192-v2.png?v=3',
