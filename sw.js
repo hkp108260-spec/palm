@@ -38,8 +38,9 @@
  * - v38: 🌐 언어 자동감지·?lang= 우선 적용 — 첫 방문 브라우저 언어(ko/ja/zh→해당 언어 · 그 외→en) · URL ?lang=(ko/en/ja/zh/zh-Hant/zh-TW/zh-HK/zh-MO, zh*→繁體中文) 최우선·localStorage 저장 · 상단 탭 교차 링크에 현재 언어 ?lang= 유지 · visit-beacon p_lang 반영(URL ?lang= 우선) · 셸 프리캐시 visit-beacon.js?v=2 · sw.js bbsongeum-shell-v38.
  * - v40: 🧱 하단 유틸리티 3카드 + 푸터 3개 앱 통일 (2026-12-30) — 📚 내 보관함(📚 아이콘·N개 뱃지 항상 표시·"저장한 손금 풀이 · 사진은 저장 안 해요") · 🎁 별 나눠주기(사주·타로와 같은 44px 아이콘·✦ 장식·흰 뱃지, "정식 오픈 시" 문구 유지) · 🔔 아침 손금 알림(사주·타로와 같은 간격·스위치 52×30·36px 시간 선택) · 푸터(면책·사진 안내 → 구분선 → 개인정보처리방침 · 이용약관 → 문의 help.bbstudio@gmail.com → © 2026 별별손금 (songeum.bbsaju.com)) · sw.js bbsongeum-shell-v40.
  * - v39: 🌍 언어별 공유 버튼·뒤로가기·로그인 정리 (2026-12-30) — 별 나눠주기 초대 시트에 내 초대 코드·링크 카드와 언어별 공유 버튼(ko KakaoTalk·Naver·SMS / en WhatsApp·Telegram·X / ja LINE·X·SMS / zh LINE·WhatsApp·FB + Copy·More, 5개) 추가 · 시트가 열린 채 언어를 바꾸면 새 언어로 다시 그림 · EN/JA/ZH 로그인(미리보기)에서 Kakao 칩 제거 · (뒤로가기로 시트 닫기는 v26 History 라우터 유지) · sw.js bbsongeum-shell-v39.
+ * - v41: 🌍 영어 공유 카드 랜딩(/en/) 추가 — 내비게이션 응답을 루트(index.html) 셸 캐시에 저장·폴백하던 것을 루트 경로(/, /index.html)에만 적용해 /en/ 방문이 한국어 루트 셸 캐시를 덮어쓰거나 /en/에 한국어 루트 HTML을 대신 돌려주지 않게 함 · sw.js bbsongeum-shell-v41.
  */
-var CACHE = 'bbsongeum-shell-v40';
+var CACHE = 'bbsongeum-shell-v41';
 var SHELL = [
   './',
   './index.html',
@@ -75,13 +76,21 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function pathnameOf(req) {
+  try { return new URL(req.url).pathname; } catch (e) { return ''; }
+}
+
 function fromCache(req, isNavigate) {
   return caches.open(CACHE).then(function (cache) {
     /* 내비게이션 요청은 index.html 셸과 같은 내용이므로 쿼리스트링을 무시하고 찾습니다. */
     return cache.match(req, { ignoreSearch: isNavigate }).then(function (hit) {
       if (hit) return hit;
+      /* index.html 셸 폴백은 루트(/, /index.html) 내비게이션에만 — /en/ 같은 다른 경로에 한국어 루트 HTML을 대신 돌려주지 않습니다. */
       if (isNavigate) {
-        return cache.match('./index.html').then(function (idx) { return idx || cache.match('./'); });
+        var pathname = pathnameOf(req);
+        if (pathname === '/' || pathname === '/index.html') {
+          return cache.match('./index.html').then(function (idx) { return idx || cache.match('./'); });
+        }
       }
       return undefined;
     });
@@ -90,9 +99,14 @@ function fromCache(req, isNavigate) {
 
 function storeOk(req, res, isNavigate) {
   if (res && res.ok && res.type === 'basic') {
+    var key = req;
+    if (isNavigate) {
+      /* 내비게이션 응답은 해시(#home 등)가 붙은 요청 키를 남기지 않도록 항상 index.html 셸에 보관 — 단, 루트 외 경로(/en/ 등)는 셸 캐시를 덮어쓰지 않습니다. */
+      var pathname = pathnameOf(req);
+      if (pathname !== '/' && pathname !== '/index.html') return res;
+      key = './index.html';
+    }
     var copy = res.clone();
-    /* 내비게이션 응답은 해시(#home 등)가 붙은 요청 키를 남기지 않도록 항상 index.html 셸에 보관 */
-    var key = isNavigate ? './index.html' : req;
     caches.open(CACHE).then(function (cache) { return cache.put(key, copy); }).catch(function () {});
   }
   return res;
