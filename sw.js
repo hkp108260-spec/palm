@@ -39,8 +39,9 @@
  * - v40: 🧱 하단 유틸리티 3카드 + 푸터 3개 앱 통일 (2026-12-30) — 📚 내 보관함(📚 아이콘·N개 뱃지 항상 표시·"저장한 손금 풀이 · 사진은 저장 안 해요") · 🎁 별 나눠주기(사주·타로와 같은 44px 아이콘·✦ 장식·흰 뱃지, "정식 오픈 시" 문구 유지) · 🔔 아침 손금 알림(사주·타로와 같은 간격·스위치 52×30·36px 시간 선택) · 푸터(면책·사진 안내 → 구분선 → 개인정보처리방침 · 이용약관 → 문의 help.bbstudio@gmail.com → © 2026 별별손금 (songeum.bbsaju.com)) · sw.js bbsongeum-shell-v40.
  * - v39: 🌍 언어별 공유 버튼·뒤로가기·로그인 정리 (2026-12-30) — 별 나눠주기 초대 시트에 내 초대 코드·링크 카드와 언어별 공유 버튼(ko KakaoTalk·Naver·SMS / en WhatsApp·Telegram·X / ja LINE·X·SMS / zh LINE·WhatsApp·FB + Copy·More, 5개) 추가 · 시트가 열린 채 언어를 바꾸면 새 언어로 다시 그림 · EN/JA/ZH 로그인(미리보기)에서 Kakao 칩 제거 · (뒤로가기로 시트 닫기는 v26 History 라우터 유지) · sw.js bbsongeum-shell-v39.
  * - v41: 🌍 영어 공유 카드 랜딩(/en/) 추가 — 내비게이션 응답을 루트(index.html) 셸 캐시에 저장·폴백하던 것을 루트 경로(/, /index.html)에만 적용해 /en/ 방문이 한국어 루트 셸 캐시를 덮어쓰거나 /en/에 한국어 루트 HTML을 대신 돌려주지 않게 함 · sw.js bbsongeum-shell-v41.
+ * - v42: 🎁 별 초대 '하루 최대 5명' 확대 (2026-12-31) — 하루 최대 3명 → 5명 (홈 카드 inviteDesc·초대 시트 body/badge·약관 4개 국어 KO·EN·JA·ZH) · sw.js bbsongeum-shell-v42.
  */
-var CACHE = 'bbsongeum-shell-v41';
+var CACHE = 'bbsongeum-shell-v42';
 var SHELL = [
   './',
   './index.html',
