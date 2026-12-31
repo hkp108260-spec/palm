@@ -41,8 +41,9 @@
  * - v41: 🌍 영어 공유 카드 랜딩(/en/) 추가 — 내비게이션 응답을 루트(index.html) 셸 캐시에 저장·폴백하던 것을 루트 경로(/, /index.html)에만 적용해 /en/ 방문이 한국어 루트 셸 캐시를 덮어쓰거나 /en/에 한국어 루트 HTML을 대신 돌려주지 않게 함 · sw.js bbsongeum-shell-v41.
  * - v42: 🎁 별 초대 '하루 최대 5명' 확대 (2026-12-31) — 하루 최대 3명 → 5명 (홈 카드 inviteDesc·초대 시트 body/badge·약관 4개 국어 KO·EN·JA·ZH) · sw.js bbsongeum-shell-v42.
  * - v43: 💵 해외 가격표 현지 통화 통일 (2026-12-31) — EN \$0.99/\$1.99/\$9.99 · JA ¥150/¥300/¥1,500 · ZH NT\$30/NT\$60/NT\$300 (홈 타일 배지·가격표·결제 시트·심층 분석 카드·2027 타일·번들 안내 · 4개 국어, KO는 990원 유지) · sw.js bbsongeum-shell-v43.
+ * - v44: 🛡️ 자동번역 방지·lang 동기화 (2026-12-31) — <meta name="google" content="notranslate"> + <html translate="no" class="notranslate">(index.html·en/index.html) · ?lang= 전환 시 document.documentElement.lang = ko/en/ja/zh-Hant 동기화 확인 · sw.js bbsongeum-shell-v44.
  */
-var CACHE = 'bbsongeum-shell-v43';
+var CACHE = 'bbsongeum-shell-v44';
 var SHELL = [
   './',
   './index.html',
