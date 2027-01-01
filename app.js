@@ -26,7 +26,9 @@
 
   var VIEWS = ['home', 'palm', 'daily', 'result', 'archive', 'compat', '2027'];
 
-  /* 🌐 언어 초기화 우선순위: ① URL ?lang= ② 저장된 선택(localStorage) ③ 브라우저 언어(첫 방문) ④ ko */
+  /* 🌐 v45 언어 초기화 우선순위
+     · 새 탭/직접 진입: ① URL ?lang=(명시적으로 전달된 경우) ② 공통 쿠키 bb_lang ③ 저장된 선택(localStorage) ④ 브라우저 언어 ⑤ ko
+     · 뒤로가기(bfcache 복원·back_forward 재로드): 항상 공통 쿠키 bb_lang 최우선 (다른 앱에서 바꾼 언어를 즉시 따라감) */
   function normalizeLangValue(v) {
     var s = String(v == null ? '' : v).trim().toLowerCase().replace(/_/g, '-');
     if (!s) return '';
@@ -34,6 +36,39 @@
     if (base === 'zh') return 'zh';
     if (base === 'ko' || base === 'ja' || base === 'en') return base;
     return '';
+  }
+  /* 🍪 v45: 3개 앱(사주·타로·손금) 공통 언어 쿠키 bb_lang (.bbsaju.com) — 지원값 ko|en|ja|zh 만 허용, 로컬 테스트에선 Domain/Secure 생략 */
+  var BB_LANG_COOKIE = 'bb_lang';
+  function setCommonLangCookie(lang) {
+    var v = normalizeLangValue(lang);
+    if (!v || ['ko', 'en', 'ja', 'zh'].indexOf(v) === -1) return;
+    try {
+      var host = String((window.location && window.location.hostname) || '');
+      var isProd = host === 'bbsaju.com' || /\.bbsaju\.com$/i.test(host);
+      var c = BB_LANG_COOKIE + '=' + v + '; Path=/; Max-Age=31536000; SameSite=Lax';
+      if (isProd) c += '; Domain=.bbsaju.com; Secure';
+      document.cookie = c;
+    } catch (e) {}
+  }
+  function readCommonLangCookie() {
+    try {
+      var parts = String(document.cookie || '').split(';');
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].trim().split('=');
+        if (kv[0] === BB_LANG_COOKIE) {
+          var v = normalizeLangValue(decodeURIComponent(kv.slice(1).join('=')));
+          if (v && ['ko', 'en', 'ja', 'zh'].indexOf(v) !== -1) return v;
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+  function isBackForwardNav() {
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (nav && nav[0] && nav[0].type === 'back_forward') return true;
+    } catch (e) {}
+    return false;
   }
   function detectBrowserLang() {
     var list = [];
@@ -49,17 +84,22 @@
     return 'en';
   }
   function resolveBootLang() {
+    var cookieLang = readCommonLangCookie();
     var urlLang = '';
     try { urlLang = normalizeLangValue(new URLSearchParams(window.location.search).get('lang')); } catch (e) {}
+    /* 🔙 뒤로가기로 돌아온 경우: URL ?lang= 보다 공통 쿠키 bb_lang 이 항상 최우선 */
+    if (isBackForwardNav() && cookieLang && LANGS.indexOf(cookieLang) !== -1) return cookieLang;
     if (urlLang && LANGS.indexOf(urlLang) !== -1) return urlLang;
+    if (cookieLang && LANGS.indexOf(cookieLang) !== -1) return cookieLang;
     var saved = '';
     try { saved = normalizeLangValue(localStorage.getItem(LS.lang)); } catch (e) {}
     if (saved && LANGS.indexOf(saved) !== -1) return saved;
     return detectBrowserLang();
   }
-  /* 🌐 다른 별별 앱으로 이동할 때 현재 언어를 ?lang= 로 이어 준다 (ko 는 기본값이라 생략) */
+  /* 🌐 다른 별별 앱으로 이동할 때 현재 언어를 ?lang= 로 이어 준다
+     v45: ko 도 절대 생략하지 않고 항상 명시한다 — 저장된 옛 언어(예: zh)를 ?lang=ko 가 덮어쓴다 */
   function sisterLangQuery() {
-    return (state.lang && state.lang !== 'ko') ? ('?lang=' + encodeURIComponent(state.lang)) : '';
+    return '?lang=' + encodeURIComponent(state.lang || 'ko');
   }
   function syncSisterLinks() {
     var q = sisterLangQuery();
@@ -7718,6 +7758,7 @@
   function applyLang(lang) {
     state.lang = T[lang] ? lang : 'ko';
     try { localStorage.setItem(LS.lang, state.lang); } catch (e) {}
+    try { setCommonLangCookie(state.lang); } catch (e) {}
     if (state.result) {
       var r = state.result;
       var rebuilt;
@@ -7747,6 +7788,7 @@
   function init() {
     state.lang = resolveBootLang();
     try { localStorage.setItem(LS.lang, state.lang); } catch (e) {}
+    try { setCommonLangCookie(state.lang); } catch (e) {}
     try { state.large = localStorage.getItem(LS.large) === '1'; } catch (e) {}
     document.documentElement.classList.toggle('large-text', state.large);
     document.documentElement.lang = T[state.lang].htmlLang;
@@ -7844,6 +7886,22 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* 🔙 v45: 뒤로가기·bfcache 복원 시 공통 쿠키 bb_lang 을 최우선으로 읽어 UI와 교차 앱 링크(href ?lang=)를 즉시 갱신 */
+  window.addEventListener('pageshow', function (ev) {
+    try {
+      if (!ev.persisted && !isBackForwardNav()) return;
+      var cookieLang = readCommonLangCookie();
+      if (cookieLang && T[cookieLang]) {
+        if (cookieLang !== state.lang) applyLang(cookieLang);
+        else syncSisterLinks();
+        /* 복원된 주소에 옛 ?lang= 이 남아 있으면 새로고침 때 쿠키를 덮지 않게 정리 */
+        dropUrlLangParam();
+      } else {
+        syncSisterLinks();
+      }
+    } catch (e) {}
+  });
 
   /* small debug surface for verification */
   window.__bbsongeum = {
