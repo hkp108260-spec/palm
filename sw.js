@@ -43,8 +43,9 @@
  * - v43: 💵 해외 가격표 현지 통화 통일 (2026-12-31) — EN \$0.99/\$1.99/\$9.99 · JA ¥150/¥300/¥1,500 · ZH NT\$30/NT\$60/NT\$300 (홈 타일 배지·가격표·결제 시트·심층 분석 카드·2027 타일·번들 안내 · 4개 국어, KO는 990원 유지) · sw.js bbsongeum-shell-v43.
  * - v44: 🛡️ 자동번역 방지·lang 동기화 (2026-12-31) — <meta name="google" content="notranslate"> + <html translate="no" class="notranslate">(index.html·en/index.html) · ?lang= 전환 시 document.documentElement.lang = ko/en/ja/zh-Hant 동기화 확인 · sw.js bbsongeum-shell-v44.
  * - v45: 🍪 공통 언어 쿠키 bb_lang(.bbsaju.com) 동기화 + 뒤로가기(bfcache·back_forward) 복귀 시 쿠키 최우선 반영 + ko 교차 링크 ?lang=ko 명시 (2027-01-01) — ① 언어 변경·부팅 확정 시 bb_lang=<ko|en|ja|zh> 쿠키 저장(Domain=.bbsaju.com·Path=/·Max-Age=1년·SameSite=Lax·Secure, 로컬 테스트는 Domain/Secure 생략) ② 새 탭/직접 진입은 ?lang= → bb_lang → localStorage → navigator.language → ko ③ 뒤로가기·pageshow(persisted) 복원 시 bb_lang 최우선으로 UI·교차 앱 링크(href ?lang=) 즉시 갱신 ④ bbsaju.com·tarot.bbsaju.com 링크는 ko 도 항상 ?lang=ko 명시 ⑤ sw.js bbsongeum-shell-v45.
+ * - v46: ⭐ 별 유효기간 1년 약관·결제 안내 (2027-01-01) — 이용약관 4개 국어(⭐ 별의 충전·사용)의 "별도로 정하지 않음" 문구를 "별 유효기간은 결제·지급일로부터 1년(유료·무상 동일)"로 교체 · 결제 예정 안내 시트(paySmall)에 짧은 안내 "유효기간 1년"(EN Valid for 1 year · JA 有効期限 1年 · ZH 有效期限 1年) 추가 · sw.js bbsongeum-shell-v46.
  */
-var CACHE = 'bbsongeum-shell-v45';
+var CACHE = 'bbsongeum-shell-v46';
 var SHELL = [
   './',
   './index.html',
